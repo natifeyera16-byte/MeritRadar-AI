@@ -36,7 +36,14 @@
     "e2209d2856e1b516",
     "7d202dbf1084b6cd",
     "f9db7c8c3d1c7a42",
-    "b75dec85853cb891"
+    "b75dec85853cb891",
+    "747b143be05c326d",
+    "79ed1d58b1a40bfb",
+    "72b0ae613eb43f98",
+    "804694e22f1f38d0",
+    "61c4ccacfe4bfd37",
+    "36b776099747ad71",
+    "ee2ab74445e04b16"
   ],
   "history": [
     {
@@ -155,6 +162,39 @@
       "deadline": "2027 Intake",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYjFpRV9FMFVhemxSZE90R29UVWNYNXZMWno0aU0zd3FVa280a3JGVTlwY0w0VVJkeGk1QkM0djBNcnZGN2VLdlJpV1prMDhBSnBRUF9qRkVfcDlYTlJGWGJ2ZVNkS1RZM1VSUWlyVUZwWE55cFE2VG8xMzRZNU9JU0NIWW5SemFfTkE4UFVTTm9xVm1qX3BVQXNoc05ST1QwbWtKNHRoaTJlQ0lTNGR1YXZhUnliSE00T2lQWWVSMDhIN3k5T0ZEbFpPLTk?oc=5",
       "mentor_advice": "ለኮምፒዩተር ሳይንስ የቅንፍ መርሃ ግብር ማመልከት ስለምትችል አፕሊኬሽንህን ማዘጋጀት ጀምር።"
+    },
+    {
+      "uid": "747b143be05c326d",
+      "date_found": "2026-12-16",
+      "score": 95,
+      "category": "Bachelor's / Common App",
+      "title": "IsDB Scholarship Program for Undergraduate",
+      "funding": "Fully Funded (Tuition, living allowance, healthcare, travel)",
+      "deadline": "Rolling",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQTGRONVlUOE9yMDRwNHNKSEFyVTNQaFJCa0hXOEZ5WjNhM1ZfODhZc0g1d3AtOFZvYkQ5T1dVWDMtbktTRU0zRlRpVHpTVjFudXE3LUxWS0JKMmh0ZG1EMGlXR0w5cjd3Q295RmVUZENQSEVrXzZibUctM25ILW5NbGJIRWQtZ3htZ0kyVkRGNjJQRFdSV1pTNVJYX3FBMWF3YUxtczBNZ1RuRUF5dnRMbERmSXRyTjlqTjdIVkRXVUdGcmIzRzRwQjBDZHp0QnRqNDluQzZhMkdQRXQ3T3ZfZTdGSQ?oc=5",
+      "mentor_advice": "ናቲ፣ በስኮላርሺፑ ለመወዳደር የአካዳሚክ ውጤትህ 3.98 በመሆኑ ትልቅ ዕድል አለህ። የትምህርት መስክህን (Computer Science/Software Engineering) ከ IsDB መስፈርቶች ጋር በማጣጣም አሁንኑ አቤቱታህን አዘጋጅ።"
+    },
+    {
+      "uid": "72b0ae613eb43f98",
+      "date_found": "2026-12-16",
+      "score": 85,
+      "category": "Ethiojobs / Afriwork",
+      "title": "Afriwork Platform Update & Super Apply Feature",
+      "funding": "Paid Freelance Gigs",
+      "deadline": "Rolling",
+      "url": "https://youtu.be/gQYny-t59G0",
+      "mentor_advice": "ናቲ፣ የፍሪላንስ መድረክህን አሻሽለህ 'Super Apply' ባህሪውን በመጠቀም የ Flutter እና የቋንቋ ትርጉም ስራዎችን በንቃት ፈልግ።"
+    },
+    {
+      "uid": "804694e22f1f38d0",
+      "date_found": "2026-12-16",
+      "score": 90,
+      "category": "Bachelor's / Common App",
+      "title": "Netherlands Varsity Scholarship Opportunities for African Students",
+      "funding": "Partial or Fully Funded Undergraduate Scholarship",
+      "deadline": "Rolling",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQaHJscmdjd2c0RjZJeWRqSTlsbUZsbkRWV2hReERjUG5zYTZwREo1ZFdLZTh3TEpQbTFNM2VVN3ZkUzJiYmxVTTJtNmlTVWlzdkdrRlNBN2hoMGh4VU5xVXRkSV9yTDMxdkFPcUlOZy1oYlhjZUVkazRhWF80UHFxeE5yMVgtQ0lMcDJmbWJIa19ESy0wRjVrNA?oc=5",
+      "mentor_advice": "ናቲ፣ በዩኒቨርሲቲው ድረ-ገጽ ላይ የኮምፒዩተር ሳይንስ ወይም ሶፍትዌር ኢንጂነሪንግ መርሃ ግብሮችን በመምረጥ ማመልከቻ ጀምር።"
     }
   ],
   "tg_offset": 0,
@@ -262,6 +302,39 @@
       "deadline": "2027 Intake",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYjFpRV9FMFVhemxSZE90R29UVWNYNXZMWno0aU0zd3FVa280a3JGVTlwY0w0VVJkeGk1QkM0djBNcnZGN2VLdlJpV1prMDhBSnBRUF9qRkVfcDlYTlJGWGJ2ZVNkS1RZM1VSUWlyVUZwWE55cFE2VG8xMzRZNU9JU0NIWW5SemFfTkE4UFVTTm9xVm1qX3BVQXNoc05ST1QwbWtKNHRoaTJlQ0lTNGR1YXZhUnliSE00T2lQWWVSMDhIN3k5T0ZEbFpPLTk?oc=5",
       "mentor_advice": "ለኮምፒዩተር ሳይንስ የቅንፍ መርሃ ግብር ማመልከት ስለምትችል አፕሊኬሽንህን ማዘጋጀት ጀምር።"
+    },
+    "747b143be05c326d": {
+      "uid": "747b143be05c326d",
+      "date_found": "2026-12-16",
+      "score": 95,
+      "category": "Bachelor's / Common App",
+      "title": "IsDB Scholarship Program for Undergraduate",
+      "funding": "Fully Funded (Tuition, living allowance, healthcare, travel)",
+      "deadline": "Rolling",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQTGRONVlUOE9yMDRwNHNKSEFyVTNQaFJCa0hXOEZ5WjNhM1ZfODhZc0g1d3AtOFZvYkQ5T1dVWDMtbktTRU0zRlRpVHpTVjFudXE3LUxWS0JKMmh0ZG1EMGlXR0w5cjd3Q295RmVUZENQSEVrXzZibUctM25ILW5NbGJIRWQtZ3htZ0kyVkRGNjJQRFdSV1pTNVJYX3FBMWF3YUxtczBNZ1RuRUF5dnRMbERmSXRyTjlqTjdIVkRXVUdGcmIzRzRwQjBDZHp0QnRqNDluQzZhMkdQRXQ3T3ZfZTdGSQ?oc=5",
+      "mentor_advice": "ናቲ፣ በስኮላርሺፑ ለመወዳደር የአካዳሚክ ውጤትህ 3.98 በመሆኑ ትልቅ ዕድል አለህ። የትምህርት መስክህን (Computer Science/Software Engineering) ከ IsDB መስፈርቶች ጋር በማጣጣም አሁንኑ አቤቱታህን አዘጋጅ።"
+    },
+    "72b0ae613eb43f98": {
+      "uid": "72b0ae613eb43f98",
+      "date_found": "2026-12-16",
+      "score": 85,
+      "category": "Ethiojobs / Afriwork",
+      "title": "Afriwork Platform Update & Super Apply Feature",
+      "funding": "Paid Freelance Gigs",
+      "deadline": "Rolling",
+      "url": "https://youtu.be/gQYny-t59G0",
+      "mentor_advice": "ናቲ፣ የፍሪላንስ መድረክህን አሻሽለህ 'Super Apply' ባህሪውን በመጠቀም የ Flutter እና የቋንቋ ትርጉም ስራዎችን በንቃት ፈልግ።"
+    },
+    "804694e22f1f38d0": {
+      "uid": "804694e22f1f38d0",
+      "date_found": "2026-12-16",
+      "score": 90,
+      "category": "Bachelor's / Common App",
+      "title": "Netherlands Varsity Scholarship Opportunities for African Students",
+      "funding": "Partial or Fully Funded Undergraduate Scholarship",
+      "deadline": "Rolling",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQaHJscmdjd2c0RjZJeWRqSTlsbUZsbkRWV2hReERjUG5zYTZwREo1ZFdLZTh3TEpQbTFNM2VVN3ZkUzJiYmxVTTJtNmlTVWlzdkdrRlNBN2hoMGh4VU5xVXRkSV9yTDMxdkFPcUlOZy1oYlhjZUVkazRhWF80UHFxeE5yMVgtQ0lMcDJmbWJIa19ESy0wRjVrNA?oc=5",
+      "mentor_advice": "ናቲ፣ በዩኒቨርሲቲው ድረ-ገጽ ላይ የኮምፒዩተር ሳይንስ ወይም ሶፍትዌር ኢንጂነሪንግ መርሃ ግብሮችን በመምረጥ ማመልከቻ ጀምር።"
     }
   }
 }
