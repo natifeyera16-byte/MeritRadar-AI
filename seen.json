@@ -1,50 +1,23 @@
 {
-  "version": 4,
+  "version": 5,
   "ids": [
     "fa0ede612d98c5e5",
-    "049eaa4a66759165",
     "17f223268f5707f8",
-    "92df25d9d32628c4",
-    "0003eea8ec82bb63",
-    "4a03f4767ee57b0f",
-    "8ff4c2d7020d262e",
-    "3a340feadef2a833",
-    "5b95eeee4105448c",
-    "327a06faefd4b96b",
     "2a44299e0bd53c7a",
     "9ff699108ef7a9d9",
+    "92df25d9d32628c4",
+    "0cbeaca8bbcbf7b8",
     "dfb01a8b4b8fa94e",
-    "6cf58388058611e4",
-    "4cc92bde79a5db04",
-    "dfa28459d7c55632",
-    "35d3ab50dd4441ff",
-    "4dc26c5cb9104f0e",
-    "cf17ec16875af833",
-    "39a04173e050bc82",
-    "73dae3eb177c75c0",
+    "8e13439bd47f4675",
     "b22bb73563b3b065",
-    "6ebda8e432d940d0"
+    "98541d69d871e72c",
+    "dfa28459d7c55632",
+    "4d908d732dffdea1",
+    "4dc26c5cb9104f0e",
+    "3a340feadef2a833",
+    "327a06faefd4b96b"
   ],
-  "history": [
-    {
-      "date_found": "2026-12-16",
-      "score": 82,
-      "category": "Grant / Summit",
-      "title": "The 2027 GCSP Prize for Transformative Futures in Peace and Security",
-      "funding": "Fully funded 2-month incubation programme in Geneva (valued at CHF 15,000) & trophy",
-      "deadline": "2027-03-17",
-      "url": "https://www.opportunitiesforafricans.com/the-2027-gcsp-prize-for-transformative-futures-in-peace-and-security/"
-    },
-    {
-      "date_found": "2026-12-16",
-      "score": 85,
-      "category": "Bachelor's / Common App",
-      "title": "ASEAN Undergraduate Scholarships at National University of Singapore (NUS)",
-      "funding": "Tuition fee waiver + Living allowance stipend",
-      "deadline": "2027-02-17",
-      "url": "https://www.scholars4dev.com/new-scholarships-in-the-netherlands-korea-singapore-and-sweden/"
-    }
-  ],
+  "history": [],
   "tg_offset": 0,
   "copilot_notes": []
 }
