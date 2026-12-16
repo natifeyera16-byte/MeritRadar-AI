@@ -22,8 +22,8 @@ TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 MODEL_NAME = "gemini-3.5-flash-lite"
 SEEN_FILE = "seen.json"
 README_FILE = "README.md"
-MEMORY_VERSION = 5  # Refreshes memory with rotating search & nationality shield
-MIN_SCORE = 76
+MEMORY_VERSION = 6  # Fresh start with fast batch evaluator + real URL resolver
+MIN_SCORE = 72
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -41,7 +41,6 @@ USER_PROFILE = (
     "SECONDARY GOAL: Global tech/AI hackathons, remote internships, grants, and Amharic/English transcription or remote tech gigs."
 )
 
-# Rotating search angles so every 2-hour run explores fresh corners of the web
 UNDERGRAD_SEARCH_ANGLES = [
     "fully funded undergraduate bachelor scholarships for Ethiopian and African students 2027 computer science STEM",
     "Common App universities full ride financial aid fee waiver international students 2027 deadlines",
@@ -139,9 +138,27 @@ def extract_json(raw_text):
     return None
 
 
-def fetch_page_text(url, max_chars=4500):
+def resolve_url(url):
+    """Resolves Google Search grounding redirect URLs to clean final URLs."""
+    url = (url or "").strip()
+    if not url.startswith(("http://", "https://")):
+        return ""
+    if "vertexaisearch.cloud.google.com" in url:
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=8, allow_redirects=True, stream=True)
+            final = r.url
+            r.close()
+            if final and "vertexaisearch.cloud.google.com" not in final:
+                return final
+            return ""
+        except Exception:
+            return ""
+    return url
+
+
+def fetch_page_snippet(url, max_chars=2200):
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=12, allow_redirects=True)
+        resp = requests.get(url, headers=HEADERS, timeout=8, allow_redirects=True)
         if resp.status_code != 200:
             return ""
         soup = BeautifulSoup(resp.text, "html.parser")
@@ -170,7 +187,7 @@ def process_telegram_copilot(seen_data):
     api_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getUpdates"
     offset = seen_data.get("tg_offset", 0)
     try:
-        resp = requests.get(api_url, params={"offset": offset, "timeout": 5}, timeout=12)
+        resp = requests.get(api_url, params={"offset": offset, "timeout": 4}, timeout=10)
         if resp.status_code != 200:
             return
         updates = resp.json().get("result", [])
@@ -207,15 +224,14 @@ LATEST MESSAGE(S) FROM NATI:
 
 YOUR JOB:
 1. If Nati pasted Common App / scholarship / job application questions or a form link:
-   - Check if any specific information is missing that is NOT in his profile (for example: target university name, word/character limit, specific personal story, or dates).
+   - Check if any specific information is missing that is NOT in his profile (target university, word limit, personal story, dates).
    - If critical info is missing, ask him 2-4 brief, clear questions in Amharic so he can reply right here in Telegram.
-   - If you already have enough details (or for every field you CAN already answer from his profile), write ready-to-paste English answers!
+   - For every field you CAN already answer from his profile, write ready-to-paste English answers!
 2. STRICT HUMAN-VOICE WRITING RULES (FOR ALL ENGLISH DRAFTS):
-   - Write like a real, thoughtful, grounded Ethiopian university student, NOT like an AI.
-   - NEVER use AI clichés or buzzwords: no "delve", "tapestry", "testament", "pivotal", "foster", "showcase", "moreover", "furthermore", "in conclusion", or dramatic fluff.
-   - NEVER use em-dashes (—) or en-dashes (–) inside English application drafts; use normal commas, periods, or parentheses.
-   - Keep sentences clear, specific, and concrete (mentioning real details like AASTU, 3.98 GPA, Flutter/Dart apps, tutoring Math/Science, Gelan Boys Boarding, Red Cross Club).
-3. Format your reply clearly using simple Telegram HTML (<b>, <code>, <pre>) with Amharic explanations and English copy-paste blocks.
+   - Write like a real, thoughtful Ethiopian university student, NOT like an AI.
+   - NEVER use AI buzzwords: no "delve", "tapestry", "testament", "pivotal", "foster", "showcase", "moreover", "furthermore", "in conclusion", or dramatic fluff.
+   - NEVER use em-dashes (—) or en-dashes (–) inside English drafts; use normal commas, periods, or parentheses.
+3. Format clearly using simple Telegram HTML (<b>, <code>, <pre>).
 """
     try:
         response = client.models.generate_content(
@@ -233,145 +249,114 @@ YOUR JOB:
 
 
 # ==========================================
-# BUCKET 1: BACHELOR'S DEGREES & COMMON APP
+# LIVE SEARCH HELPER (WITH REAL GROUNDING URLS)
+# ==========================================
+def run_grounded_search(prompt, default_source):
+    results = []
+    try:
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                tools=[types.Tool(google_search=types.GoogleSearch())],
+                temperature=0.25,
+            ),
+        )
+        items = extract_json(response.text)
+        if isinstance(items, list):
+            for i in items:
+                if isinstance(i, dict) and i.get("url"):
+                    clean_url = resolve_url(i["url"])
+                    if clean_url:
+                        results.append({
+                            "title": str(i.get("title", "")).strip(),
+                            "url": clean_url,
+                            "source": str(i.get("source") or default_source),
+                            "summary": str(i.get("summary", ""))[:800],
+                        })
+
+        # Also harvest real URLs directly from Google Search grounding metadata
+        try:
+            cand = response.candidates[0]
+            gm = getattr(cand, "grounding_metadata", None)
+            chunks = getattr(gm, "grounding_chunks", None) or []
+            existing_urls = {r["url"] for r in results}
+            for ch in chunks[:5]:
+                web = getattr(ch, "web", None)
+                uri = getattr(web, "uri", None) if web else None
+                wtitle = getattr(web, "title", None) if web else None
+                if uri:
+                    clean_url = resolve_url(uri)
+                    if clean_url and clean_url not in existing_urls:
+                        existing_urls.add(clean_url)
+                        results.append({
+                            "title": wtitle or "Discovered Opportunity",
+                            "url": clean_url,
+                            "source": default_source,
+                            "summary": f"Found via live search ({default_source})",
+                        })
+        except Exception:
+            pass
+    except Exception as e:
+        print(f"[Search Error - {default_source}] {e}")
+    return results
+
+
+# ==========================================
+# BUCKET 1, 2, 3: LIVE WEB HUNTERS
 # ==========================================
 def hunt_undergrad_and_commonapp():
     angle = random.choice(UNDERGRAD_SEARCH_ANGLES)
     prompt = f"""
 Today's date is {TODAY}.
-Search angle focus: "{angle}"
-Use Google Search to find NEW, currently open, FREE / FULLY FUNDED BACHELOR'S (UNDERGRADUATE / BSc) degrees
+Search focus: "{angle}"
+Find NEW, currently open, FREE / FULLY FUNDED BACHELOR'S (UNDERGRADUATE / BSc) degrees
 specifically eligible for ETHIOPIAN citizens (open to Africa / developing countries / all international students).
+NO Master's-only, NO PhD-only, NO ASEAN-only/EU-only/Commonwealth-only, NO paid programs, NO expired deadlines (must be after {TODAY}).
 
-STRICT EXCLUSIONS:
-- NO Master's-only, NO PhD-only, NO Postdoc, NO programs requiring a completed Bachelor's degree!
-- NO regional scholarships restricted to ASEAN-only, EU-citizens-only, US-citizens-only, or Commonwealth-only (Ethiopia is NOT in ASEAN or Commonwealth).
-- NO paid programs or registration fees.
-- NO expired deadlines (must be after {TODAY} or rolling).
-
-Return ONLY a valid JSON array of up to 5 distinct Bachelor's programs:
-[
-  {{
-    "title": "Official Bachelor's scholarship or university name",
-    "url": "Direct official URL",
-    "source": "Bachelor's / Common App",
-    "summary": "Degree level (Bachelor's), funding, Ethiopian eligibility, and deadline"
-  }}
-]
+Return ONLY a JSON array of up to 5 items:
+[{{"title": "...", "url": "https://...", "source": "Bachelor's / Common App", "summary": "..."}}]
 """
-    try:
-        response = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                tools=[types.Tool(google_search=types.GoogleSearch())],
-                temperature=0.3,
-            ),
-        )
-        items = extract_json(response.text)
-        if isinstance(items, list):
-            return [i for i in items if isinstance(i, dict) and i.get("url")]
-    except Exception as e:
-        print(f"[Undergrad/CommonApp Error] {e}")
-    return []
+    return run_grounded_search(prompt, "Bachelor's / Common App")
 
 
-# ==========================================
-# BUCKET 2: TECH, HACKATHONS, INTERNSHIPS, GRANTS & LINKEDIN
-# ==========================================
 def hunt_tech_internships_grants_linkedin():
     angle = random.choice(TECH_GLOBAL_SEARCH_ANGLES)
     prompt = f"""
 Today's date is {TODAY}.
-Search angle focus: "{angle}"
-Use Google Search across the live web AND LinkedIn posts (site:linkedin.com/posts) to find NEW, currently open,
-FREE / FUNDED / PAID opportunities open to current undergraduate students & young builders from Ethiopia:
-1. Global Tech, AI, Software, or Innovation Hackathons & Coding Competitions (with prizes/funding)
-2. Remote International Internships (UN, UNICEF, tech companies, research labs, global NGOs)
-3. Youth Innovation Grants, Startup Seed Funding, Fellowships, or Fully Funded Youth Summits/Conferences
+Search focus: "{angle}"
+Search the live web and LinkedIn (site:linkedin.com/posts) for NEW, currently open, FREE / FUNDED / PAID opportunities
+open to current undergraduate students & young tech builders in Ethiopia:
+1) Global Tech, AI, Software, or Innovation Hackathons & Coding Competitions
+2) Remote International Internships (UN, UNICEF, tech companies, research labs, NGOs)
+3) Youth Innovation Grants, Startup Seed Funding, Fellowships, or Fully Funded Youth Summits
+NO paid conferences, NO expired deadlines (must be after {TODAY}).
 
-STRICT EXCLUSIONS:
-- NO pay-to-attend conferences, NO registration/certificate fees.
-- NO expired deadlines (must be after {TODAY} or rolling).
-
-Return ONLY a valid JSON array of up to 6 distinct opportunities:
-[
-  {{
-    "title": "Official Opportunity Name",
-    "url": "Direct official URL",
-    "source": "Tech / LinkedIn / Global Opportunity",
-    "summary": "Type (Hackathon/Internship/Grant/Summit), benefits/pay, eligibility, and deadline"
-  }}
-]
+Return ONLY a JSON array of up to 5 items:
+[{{"title": "...", "url": "https://...", "source": "Tech / LinkedIn / Global", "summary": "..."}}]
 """
-    try:
-        response = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                tools=[types.Tool(google_search=types.GoogleSearch())],
-                temperature=0.3,
-            ),
-        )
-        items = extract_json(response.text)
-        if isinstance(items, list):
-            return [i for i in items if isinstance(i, dict) and i.get("url")]
-    except Exception as e:
-        print(f"[Tech/Internships/LinkedIn Error] {e}")
-    return []
+    return run_grounded_search(prompt, "Tech / LinkedIn / Global")
 
 
-# ==========================================
-# BUCKET 3: ETHIOJOBS, AFRIWORK & TRANSCRIPTION HUNTER
-# ==========================================
 def hunt_ethiopia_jobs_and_transcription():
     angle = random.choice(ETHIOPIA_JOB_SEARCH_ANGLES)
     prompt = f"""
 Today's date is {TODAY}.
-Search angle focus: "{angle}"
-Use Google Search to find CURRENTLY OPEN jobs & freelance gigs on:
-- site:ethiojobs.net
-- site:afriworket.com
-- Remote international platforms hiring from Ethiopia
+Search focus: "{angle}"
+Find CURRENTLY OPEN jobs & freelance gigs on site:ethiojobs.net, site:afriworket.com, or remote global platforms hiring from Ethiopia:
+1) Amharic or English Transcription, Audio Transcriber, AI Language Data Annotation, Subtitling
+2) Amharic <-> English Translation (NOT requiring Chinese, Oromo-only, Somali-only, or Tigrinya-only)
+3) Remote / Part-time / Entry-level / Student-friendly Tech, Flutter, IT, Data Entry, Tutoring, or Paid Internships
+NO expired deadlines (must be on or after {TODAY}), NO 3+ years senior corporate roles.
 
-PRIORITY ROLES TO HUNT:
-1. Amharic or English Transcription, Audio Transcriber, AI Speech/Language Data Annotation, Subtitling, or Proofreading
-2. Amharic <-> English Translation (NOT requiring Chinese, Oromo-only, Somali-only, or Tigrinya-only)
-3. Remote / Part-time / Entry-level / Student-friendly Tech, Mobile App (Flutter), IT, Data Entry, Tutoring, or Paid Internships
-
-STRICT EXCLUSIONS:
-- NO expired deadlines (deadline MUST be on or after {TODAY}).
-- NO roles requiring a completed Bachelor's/Master's degree with 3+ years senior experience.
-
-Return ONLY a valid JSON array of up to 6 distinct openings:
-[
-  {{
-    "title": "Exact Job Title & Company",
-    "url": "Direct job posting URL",
-    "source": "Ethiojobs / Afriwork / Remote",
-    "summary": "Role type (Remote/Part-time), requirements, pay if listed, and deadline"
-  }}
-]
+Return ONLY a JSON array of up to 5 items:
+[{{"title": "...", "url": "https://...", "source": "Ethiojobs / Afriwork / Remote", "summary": "..."}}]
 """
-    try:
-        response = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                tools=[types.Tool(google_search=types.GoogleSearch())],
-                temperature=0.3,
-            ),
-        )
-        items = extract_json(response.text)
-        if isinstance(items, list):
-            return [i for i in items if isinstance(i, dict) and i.get("url")]
-    except Exception as e:
-        print(f"[Ethiojobs/Afriwork Hunter Error] {e}")
-    return []
+    return run_grounded_search(prompt, "Ethiojobs / Afriwork / Remote")
 
 
 # ==========================================
-# BUCKET 4: GLOBAL OPPORTUNITY PORTALS (RSS)
+# BUCKET 4 & 5: RSS PORTALS & TELEGRAM CHANNELS
 # ==========================================
 def collect_rss_opportunities(max_per_feed=3):
     candidates = []
@@ -399,15 +384,12 @@ def collect_rss_opportunities(max_per_feed=3):
     return candidates
 
 
-# ==========================================
-# BUCKET 5: PUBLIC TELEGRAM CHANNELS
-# ==========================================
 def collect_telegram_channels(max_per_channel=4):
     candidates = []
     for channel in TELEGRAM_CHANNELS:
         url = f"https://t.me/s/{channel}"
         try:
-            resp = requests.get(url, headers=HEADERS, timeout=12)
+            resp = requests.get(url, headers=HEADERS, timeout=10)
             if resp.status_code != 200:
                 continue
             soup = BeautifulSoup(resp.text, "html.parser")
@@ -419,9 +401,7 @@ def collect_telegram_channels(max_per_channel=4):
                     continue
                 text = text_el.get_text(" ", strip=True)
                 post_url = link_el.get("href", "")
-                if len(text) < 40 or not post_url:
-                    continue
-                if "closed" in text.lower()[:80]:
+                if len(text) < 40 or not post_url or "closed" in text.lower()[:80]:
                     continue
                 ext_url = post_url
                 for a in text_el.find_all("a", href=True):
@@ -441,61 +421,64 @@ def collect_telegram_channels(max_per_channel=4):
 
 
 # ==========================================
-# AI DEEP BRAIN: NATIONALITY, DEGREE & MENTOR GATE
+# FAST BATCH AI BRAIN (6 ITEMS PER CALL = ZERO RATE LIMIT)
 # ==========================================
-def deep_evaluate(item):
-    page_text = fetch_page_text(item["url"])
+def evaluate_batch(batch_items):
+    formatted_items = []
+    for idx, item in enumerate(batch_items):
+        snippet = fetch_page_snippet(item["url"])
+        formatted_items.append(
+            f"--- ITEM {idx} ---\n"
+            f"TITLE: {item['title']}\n"
+            f"SOURCE: {item['source']}\n"
+            f"URL: {item['url']}\n"
+            f"SUMMARY: {item['summary']}\n"
+            f"PAGE_SNIPPET: {snippet if snippet else '[Summary/URL only]'}\n"
+        )
+
     prompt = f"""
 Today's date is {TODAY}.
-You are a sharp Opportunity & Career Verification AI AND a candid personal mentor for this specific student:
+You are an Opportunity & Career Verification AI AND a candid personal mentor for Nati:
 USER PROFILE: {USER_PROFILE}
 
-Analyze this candidate deeply:
-TITLE: {item['title']}
-SOURCE: {item['source']}
-URL: {item['url']}
-SUMMARY: {item['summary']}
-FULL WEBPAGE CONTENT:
-{page_text if page_text else "[Webpage blocked scraping - judge strictly from summary and URL credibility]"}
+Evaluate all {len(batch_items)} items below.
 
-STRICT NON-NEGOTIABLE RULES:
-1. ETHIOPIAN CITIZENSHIP ELIGIBILITY GATE:
-   - Nati is an ETHIOPIAN citizen.
-   - Immediately reject (is_legit: false, score: 0) if restricted to ASEAN-only, EU/EEA-citizens-only, US-citizens-only, UK-only, or Commonwealth-only (Ethiopia is NOT in ASEAN or the Commonwealth).
-2. DEGREE LEVEL GATE (FOR SCHOLARSHIPS/DEGREES ONLY):
-   - If this is a university degree scholarship, it MUST offer a Bachelor's / Undergraduate degree (BSc/BA).
-   - If it is ONLY for Master's, MBA, PhD, Postdoc, or requires an already-completed Bachelor's degree -> SET "is_undergrad_eligible": false, "is_legit": false, "score": 0!
-   - Non-degree opportunities (Hackathons, Tech Competitions, Remote Internships, Transcription/Translation/Flutter/Tutoring gigs, Grants, Youth Summits) ARE VALID as long as a current undergraduate student in Ethiopia can apply!
-3. SCAM & FEE SHIELD:
-   - Immediately reject (is_legit: false, score: 0) if there is ANY registration/membership/certificate fee, personal bank transfer, or "first-payment first-confirmation" trap.
-4. DEADLINE & LANGUAGE CHECK:
-   - Reject if deadline passed (before {TODAY}) or marked CLOSED.
-   - Reject jobs requiring languages other than Amharic/English (e.g. reject Chinese-only, Afaan Oromoo-only, Somali-only, Tigrinya-only) or female-only restrictions.
-5. PERSONAL MENTOR ADVICE:
-   - Write "mentor_advice_amharic" in natural, supportive Amharic advising Nati directly!
+STRICT RULES:
+1. ETHIOPIAN ELIGIBILITY: Reject (is_legit: false, score: 0) if restricted to ASEAN-only, EU/EEA-citizens-only, US-citizens-only, UK-only, or Commonwealth-only.
+2. DEGREE GATE: If a item is a university degree scholarship, it MUST offer a Bachelor's / Undergraduate degree (BSc/BA). Reject Master's-only / PhD-only / Postdoc!
+   Non-degree opportunities (Hackathons, Tech Competitions, Remote Internships, Transcription/Translation/Flutter/Tutoring gigs, Grants, Youth Summits) ARE VALID if a current undergraduate student in Ethiopia can apply.
+3. SCAM & FEE SHIELD: Reject any registration/membership/certificate fee, personal bank transfer, or pay-to-attend trap.
+4. DEADLINE & LANGUAGE: Reject expired deadlines (before {TODAY}) or jobs requiring Chinese, Afaan Oromoo, Somali, Tigrinya, or female-only.
+5. NOTE ON SCRAPING: If PAGE_SNIPPET says "[Summary/URL only]" because a site blocks bots, do NOT penalize the score if the source/URL is reputable (like Scholars4Dev, OpportunitiesForAfricans, Ethiojobs, Afriwork, official university/UN/tech domains).
 
 SCORING (0-100):
-- 90-100: Top-tier match open to Ethiopians (Fully Funded Bachelor's/Common App full-ride, direct Amharic/English Transcription/AI Data job, remote Flutter/Tech internship, or major global tech hackathon/grant)
-- 76-89: Strong undergraduate-eligible opportunity, competition, fellowship, summit, or student-friendly gig
-- <76: Ineligible nationality, Master's/PhD-only, irrelevant senior local corporate job, or weak value
+- 88-100: Top match (Fully Funded Bachelor's/Common App full-ride open to Ethiopians, Amharic/English Transcription/AI Data job, remote Flutter/Tech internship, or major hackathon/grant)
+- 72-87: Solid undergraduate-eligible scholarship, fellowship, summit, competition, or student-friendly gig
+- <72: Ineligible nationality, Master's/PhD-only, senior corporate job (Accountant, Store Keeper, Manager), or weak value
 
-Return ONLY a valid JSON object:
-{{
-  "is_legit": true/false,
-  "is_undergrad_eligible": true/false,
-  "degree_level": "Bachelor's / Undergraduate | Open to Undergrads (Tech/Job/Hackathon/Grant/Internship) | Master's/PhD Only",
-  "score": 0-100,
-  "verdict_badge": "🔥 100% ሞክረው (Top Priority) | ⭐ አሪፍ ዕድል (Worth Trying) | 🛡 ጥሩ Backup",
-  "category": "Bachelor's / Common App | Tech / Hackathon | Remote Internship | Transcription / Language | Ethiojobs / Afriwork | Grant / Summit",
-  "official_title": "Clean, punchy title",
-  "funding": "Fully Funded / Salary / Pay Rate / Cash Prize / Paid Internship",
-  "deadline": "YYYY-MM-DD or Rolling",
-  "eligibility": "Short clear eligibility note confirming Ethiopian & Undergraduate eligibility",
-  "scam_check": "ነፃ እና በችሎታ (Verified Free & Merit-Based)",
-  "amharic_brief": "ግልጽ እና አጭር የአማርኛ ማብራሪያ (1-2 ዓረፍተ ነገር)",
-  "mentor_advice_amharic": "ለአንተ በግል የተዘጋጀ የሜንቶር ምክር በአማርኛ (2-3 ዓረፍተ ነገር)",
-  "action_steps": "Exact first step or documents needed"
-}}
+Return ONLY a valid JSON array with one object per item:
+[
+  {{
+    "idx": 0,
+    "is_legit": true/false,
+    "is_undergrad_eligible": true/false,
+    "degree_level": "Bachelor's / Undergraduate | Open to Undergrads (Tech/Job/Hackathon/Grant/Internship) | Master's/PhD Only",
+    "score": 0-100,
+    "verdict_badge": "🔥 100% ሞክረው (Top Priority) | ⭐ አሪፍ ዕድል (Worth Trying) | 🛡 ጥሩ Backup",
+    "category": "Bachelor's / Common App | Tech / Hackathon | Remote Internship | Transcription / Language | Ethiojobs / Afriwork | Grant / Summit",
+    "official_title": "Clean, punchy title",
+    "funding": "Fully Funded / Salary / Pay Rate / Cash Prize / Paid Internship",
+    "deadline": "YYYY-MM-DD or Rolling",
+    "eligibility": "Short eligibility note confirming Ethiopian & Undergraduate eligibility",
+    "scam_check": "ነፃ እና በችሎታ (Verified Free & Merit-Based)",
+    "amharic_brief": "ግልጽ እና አጭር የአማርኛ ማብራሪያ (1-2 ዓረፍተ ነገር)",
+    "mentor_advice_amharic": "ለአንተ በግል የተዘጋጀ የሜንቶር ምክር በአማርኛ (2 ዓረፍተ ነገር)",
+    "action_steps": "Exact first step or documents needed"
+  }}
+]
+
+ITEMS TO EVALUATE:
+{"".join(formatted_items)}
 """
     try:
         response = client.models.generate_content(
@@ -503,12 +486,12 @@ Return ONLY a valid JSON object:
             contents=prompt,
             config=types.GenerateContentConfig(temperature=0.15),
         )
-        result = extract_json(response.text)
-        if isinstance(result, dict):
-            return result
+        res = extract_json(response.text)
+        if isinstance(res, list):
+            return res
     except Exception as e:
-        print(f"[AI Eval Error] {item['url']}: {e}")
-    return None
+        print(f"[Batch Eval Error] {e}")
+    return []
 
 
 # ==========================================
@@ -539,7 +522,7 @@ def send_telegram(text, url=""):
 
 def format_telegram_alert(item, ev):
     score = int(ev.get("score", 0))
-    verdict = html.escape(str(ev.get("verdict_badge") or ("🔥 100% ሞክረው" if score >= 90 else "⭐ አሪፍ ዕድል")))
+    verdict = html.escape(str(ev.get("verdict_badge") or ("🔥 100% ሞክረው" if score >= 88 else "⭐ አሪፍ ዕድል")))
     title = html.escape(str(ev.get("official_title") or item["title"]))
     category = html.escape(str(ev.get("category", "Opportunity")))
     degree = html.escape(str(ev.get("degree_level", "Open to Undergrads")))
@@ -606,14 +589,16 @@ def update_readme(history):
 # MAIN AUTONOMOUS LOOP
 # ==========================================
 def main():
-    print(f"=== MeritRadar AI v5 (Rotating Search + Ethiopia Eligibility Shield) Starting ({TODAY}) ===")
+    print(f"=== MeritRadar AI v6 (Fast Batch Brain + Real URLs) Starting ({TODAY}) ===")
     seen_data = load_seen()
     seen_ids = set(seen_data["ids"])
 
     process_telegram_copilot(seen_data)
 
     b1_undergrad = hunt_undergrad_and_commonapp()
+    time.sleep(2)
     b2_tech_global = hunt_tech_internships_grants_linkedin()
+    time.sleep(2)
     b3_ethio_jobs = hunt_ethiopia_jobs_and_transcription()
     b4_rss = collect_rss_opportunities(max_per_feed=3)
     b5_telegram = collect_telegram_channels(max_per_channel=4)
@@ -629,45 +614,58 @@ def main():
             fresh.append(c)
             batch_ids.add(uid)
 
-    print(f"Collected {len(all_candidates)} total | {len(fresh)} brand-new candidates across all domains.")
+    print(f"Collected {len(all_candidates)} total | {len(fresh)} brand-new candidates.")
 
-    MAX_EVAL_PER_RUN = 24
+    to_process = fresh[:18]
     gems_found = 0
+    BATCH_SIZE = 6
 
-    for item in fresh[:MAX_EVAL_PER_RUN]:
-        print(f"Evaluating [{item['source']}]: {item['title'][:60]}...")
-        ev = deep_evaluate(item)
-        if not ev:
-            continue
+    for start in range(0, len(to_process), BATCH_SIZE):
+        chunk = to_process[start:start + BATCH_SIZE]
+        print(f"Evaluating batch {start // BATCH_SIZE + 1} ({len(chunk)} items)...")
+        evaluations = evaluate_batch(chunk)
 
-        seen_data["ids"].append(item["uid"])
-        is_legit = to_bool(ev.get("is_legit", False))
-        is_undergrad = to_bool(ev.get("is_undergrad_eligible", False))
-        deg_level = str(ev.get("degree_level", "")).lower()
-        score = int(ev.get("score", 0))
+        eval_map = {}
+        for ev in evaluations:
+            if isinstance(ev, dict) and "idx" in ev:
+                try:
+                    eval_map[int(ev["idx"])] = ev
+                except Exception:
+                    pass
 
-        if "master" in deg_level or "phd" in deg_level or "postdoc" in deg_level:
-            if "bachelor" not in deg_level and "undergrad" not in deg_level and "open to undergrads" not in deg_level:
-                is_undergrad = False
+        for idx, item in enumerate(chunk):
+            ev = eval_map.get(idx)
+            if not ev:
+                continue
 
-        if is_legit and is_undergrad and score >= MIN_SCORE:
-            gems_found += 1
-            msg = format_telegram_alert(item, ev)
-            send_telegram(msg, item["url"])
-            seen_data["history"].append({
-                "date_found": TODAY,
-                "score": score,
-                "category": ev.get("category", "Opportunity"),
-                "title": ev.get("official_title") or item["title"],
-                "funding": ev.get("funding", "Verified"),
-                "deadline": ev.get("deadline", "Check Link"),
-                "url": item["url"],
-            })
-            print(f"  ✅ DELIVERED ({score}/100)")
-        else:
-            print(f"  ❌ Filtered out (legit={is_legit}, undergrad={is_undergrad}, score={score})")
+            seen_data["ids"].append(item["uid"])
+            is_legit = to_bool(ev.get("is_legit", False))
+            is_undergrad = to_bool(ev.get("is_undergrad_eligible", False))
+            deg_level = str(ev.get("degree_level", "")).lower()
+            score = int(ev.get("score", 0))
 
-        time.sleep(2.5)
+            if "master" in deg_level or "phd" in deg_level or "postdoc" in deg_level:
+                if "bachelor" not in deg_level and "undergrad" not in deg_level and "open to undergrads" not in deg_level:
+                    is_undergrad = False
+
+            if is_legit and is_undergrad and score >= MIN_SCORE:
+                gems_found += 1
+                msg = format_telegram_alert(item, ev)
+                send_telegram(msg, item["url"])
+                seen_data["history"].append({
+                    "date_found": TODAY,
+                    "score": score,
+                    "category": ev.get("category", "Opportunity"),
+                    "title": ev.get("official_title") or item["title"],
+                    "funding": ev.get("funding", "Verified"),
+                    "deadline": ev.get("deadline", "Check Link"),
+                    "url": item["url"],
+                })
+                print(f"  ✅ DELIVERED ({score}/100): {item['title'][:50]}")
+            else:
+                print(f"  ❌ Filtered ({score}/100): {item['title'][:50]}")
+
+        time.sleep(3)
 
     save_seen(seen_data)
     update_readme(seen_data["history"])
