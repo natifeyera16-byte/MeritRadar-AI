@@ -4,12 +4,14 @@
 
 An autonomous AI agent built with **Python**, **Gemini 3.5 Flash-Lite**, and **GitHub Actions**. Every 2 hours, it scans **Bachelor's scholarships & Common App**, **Tech/AI hackathons**, **Worldwide Remote Jobs & internships**, **Ethiojobs**, **Afriwork**, global opportunity portals, and live Telegram channels, blocks pay-to-play scams and ineligible/Master's mismatches, drafts ready-to-send job proposals, tracks saved deadlines with automatic reminders, and deploys an interactive web dashboard.
 
-**Last Autonomous Scan (UTC):** `2026-12-16 16:26 UTC`
+**Last Autonomous Scan (UTC):** `2026-12-16 18:29 UTC`
 
 ## 🏆 Latest Verified Opportunities & Jobs
 
 | Score | Category | Opportunity / Role | Pay / Funding | Deadline | Link |
 | :---: | :--- | :--- | :--- | :--- | :---: |
+| **88** | Bachelor's / Common App | University of Bristol Think Big Scholarships 2027 | Tuition fee waivers and living allowances | 2027 Intake | [Open](https://news.google.com/rss/articles/CBMizAFBVV95cUxOYjFpRV9FMFVhemxSZE90R29UVWNYNXZMWno0aU0zd3FVa280a3JGVTlwY0w0VVJkeGk1QkM0djBNcnZGN2VLdlJpV1prMDhBSnBRUF9qRkVfcDlYTlJGWGJ2ZVNkS1RZM1VSUWlyVUZwWE55cFE2VG8xMzRZNU9JU0NIWW5SemFfTkE4UFVTTm9xVm1qX3BVQXNoc05ST1QwbWtKNHRoaTJlQ0lTNGR1YXZhUnliSE00T2lQWWVSMDhIN3k5T0ZEbFpPLTk?oc=5) |
+| **90** | Bachelor's / Common App | 5 Fully Funded Scholarships to Study Abroad in 2027 | Fully Funded | 2027 Intakes | [Open](https://news.google.com/rss/articles/CBMisAFBVV95cUxNZFczNDlDS0tVX1dkd2hjWFRjX183Y0taa3lyR0pDUERvbHZBeFM3a29UWDM3RnNuWlhQWldLMVA1NHdBZllLc2U2dmdBeDNCeHhXR3NTVGc1VmZWd1RISWdUaUFLMlpFMVdyWEVlVklFZS1VaklPY3dMUGtnVG56aXlSOC1JVFZjNGxYU3Y0NTdLWGs2bUI4Snp6TE91RHdqOVB1MkxJMGdYdjlBSDR4NtIBtgFBVV95cUxQYzJOc3kwd0NzYml6dmdjXzlmbnIzQVZWcWdycjBsWWphSndxSU9ubm51Z1lORWU1ejVzUE9KYTE2ZjNueFowQ09iR1FuUmdJMmtXVDVNZmhudGROeHRaZXNWcFE0aTh3SS1qSDlZOWV5WV9XU2FKeWdrMm5lZlZVeUhPTHI1X2x4NGQ5TWtqdnZydjZqNXRZeXYyVEtjUEd6RldmVkw1ektKN2NMUlZuZnZfc09BQQ?oc=5) |
 | **88** | Transcription / Language | Freelance Writer at IAPWE | $50-$75 /hour ($20 per 100 words) | Rolling | [Open](https://remotive.com/remote-jobs/writing/freelance-writer-1185979) |
 | **75** | Tech / Hackathon | Computer Science Internships Guide for 2027 | Varies by Company | Rolling | [Open](https://news.google.com/rss/articles/CBMib0FVX3lxTFBmTllxR1ctbE5Zb2JsZkUxZUZnN1pmT1Y0M2Q1NUFJMDJwd3JQWUtuUUJRTHJMZ3JGQXBCbEM4TlRHcXU0Y29PZ2tqVTlVb192WENYdlROYTBYOXFGcUxaTkpqZHhQYnQ4TTBkejNyZw?oc=5) |
 | **95** | Bachelor's / Common App | Debrecen Full-Time Undergraduate Scholarships for Ethiopians | Fully Funded | Rolling / Annual Cycle | [Open](https://news.google.com/rss/articles/CBMicEFVX3lxTE1vQlkyVGVPOFh0cWE5MC1YQWllanZ4WTNwLVpGSUdscjM3SFdiNmZaWTRYd1ZGajhUN1NLTjZlT2NNaE1fVGlBUW9hU2tJZ0VQNU1wQVl1NDU3LThRdDVvdXBuQy1yTnREWmkyS3otSmw?oc=5) |
