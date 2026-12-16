@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeritRadar AI — Live Opportunity Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 60px;
+    }
+    .container { max-width: 1050px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-num { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    input[type="search"] {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input[type="search"]:focus { border-color: var(--accent); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+    .score {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green);
+    }
+    .title { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .meta { font-size: 0.84rem; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+    .mentor {
+      font-size: 0.85rem;
+      background: rgba(255,255,255,0.03);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: #e5e7eb;
+    }
+    .actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .btn-primary { background: var(--accent); color: #0b1120; }
+    .btn-secondary { background: #1f2937; color: #e5e7eb; }
+    .empty { color: var(--muted); text-align: center; padding: 40px 10px; grid-column: 1 / -1; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 36px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 MeritRadar AI</h1>
+      <p class="subtitle">Autonomous Undergraduate Scholarships, Tech Hackathons, Remote Jobs &amp; Scam-Shield Radar — Built by Natnael Feyera</p>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="s-total">0</div><div class="stat-label">Verified Opportunities</div></div>
+      <div class="stat"><div class="stat-num" id="s-saved">0</div><div class="stat-label">Saved for Deadlines</div></div>
+      <div class="stat"><div class="stat-num" id="s-applied">0</div><div class="stat-label">Applied</div></div>
+      <div class="stat"><div class="stat-num" id="s-scan" style="font-size:0.95rem;padding-top:6px;">-</div><div class="stat-label">Last Autonomous Scan</div></div>
+    </div>
+
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search scholarships, tech, transcription, countries..." />
+      <div class="pills" id="pills"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      Powered by Python, Gemini 3.5 Flash-Lite &amp; GitHub Actions •
+      <a href="https://github.com/natifeyera16-byte/MeritRadar-AI" target="_blank">View Source on GitHub</a>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"last_scan_utc": "2026-12-16 14:26 UTC", "channels_count": 4, "saved_ids": [], "applied_ids": [], "items": [{"date_found": "2026-12-16", "score": 88, "category": "Bachelor's / Common App", "title": "Top 10+ Scholarships in the Netherlands for International Students (NL Scholarship)", "funding": "Fully Funded / €5,000 to €15,000 stipends & tuition support", "deadline": "2027-02-01", "url": "https://www.scholars4dev.com/scholarships-in-netherlandsfor-international-students/"}, {"date_found": "2026-12-16", "score": 85, "category": "Bachelor's / Common App", "title": "Scholars4Dev New Scholarships Update (Netherlands, Korea, Singapore, Sweden)", "funding": "Fully Funded / Partial Funding", "deadline": "2027-02-05", "url": "https://www.scholars4dev.com/new-scholarships-in-the-netherlands-korea-singapore-and-sweden/"}]};
+    const savedSet = new Set(DATA.saved_ids || []);
+    const appliedSet = new Set(DATA.applied_ids || []);
+    let activeFilter = "All";
+
+    document.getElementById("s-total").textContent = DATA.items.length;
+    document.getElementById("s-saved").textContent = savedSet.size;
+    document.getElementById("s-applied").textContent = appliedSet.size;
+    document.getElementById("s-scan").textContent = DATA.last_scan_utc;
+
+    const filters = ["All", "Bachelor's", "Tech", "Jobs", "Saved"];
+    const pillsEl = document.getElementById("pills");
+    filters.forEach(f => {
+      const btn = document.createElement("button");
+      btn.className = "pill" + (f === activeFilter ? " active" : "");
+      btn.textContent = f;
+      btn.onclick = () => {
+        activeFilter = f;
+        document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      };
+      pillsEl.appendChild(btn);
+    });
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+    }
+
+    function calLink(item) {
+      const m = String(item.deadline || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return "";
+      const d = new Date(Date.UTC(+m[1], +m[2]-1, +m[3]));
+      const d2 = new Date(d.getTime() + 86400000);
+      const fmt = dt => dt.toISOString().slice(0,10).replace(/-/g, "");
+      const q = new URLSearchParams({
+        action: "TEMPLATE",
+        text: "Deadline: " + (item.title || "").slice(0, 80),
+        dates: fmt(d) + "/" + fmt(d2),
+        details: "MeritRadar AI Verified Opportunity\n" + (item.url || "")
+      });
+      return "https://calendar.google.com/calendar/render?" + q.toString();
+    }
+
+    function matchesFilter(item) {
+      const cat = String(item.category || "").toLowerCase();
+      if (activeFilter === "All") return true;
+      if (activeFilter === "Saved") return savedSet.has(item.uid);
+      if (activeFilter === "Bachelor's") return cat.includes("bachelor") || cat.includes("common app") || cat.includes("scholarship");
+      if (activeFilter === "Tech") return cat.includes("tech") || cat.includes("hackathon") || cat.includes("grant") || cat.includes("summit");
+      if (activeFilter === "Jobs") return cat.includes("job") || cat.includes("afriwork") || cat.includes("ethio") || cat.includes("transcription") || cat.includes("internship");
+      return true;
+    }
+
+    function render() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const grid = document.getElementById("grid");
+      const list = DATA.items.filter(item => {
+        if (!matchesFilter(item)) return false;
+        if (!q) return true;
+        const blob = [item.title, item.category, item.funding, item.deadline, item.mentor_advice].join(" ").toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty">No verified opportunities match this filter yet. Check back after the next 2-hour scan!</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const cUrl = calLink(item);
+        const statusTag = appliedSet.has(item.uid) ? " • 🎉 Applied" : (savedSet.has(item.uid) ? " • 📌 Saved" : "");
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span class="badge">${esc(item.category || "Opportunity")}${statusTag}</span>
+              <span class="score">${esc(item.score || 0)}/100</span>
+            </div>
+            <div class="title">${esc(item.title)}</div>
+            <div class="meta">
+              <div>💰 <b>Funding/Pay:</b> ${esc(item.funding || "Verified")}</div>
+              <div>⏳ <b>Deadline:</b> ${esc(item.deadline || "Check Link")}</div>
+            </div>
+            ${item.mentor_advice ? `<div class="mentor">🧠 ${esc(item.mentor_advice)}</div>` : ""}
+            <div class="actions">
+              <a class="btn btn-primary" href="${esc(item.url)}" target="_blank" rel="noopener">🚀 Apply</a>
+              ${cUrl ? `<a class="btn btn-secondary" href="${esc(cUrl)}" target="_blank" rel="noopener">📅 Calendar</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("search").addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "ids": [
     "e3d644be4e7fd6e1",
     "4a03f4767ee57b0f",
@@ -9,7 +9,10 @@
     "cf17ec16875af833",
     "f91665c6b53f07a1",
     "327a06faefd4b96b",
-    "4dc26c5cb9104f0e"
+    "4dc26c5cb9104f0e",
+    "dfb01a8b4b8fa94e",
+    "b22bb73563b3b065",
+    "dfa28459d7c55632"
   ],
   "history": [
     {
@@ -32,5 +35,10 @@
     }
   ],
   "tg_offset": 0,
-  "copilot_notes": []
+  "copilot_notes": [],
+  "custom_channels": [],
+  "removed_default_channels": [],
+  "saved": {},
+  "applied": [],
+  "item_cache": {}
 }
