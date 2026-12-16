@@ -21,14 +21,14 @@ TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 MODEL_NAME = "gemini-2.5-flash"
 SEEN_FILE = "seen.json"
 README_FILE = "README.md"
-MIN_SCORE = 80  # Only elite opportunities (80+/100) get delivered
+MIN_SCORE = 78  # High-signal threshold (out of 100)
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                   "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
 }
 
-# Broad Global RSS Feeds (All fields: Scholarships, Tech, Grants, Fellowships, Youth)
+# Broad Global RSS Feeds
 RSS_FEEDS = [
     "https://www.opportunitiesforafricans.com/feed/",
     "https://opportunitydesk.org/feed/",
@@ -37,11 +37,13 @@ RSS_FEEDS = [
     "https://www.afterschoolafrica.com/feed/",
 ]
 
-# Public Telegram Channels (Add any public scholarship/tech channel username here without @)
+# Official Ethiopian Job Channels + Global Opportunity Telegram Channels
 TELEGRAM_CHANNELS = [
-    "opportunitiesforafricans",
-    "opportunitydesk",
-    "youthop",
+    "freelance_ethio",           # Afriwork Official
+    "ethiojobsofficial",         # Ethiojobs Official
+    "opportunitiesforafricans",  # Global / Africa Opportunities
+    "opportunitydesk",           # Global Scholarships & Fellowships
+    "youthop",                   # Youth Opportunities
 ]
 
 client = genai.Client(api_key=GEMINI_API_KEY)
@@ -62,9 +64,8 @@ def load_seen():
 
 
 def save_seen(data):
-    # Keep last 2000 seen IDs and last 50 verified gems for README dashboard
-    data["ids"] = data["ids"][-2000:]
-    data["history"] = data["history"][-50:]
+    data["ids"] = data["ids"][-2500:]
+    data["history"] = data["history"][-60:]
     with open(SEEN_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
@@ -77,12 +78,10 @@ def extract_json(raw_text):
     if not raw_text:
         return None
     cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text.strip(), flags=re.MULTILINE)
-    # Try direct parse first
     try:
         return json.loads(cleaned)
     except Exception:
         pass
-    # Fallback: find first JSON array or object
     match = re.search(r"(\[.*\]|\{.*\})", cleaned, flags=re.DOTALL)
     if match:
         try:
@@ -93,7 +92,6 @@ def extract_json(raw_text):
 
 
 def fetch_page_text(url, max_chars=4500):
-    """Deep-reads the actual webpage so AI can inspect fine print & hidden fees."""
     try:
         resp = requests.get(url, headers=HEADERS, timeout=12, allow_redirects=True)
         if resp.status_code != 200:
@@ -108,33 +106,28 @@ def fetch_page_text(url, max_chars=4500):
 
 
 # ==========================================
-# SOURCE 1: GLOBAL LIVE WEB & LINKEDIN HUNTER
+# SOURCE 1A: GLOBAL, COMMON APP & LINKEDIN HUNTER
 # ==========================================
-def hunt_live_web_and_linkedin():
-    """Uses Gemini + Live Google Search to hunt across the entire web & LinkedIn."""
+def hunt_global_commonapp_linkedin():
     prompt = f"""
 Today's date is {TODAY}.
-You are an elite autonomous global opportunity scout. Search the live web AND LinkedIn posts (site:linkedin.com/posts)
-for NEW, currently open, high-value, 100% FREE / FULLY FUNDED global opportunities open to international / African / Ethiopian applicants
-(especially ambitious university students, undergraduates, young innovators, and tech builders).
-
-Cover ALL domains broadly—do NOT restrict to one field:
-1. Fully funded undergraduate/graduate scholarships & exchange programs
-2. Tech, AI, coding, innovation competitions, hackathons & global fellowships
-3. Remote international internships (UN, UNICEF, tech giants, research labs, NGOs)
-4. Global youth leadership summits, fully funded conferences, and startup/youth grants
+You are an autonomous global opportunity hunter. Use Google Search to find NEW, currently open, 100% FREE / FULLY FUNDED
+opportunities open to Ethiopian / African / international applicants across ALL fields:
+1. Common App undergraduate universities offering full-ride scholarships / 100% demonstrated need & fee waivers for international students with upcoming deadlines
+2. LinkedIn posts (site:linkedin.com/posts) announcing scholarships, fellowships, remote internships, AI/tech hackathons, or funded youth programs
+3. Global fully funded scholarships, research exchanges, innovation grants, and tech competitions
 
 STRICT EXCLUSIONS:
-- NO paid programs, NO registration fees, NO "pay to attend" diplomacy simulations or certificate traps.
-- NO expired deadlines (deadline MUST be after {TODAY} or rolling).
+- NO paid programs, NO registration/membership/certificate fees.
+- NO expired deadlines (must be after {TODAY} or rolling).
 
-Return ONLY a valid JSON array of up to 8 distinct opportunities in this exact schema:
+Return ONLY a valid JSON array of up to 7 distinct items:
 [
   {{
-    "title": "Exact official program name",
-    "url": "Direct official application or announcement URL",
-    "source": "Live Web / LinkedIn",
-    "summary": "Brief details including funding, eligibility, and deadline"
+    "title": "Official program or university opportunity name",
+    "url": "Direct official URL",
+    "source": "Common App / LinkedIn / Global Web",
+    "summary": "Funding, eligibility, and deadline details"
   }}
 ]
 """
@@ -151,14 +144,61 @@ Return ONLY a valid JSON array of up to 8 distinct opportunities in this exact s
         if isinstance(items, list):
             return [i for i in items if isinstance(i, dict) and i.get("url")]
     except Exception as e:
-        print(f"[Live Hunter Error] {e}")
+        print(f"[Global/CommonApp/LinkedIn Error] {e}")
+    return []
+
+
+# ==========================================
+# SOURCE 1B: ETHIOJOBS, AFRIWORK & TRANSCRIPTION HUNTER
+# ==========================================
+def hunt_ethiopia_jobs_and_transcription():
+    prompt = f"""
+Today's date is {TODAY}.
+Use Google Search to find CURRENTLY OPEN jobs & freelance gigs on:
+- site:ethiojobs.net
+- site:afriworket.com
+- Remote international platforms hiring from Ethiopia
+
+PRIORITY ROLES TO HUNT:
+1. Amharic or English Transcription, Audio Transcriber, AI Speech/Language Data Annotation, Subtitling, or Proofreading
+2. Amharic <-> English Translation (NOT requiring Chinese, Oromo-only, Somali-only, or Tigrinya-only)
+3. Remote / Part-time / Entry-level / Student-friendly Tech, Mobile App (Flutter), IT, Data Entry, Tutoring, or Paid Internships in Addis Ababa or Remote
+
+STRICT EXCLUSIONS:
+- NO expired deadlines (deadline MUST be on or after {TODAY}).
+- NO roles requiring 5+ years senior experience or unpaid scams.
+
+Return ONLY a valid JSON array of up to 7 distinct openings:
+[
+  {{
+    "title": "Exact Job Title & Company",
+    "url": "Direct job posting URL",
+    "source": "Ethiojobs / Afriwork / Remote",
+    "summary": "Role type (Remote/On-site), language/skill requirements, pay if listed, and deadline"
+  }}
+]
+"""
+    try:
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                tools=[types.Tool(google_search=types.GoogleSearch())],
+                temperature=0.2,
+            ),
+        )
+        items = extract_json(response.text)
+        if isinstance(items, list):
+            return [i for i in items if isinstance(i, dict) and i.get("url")]
+    except Exception as e:
+        print(f"[Ethiojobs/Afriwork Hunter Error] {e}")
     return []
 
 
 # ==========================================
 # SOURCE 2: GLOBAL OPPORTUNITY PORTALS (RSS)
 # ==========================================
-def collect_rss_opportunities(max_per_feed=5):
+def collect_rss_opportunities(max_per_feed=3):
     candidates = []
     for feed_url in RSS_FEEDS:
         try:
@@ -180,7 +220,7 @@ def collect_rss_opportunities(max_per_feed=5):
 
 
 # ==========================================
-# SOURCE 3: PUBLIC TELEGRAM CHANNELS
+# SOURCE 3: PUBLIC TELEGRAM CHANNELS (AFRIWORK, ETHIOJOBS & GLOBAL)
 # ==========================================
 def collect_telegram_channels(max_per_channel=4):
     candidates = []
@@ -201,7 +241,8 @@ def collect_telegram_channels(max_per_channel=4):
                 post_url = link_el.get("href", "")
                 if len(text) < 40 or not post_url:
                     continue
-                # Grab first external link inside the Telegram post if available
+                if "closed" in text.lower()[:80]:
+                    continue
                 ext_url = post_url
                 for a in text_el.find_all("a", href=True):
                     href = a["href"]
@@ -212,7 +253,7 @@ def collect_telegram_channels(max_per_channel=4):
                     "title": text[:90] + ("..." if len(text) > 90 else ""),
                     "url": ext_url,
                     "source": f"Telegram @{channel}",
-                    "summary": text[:1000],
+                    "summary": text[:1100],
                 })
         except Exception as e:
             print(f"[Telegram Scrape Error] @{channel}: {e}")
@@ -220,17 +261,18 @@ def collect_telegram_channels(max_per_channel=4):
 
 
 # ==========================================
-# AI DEEP BRAIN: SCAM SHIELD & MERIT EVALUATOR
+# AI DEEP BRAIN: SCAM SHIELD & SMART EVALUATOR
 # ==========================================
 def deep_evaluate(item):
     page_text = fetch_page_text(item["url"])
     prompt = f"""
 Today's date is {TODAY}.
-You are a ruthless, razor-sharp Opportunity Verification AI protecting an ambitious Ethiopian university student
-who wants to stay ahead globally across ALL valuable domains (Scholarships, Tech/AI, Competitions, Internships, Fellowships, Grants, Leadership).
+You are a sharp, high-precision Opportunity & Job Verification AI for an ambitious Ethiopian university student
+fluent in Amharic and English, seeking BOTH:
+(A) Global Opportunities: Fully funded undergraduate/international scholarships (including Common App), tech/AI competitions, fellowships, grants, remote internships, youth summits.
+(B) Jobs & Freelance Gigs (Ethiojobs, Afriwork, LinkedIn, Remote): Especially Transcription (Amharic/English), AI Data Annotation, Translation (Amharic/English), Remote Tech/Flutter/IT, Entry-level Internships, Data Entry, or Tutoring.
 
-Analyze this opportunity deeply using BOTH the summary and the actual webpage text below:
-
+Analyze this candidate deeply:
 TITLE: {item['title']}
 SOURCE: {item['source']}
 URL: {item['url']}
@@ -238,30 +280,30 @@ SUMMARY: {item['summary']}
 FULL WEBPAGE CONTENT:
 {page_text if page_text else "[Webpage blocked scraping - judge strictly from summary and URL credibility]"}
 
-CRITICAL EVALUATION RULES:
+STRICT FILTERING RULES:
 1. SCAM & FEE SHIELD: Immediately reject (is_legit: false, score: 0) if there is ANY application/registration/membership/certificate fee,
-   personal bank account payment, "first-payment first-confirmation" model, or unofficial third-party pretending to be UN/AU/famous body.
-2. DEADLINE CHECK: Reject if the deadline has already passed (before {TODAY}).
-3. ELIGIBILITY: Must be open to Ethiopians, Africans, or Global/International applicants.
-4. BROAD VALUE: Accept ANY high-impact domain (Undergraduate/Grad Scholarships, Tech/Coding/AI Hackathons, Remote Internships,
-   Research Programs, Fellowships, Startup Grants, Fully-Funded Youth Summits).
-5. SCORING (0-100):
-   - 90-100: World-class, 100% fully funded / prestigious / high-reward
-   - 80-89: Very strong, genuinely free, merit-based, career-boosting
-   - <80: Weak, vague, overly narrow (e.g. PhD-only or US-citizens-only), or questionable
+   personal bank deposit, "first-payment first-confirmation", or fake agency scam.
+2. DEADLINE CHECK: Reject if deadline is before {TODAY} or post says CLOSED.
+3. PRACTICAL FIT FILTER:
+   - Reject jobs requiring 4+ years senior experience, PhD-only, female-only, or languages other than Amharic/English (e.g., reject Chinese-only or Afaan Oromoo-only jobs).
+   - Prioritize Transcription/Translation (Amharic/English), Remote/Part-time/Freelance Tech & Internships, Common App full-ride scholarships, and elite global merit programs.
+4. SCORING (0-100):
+   - 90-100: Direct match (e.g. Amharic/English Transcription job, top fully funded scholarship/Common App full-ride, elite remote tech internship/fellowship)
+   - 78-89: Strong, genuinely free/paid, accessible opportunity worth acting on immediately
+   - <78: Irrelevant local full-time senior corporate role (e.g. Store Keeper, Senior Accountant, Construction Manager), narrow eligibility, or weak value
 
 Return ONLY a valid JSON object:
 {{
   "is_legit": true/false,
   "score": 0-100,
-  "category": "Scholarship | Fellowship | Tech/Hackathon | Internship | Grant | Summit | Other",
+  "category": "Transcription/Language | Ethiojobs/Afriwork | Common App | Scholarship | Tech/Remote | Fellowship/Grant",
   "official_title": "Clean concise title",
-  "funding": "e.g., 100% Fully Funded / Free + Cash Prize / Paid Remote Internship",
+  "funding": "Salary / Pay Rate / 100% Fully Funded / Free + Prize",
   "deadline": "YYYY-MM-DD or Rolling",
   "eligibility": "Short eligibility note",
-  "scam_check": "Passed - 100% Free & Merit-Based (or reason rejected)",
-  "why_it_matters": "2 sharp sentences explaining why this puts the applicant ahead globally",
-  "action_steps": "Exact documents or first step needed to apply",
+  "scam_check": "Passed - Verified Legit (or rejection reason)",
+  "why_it_matters": "2 sharp sentences on why this is worth applying for now",
+  "action_steps": "Exact first step or documents needed",
   "amharic_brief": "አጭርና ግልጽ የአማርኛ ማጠቃለያ (2 ዓረፍተ ነገር)"
 }}
 """
@@ -302,10 +344,10 @@ def format_telegram_alert(item, ev):
     title = html.escape(str(ev.get("official_title") or item["title"]))
     category = html.escape(str(ev.get("category", "Opportunity")))
     score = ev.get("score", 0)
-    funding = html.escape(str(ev.get("funding", "Free / Merit-Based")))
+    funding = html.escape(str(ev.get("funding", "Verified")))
     deadline = html.escape(str(ev.get("deadline", "Check Link")))
-    elig = html.escape(str(ev.get("eligibility", "International / Ethiopia")))
-    scam = html.escape(str(ev.get("scam_check", "Verified Free")))
+    elig = html.escape(str(ev.get("eligibility", "Open")))
+    scam = html.escape(str(ev.get("scam_check", "Verified Legit")))
     why = html.escape(str(ev.get("why_it_matters", "")))
     steps = html.escape(str(ev.get("action_steps", "")))
     amharic = html.escape(str(ev.get("amharic_brief", "")))
@@ -313,17 +355,17 @@ def format_telegram_alert(item, ev):
     url = html.escape(str(item["url"]))
 
     return (
-        f"🚨 <b>VERIFIED GLOBAL GEM ({score}/100)</b>\n"
+        f"🚨 <b>VERIFIED ALERT ({score}/100)</b>\n"
         f"🏷 <b>{category}</b> | 📡 {source}\n\n"
         f"🎯 <b>{title}</b>\n\n"
         f"🇪🇹 <b>በአጭሩ:</b> {amharic}\n\n"
-        f"💰 <b>Funding:</b> {funding}\n"
+        f"💰 <b>Pay / Funding:</b> {funding}\n"
         f"⏳ <b>Deadline:</b> {deadline}\n"
         f"🌍 <b>Eligibility:</b> {elig}\n"
         f"🛡 <b>Scam Shield:</b> {scam}\n\n"
-        f"⚡ <b>Why It Matters:</b> {why}\n"
+        f"⚡ <b>Why Act Now:</b> {why}\n"
         f"📋 <b>Next Step:</b> {steps}\n\n"
-        f"🔗 <a href=\"{url}\">Apply / View Official Page</a>"
+        f"🔗 <a href=\"{url}\">Open Official Link</a>"
     )
 
 
@@ -332,28 +374,28 @@ def format_telegram_alert(item, ev):
 # ==========================================
 def update_readme(history):
     lines = [
-        "# 🚀 MeritRadar AI — Autonomous Global Opportunity & Scam-Shield Agent",
+        "# 🚀 MeritRadar AI — Autonomous Global Opportunity, Job & Scam-Shield Agent",
         "",
         "An autonomous AI agent built with **Python**, **Gemini 2.5 Flash + Live Google Search Grounding**, "
-        "and **GitHub Actions**. Every 6 hours, it scans global opportunity portals, public Telegram channels, "
-        "LinkedIn posts, and the live web, deep-reads application pages to filter out hidden fees & pay-to-play scams, "
-        "and delivers verified merit-based global opportunities in real time.",
+        "and **GitHub Actions**. Every 6 hours, it scans **Common App**, **LinkedIn**, **Ethiojobs**, **Afriwork**, "
+        "global opportunity portals, and live Telegram channels, deep-reads pages to block pay-to-play scams, "
+        "and delivers verified scholarships, remote/transcription gigs, and tech opportunities straight to Telegram.",
         "",
         f"**Last Autonomous Scan (UTC):** `{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}`",
         "",
-        "## 🏆 Latest Verified Opportunities (Score 80+/100)",
+        "## 🏆 Latest Verified Opportunities & Jobs",
         "",
-        "| Score | Category | Opportunity | Funding | Deadline | Link |",
+        "| Score | Category | Opportunity / Role | Pay / Funding | Deadline | Link |",
         "| :---: | :--- | :--- | :--- | :--- | :---: |",
     ]
-    for h in reversed(history[-25:]):
+    for h in reversed(history[-30:]):
         title = str(h.get("title", "")).replace("|", "-")
         cat = str(h.get("category", "")).replace("|", "-")
         fund = str(h.get("funding", "")).replace("|", "-")
         dl = str(h.get("deadline", "")).replace("|", "-")
         url = h.get("url", "#")
         score = h.get("score", 0)
-        lines.append(f"| **{score}** | {cat} | {title} | {fund} | {dl} | [Apply]({url}) |")
+        lines.append(f"| **{score}** | {cat} | {title} | {fund} | {dl} | [Open]({url}) |")
 
     with open(README_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
@@ -363,17 +405,17 @@ def update_readme(history):
 # MAIN AUTONOMOUS LOOP
 # ==========================================
 def main():
-    print(f"=== MeritRadar AI Starting ({TODAY}) ===")
+    print(f"=== MeritRadar AI v2 Starting ({TODAY}) ===")
     seen_data = load_seen()
     seen_ids = set(seen_data["ids"])
 
-    # 1. Gather broadly from all 3 intelligence layers
+    # Gather from ALL layers autonomously
     all_candidates = []
-    all_candidates.extend(hunt_live_web_and_linkedin())
-    all_candidates.extend(collect_rss_opportunities(max_per_feed=4))
-    all_candidates.extend(collect_telegram_channels(max_per_channel=3))
+    all_candidates.extend(hunt_global_commonapp_linkedin())
+    all_candidates.extend(hunt_ethiopia_jobs_and_transcription())
+    all_candidates.extend(collect_rss_opportunities(max_per_feed=3))
+    all_candidates.extend(collect_telegram_channels(max_per_channel=4))
 
-    # Deduplicate fresh candidates
     fresh = []
     batch_ids = set()
     for c in all_candidates:
@@ -385,8 +427,7 @@ def main():
 
     print(f"Collected {len(all_candidates)} total | {len(fresh)} brand-new candidates.")
 
-    # Cap per run to stay fast & well inside Gemini free tier (runs every 6 hours)
-    MAX_EVAL_PER_RUN = 18
+    MAX_EVAL_PER_RUN = 20
     gems_found = 0
 
     for item in fresh[:MAX_EVAL_PER_RUN]:
@@ -409,19 +450,19 @@ def main():
                 "score": score,
                 "category": ev.get("category", "Opportunity"),
                 "title": ev.get("official_title") or item["title"],
-                "funding": ev.get("funding", "Free"),
+                "funding": ev.get("funding", "Verified"),
                 "deadline": ev.get("deadline", "Check Link"),
                 "url": item["url"],
             })
-            print(f"  ✅ GEM DELIVERED ({score}/100)")
+            print(f"  ✅ DELIVERED ({score}/100)")
         else:
             print(f"  ❌ Filtered out (legit={is_legit}, score={score})")
 
-        time.sleep(3)  # Respect free-tier rate limits cleanly
+        time.sleep(3)
 
     save_seen(seen_data)
     update_readme(seen_data["history"])
-    print(f"=== Done! Delivered {gems_found} verified gems. ===")
+    print(f"=== Done! Delivered {gems_found} verified alerts. ===")
 
 
 if __name__ == "__main__":
