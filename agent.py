@@ -21,7 +21,7 @@ TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 MODEL_NAME = "gemini-3.5-flash-lite"
 SEEN_FILE = "seen.json"
 README_FILE = "README.md"
-MEMORY_VERSION = 4  # Auto-resets memory for balanced multi-domain mode
+MEMORY_VERSION = 4
 MIN_SCORE = 76
 
 HEADERS = {
@@ -29,18 +29,18 @@ HEADERS = {
                   "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
 }
 
-# Applicant Profile (Used by the AI Mentor to give tailored advice)
 USER_PROFILE = (
-    "Ambitious 2nd-year undergraduate university student in Ethiopia with a 3.98 GPA. "
-    "Builds mobile apps (Flutter/Dart) and Python/AI tools on GitHub, works as a private "
-    "Math/Science/English tutor, and is fluent in Amharic & English (does NOT speak Afaan Oromoo). "
-    "LOOKING FOR ALL HIGH-VALUE OPPORTUNITIES: "
-    "1) Fully Funded Undergraduate (Bachelor's / BSc) degrees abroad (CS, IT, AI, STEM, or all fields) & Common App full-rides (NO Master's/PhD). "
-    "2) Global Tech/AI hackathons, coding competitions, startup/innovation grants, remote internships (UN, tech, research), and funded youth summits. "
-    "3) Student-friendly jobs & freelance gigs on Ethiojobs, Afriwork, LinkedIn, or Remote: Amharic/English Transcription, AI Data Annotation, Translation, Flutter/Tech, Tutoring, or Paid Internships."
+    "Name: Natnael Feyera (Nati). 2nd-year undergraduate student at Addis Ababa Science and Technology University (AASTU) "
+    "with a 3.98 GPA (entered 2017 E.C.). Graduate of Gelan Boys Boarding Secondary School, where he served as "
+    "Secretary of the Red Cross Charity Club. Builds cross-platform mobile apps with Flutter, Dart, Riverpod, and GitHub Actions "
+    "(including FaydaFix, FaydaVerse, Reposcope, and MeritRadar AI on GitHub). Works as a private Math, Science, and English tutor "
+    "since 2023 and offers freelance app dev & Amharic-English translation on Upwork, Fiverr, and Afriwork. "
+    "Fluent in Amharic and English (does NOT speak Afaan Oromoo). "
+    "PRIMARY GOAL: 100% Fully Funded Undergraduate (Bachelor's / BSc) degrees abroad in Computer Science, IT, AI, or Software Engineering "
+    "(Common App full-rides/fee-waivers, KAIST, Stipendium Hungaricum, Turkiye Burslari, MEXT, NYU Abu Dhabi). "
+    "SECONDARY GOAL: Global tech/AI hackathons, remote internships, grants, and Amharic/English transcription or remote tech gigs."
 )
 
-# Global Opportunity Portals (RSS)
 RSS_FEEDS = [
     "https://www.opportunitiesforafricans.com/feed/",
     "https://opportunitydesk.org/feed/",
@@ -49,7 +49,6 @@ RSS_FEEDS = [
     "https://www.afterschoolafrica.com/feed/",
 ]
 
-# Verified Public Telegram Channels
 TELEGRAM_CHANNELS = [
     "freelance_ethio",           # Afriwork Official
     "ethiojobsofficial",         # Ethiojobs Official
@@ -70,16 +69,21 @@ def load_seen():
             with open(SEEN_FILE, "r", encoding="utf-8") as f:
                 data = json.load(f)
             if data.get("version") == MEMORY_VERSION:
+                data.setdefault("ids", [])
+                data.setdefault("history", [])
+                data.setdefault("tg_offset", 0)
+                data.setdefault("copilot_notes", [])
                 return data
         except Exception:
             pass
-    return {"version": MEMORY_VERSION, "ids": [], "history": []}
+    return {"version": MEMORY_VERSION, "ids": [], "history": [], "tg_offset": 0, "copilot_notes": []}
 
 
 def save_seen(data):
     data["version"] = MEMORY_VERSION
     data["ids"] = data["ids"][-2500:]
     data["history"] = data["history"][-60:]
+    data["copilot_notes"] = data.get("copilot_notes", [])[-12:]
     with open(SEEN_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
@@ -128,7 +132,6 @@ def fetch_page_text(url, max_chars=4500):
 
 
 def interleave_buckets(buckets):
-    """Mixes items evenly across all categories so scholarships never crowd out tech/jobs."""
     mixed = []
     max_len = max((len(b) for b in buckets), default=0)
     for i in range(max_len):
@@ -136,6 +139,78 @@ def interleave_buckets(buckets):
             if i < len(b):
                 mixed.append(b[i])
     return mixed
+
+
+# ==========================================
+# TELEGRAM APPLICATION CO-PILOT (HUMAN-VOICE)
+# ==========================================
+def process_telegram_copilot(seen_data):
+    """Reads questions/answers sent by the user to the Telegram bot, asks for missing details,
+    and drafts natural, human-sounding responses ready to paste into Common App or forms."""
+    api_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getUpdates"
+    offset = seen_data.get("tg_offset", 0)
+    try:
+        resp = requests.get(api_url, params={"offset": offset, "timeout": 5}, timeout=12)
+        if resp.status_code != 200:
+            return
+        updates = resp.json().get("result", [])
+    except Exception as e:
+        print(f"[Telegram Updates Error] {e}")
+        return
+
+    user_messages = []
+    for upd in updates:
+        seen_data["tg_offset"] = max(seen_data.get("tg_offset", 0), upd.get("update_id", 0) + 1)
+        msg = upd.get("message") or {}
+        chat_id = str(msg.get("chat", {}).get("id", ""))
+        text = (msg.get("text") or "").strip()
+        if chat_id == str(TELEGRAM_CHAT_ID) and text and not text.startswith("/start"):
+            user_messages.append(text)
+            seen_data["copilot_notes"].append(f"[{TODAY}] {text[:800]}")
+
+    if not user_messages:
+        return
+
+    combined_input = "\n---\n".join(user_messages)
+    recent_context = "\n".join(seen_data.get("copilot_notes", [])[-6:])
+
+    prompt = f"""
+You are Nati's personal Application Co-Pilot on Telegram.
+APPLICANT PROFILE:
+{USER_PROFILE}
+
+RECENT CHAT CONTEXT:
+{recent_context}
+
+LATEST MESSAGE(S) FROM NATI:
+{combined_input}
+
+YOUR JOB:
+1. If Nati pasted Common App / scholarship / job application questions or a form link:
+   - Check if any specific information is missing that is NOT in his profile (for example: target university name, word/character limit, specific personal story, or dates).
+   - If critical info is missing, ask him 2-4 brief, clear questions in Amharic so he can reply right here in Telegram.
+   - If you already have enough details (or for every field you CAN already answer from his profile), write ready-to-paste English answers!
+2. STRICT HUMAN-VOICE WRITING RULES (FOR ALL ENGLISH DRAFTS):
+   - Write like a real, thoughtful, grounded 20-year-old Ethiopian university student—NOT like an AI.
+   - NEVER use AI clichés or buzzwords: no "delve", "tapestry", "testament", "pivotal", "foster", "showcase", "moreover", "furthermore", "in conclusion", or dramatic fluff.
+   - NEVER use em-dashes (—) or en-dashes (–) inside English application drafts; use normal commas, periods, or parentheses.
+   - Keep sentences clear, specific, and concrete (mentioning real details like AASTU, 3.98 GPA, Flutter/Dart apps, tutoring Math/Science, Gelan Boys Boarding, Red Cross Club).
+3. Format your reply clearly using simple Telegram HTML (<b>, <code>, <pre>) with Amharic explanations and English copy-paste blocks.
+"""
+    try:
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt,
+            config=types.GenerateContentConfig(temperature=0.35),
+        )
+        reply = (response.text or "").strip()
+        if reply:
+            # Send in safe chunks under Telegram's 4096-char limit
+            for i in range(0, len(reply), 3800):
+                send_telegram(reply[i:i + 3800])
+            print("  ✍️ Co-Pilot replied to user's Telegram message.")
+    except Exception as e:
+        print(f"[Co-Pilot Error] {e}")
 
 
 # ==========================================
@@ -300,7 +375,7 @@ def collect_rss_opportunities(max_per_feed=3):
 
 
 # ==========================================
-# BUCKET 5: PUBLIC TELEGRAM CHANNELS (AFRIWORK, ETHIOJOBS & GLOBAL)
+# BUCKET 5: PUBLIC TELEGRAM CHANNELS
 # ==========================================
 def collect_telegram_channels(max_per_channel=4):
     candidates = []
@@ -370,8 +445,8 @@ STRICT NON-NEGOTIABLE RULES:
 3. DEADLINE & LANGUAGE CHECK:
    - Reject if deadline passed (before {TODAY}) or marked CLOSED.
    - Reject jobs requiring languages other than Amharic/English (e.g. reject Chinese-only, Afaan Oromoo-only, Somali-only, Tigrinya-only) or female-only restrictions.
-4. PERSONAL MENTOR ADVICE (CRITICAL):
-   - Write "mentor_advice_amharic" in natural, supportive Amharic advising the user directly!
+4. PERSONAL MENTOR ADVICE:
+   - Write "mentor_advice_amharic" in natural, supportive Amharic advising Nati directly!
    - Tell him clearly whether he should prioritize it and why it fits his skills (3.98 GPA, Flutter/AI/Python, Amharic/English, Tutoring) or how to approach it.
 
 SCORING (0-100):
@@ -393,7 +468,7 @@ Return ONLY a valid JSON object:
   "eligibility": "Short clear eligibility note",
   "scam_check": "ነፃ እና በችሎታ (Verified Free & Merit-Based)",
   "amharic_brief": "ግልጽ እና አጭር የአማርኛ ማብራሪያ (1-2 ዓረፍተ ነገር)",
-  "mentor_advice_amharic": "ለአንተ በግል የተዘጋጀ የሜንቶር ምክር በአማርኛ (2-3 ዓረፍተ ነገር — ይሄን ብትሞክር ለምን አሪፍ እንደሆነና እንዴት እንደምትቀርበው)",
+  "mentor_advice_amharic": "ለአንተ በግል የተዘጋጀ የሜንቶር ምክር በአማርኛ (2-3 ዓረፍተ ነገር)",
   "action_steps": "Exact first step or documents needed"
 }}
 """
@@ -431,7 +506,9 @@ def send_telegram(text, url=""):
     try:
         r = requests.post(api_url, json=payload, timeout=15)
         if r.status_code != 200:
-            print(f"[Telegram API Error] {r.text}")
+            # Fallback without HTML parse_mode if formatting had an unescaped tag
+            payload.pop("parse_mode", None)
+            requests.post(api_url, json=payload, timeout=15)
     except Exception as e:
         print(f"[Telegram Send Error] {e}")
 
@@ -464,7 +541,7 @@ def format_telegram_alert(item, ev):
         f"🌍 <b>መስፈርት:</b> {elig}\n"
         f"🛡 <b>ማረጋገጫ:</b> {scam}\n\n"
         f"📋 <b>ቀጣይ እርምጃ:</b>\n{steps}\n\n"
-        f"👇 <i>ለማመልከት ከታች ያለውን ቁልፍ ተጫን</i>"
+        f"👇 <i>ለማመልከት ከታች ያለውን ቁልፍ ተጫን (ወይም የፎርሙን ጥያቄዎች እዚሁ ላክልኝና ልሙላልህ!)</i>"
     )
 
 
@@ -476,9 +553,10 @@ def update_readme(history):
         "# 🚀 MeritRadar AI — Autonomous Multi-Domain Opportunity, Job & Scam-Shield Agent",
         "",
         "An autonomous AI agent built with **Python**, **Gemini 3.5 Flash-Lite + Live Google Search Grounding**, "
-        "and **GitHub Actions**. Every 6 hours, it scans **Bachelor's scholarships & Common App**, **Tech/AI hackathons**, "
+        "and **GitHub Actions**. Every 2 hours, it scans **Bachelor's scholarships & Common App**, **Tech/AI hackathons**, "
         "**Remote internships & grants**, **LinkedIn**, **Ethiojobs**, **Afriwork**, and live Telegram channels, "
-        "blocks pay-to-play scams and Master's/PhD mismatches, and delivers personalized mentor recommendations to Telegram.",
+        "blocks pay-to-play scams and Master's/PhD mismatches, and delivers personalized mentor recommendations and "
+        "human-voiced application assistance straight to Telegram.",
         "",
         f"**Last Autonomous Scan (UTC):** `{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}`",
         "",
@@ -504,11 +582,14 @@ def update_readme(history):
 # MAIN AUTONOMOUS LOOP
 # ==========================================
 def main():
-    print(f"=== MeritRadar AI v4 (Multi-Domain + Bachelor's Only + Mentor) Starting ({TODAY}) ===")
+    print(f"=== MeritRadar AI v4.2 (2-Hour Radar + Telegram Co-Pilot) Starting ({TODAY}) ===")
     seen_data = load_seen()
     seen_ids = set(seen_data["ids"])
 
-    # Collect from all 5 buckets and interleave evenly
+    # 1. Process any application questions or replies sent by Nati on Telegram
+    process_telegram_copilot(seen_data)
+
+    # 2. Collect from all 5 intelligence buckets and interleave evenly
     b1_undergrad = hunt_undergrad_and_commonapp()
     b2_tech_global = hunt_tech_internships_grants_linkedin()
     b3_ethio_jobs = hunt_ethiopia_jobs_and_transcription()
@@ -543,7 +624,6 @@ def main():
         deg_level = str(ev.get("degree_level", "")).lower()
         score = int(ev.get("score", 0))
 
-        # Hard safety gate: block Master's/PhD-only degrees while allowing all non-degree tech/jobs/grants
         if "master" in deg_level or "phd" in deg_level or "postdoc" in deg_level:
             if "bachelor" not in deg_level and "undergrad" not in deg_level and "open to undergrads" not in deg_level:
                 is_undergrad = False
