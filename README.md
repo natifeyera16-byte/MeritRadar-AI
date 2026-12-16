@@ -4,12 +4,15 @@
 
 An autonomous AI agent built with **Python**, **Gemini 3.5 Flash-Lite**, and **GitHub Actions**. Every 2 hours, it scans **Bachelor's scholarships & Common App**, **Tech/AI hackathons**, **Worldwide Remote Jobs & internships**, **Ethiojobs**, **Afriwork**, global opportunity portals, and live Telegram channels, blocks pay-to-play scams and ineligible/Master's mismatches, drafts ready-to-send job proposals, tracks saved deadlines with automatic reminders, and deploys an interactive web dashboard.
 
-**Last Autonomous Scan (UTC):** `2026-12-16 20:28 UTC`
+**Last Autonomous Scan (UTC):** `2026-12-16 22:25 UTC`
 
 ## 🏆 Latest Verified Opportunities & Jobs
 
 | Score | Category | Opportunity / Role | Pay / Funding | Deadline | Link |
 | :---: | :--- | :--- | :--- | :--- | :---: |
+| **75** | Bachelor's / Common App | HACE Scholarship Programme 2027 | Partial to Fully Funded (Varies by partner institution) | 2027-06-30 | [Open](https://news.google.com/rss/articles/CBMiwAFBVV95cUxOd0hIemNpUkpOUUZfWTJSMHZWcGU1WDdBUWdsd0lTUktwcGd1eDNZMVQ1U0hhV1VUMTV6akJmdnB3cDYxSW1LTVA5NTFMQXIzWFJIbFdkRnJMeHBTd3lfOE4wNTB0dGRoZ19RcHRocU90Sl9TOThNR1VCRlZqZG8xWFFJaFBvd2RvdUJ2ZDdSTk9JcDJnWl80YmFqWTAyV09GNm93b3dHMzV2WGZPemtfNmlFNUc4M1ZVQ294UzF6bUU?oc=5) |
+| **88** | Bachelor's / Common App | Islamic Development Bank (IsDB) Undergraduate Scholarship Programme | Fully Funded | 2027-03-31 | [Open](https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVW5xVGxmRUFLOU42eFBZWjByLUxoRXJGejZjZ1pwcEs4RzJNUWtjaVhYbEVGd3NuXzNrSHVqX1hWd0EzclBTZ1IzdXZRZ3ZKY1MtSWRUZGdxbHJ0R1pPaTRsRW93aVhEU0pGWTluUnBKeWMyMzRqdFBIRThibzAydnA1QmlVanA2dGF3NVJ0RE9GaERBY244eHJzRHF0YXBvbE96SlBDU1hJSEZqMTlRWlF5d0xaaGhw?oc=5) |
+| **75** | Bachelor's / Common App | 7 College Admissions And Financial Aid Stories Families Should Understand | Varies by Institution (Full-ride / Financial Aid) | 2027-01-01 | [Open](https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWVRET3duVXh2TGhJV3hKNkQxN193WlNqU29MUmpDeFVYQXdBaGZlM2pZVTViLTRvRjlBOEdXMnFMWXpkSTI0UlJZSzVJY1BlaUtlSUdONHlFNGp5LURoM3kxNW1OMkY2TkZlUWFDRDZtNUVjSThrUk5ySmZscDZNS0sybGk5eXNpUV92TzE5TnY0N0NsUF9VMTZiTjNUTERwcXR1TXpxcVhjZks5dy1qRF9xbWJyU3B1d3RoOWxnSWhfOTA?oc=5) |
 | **90** | Bachelor's / Common App | Netherlands Varsity Scholarship Opportunities for African Students | Partial or Fully Funded Undergraduate Scholarship | Rolling | [Open](https://news.google.com/rss/articles/CBMimAFBVV95cUxQaHJscmdjd2c0RjZJeWRqSTlsbUZsbkRWV2hReERjUG5zYTZwREo1ZFdLZTh3TEpQbTFNM2VVN3ZkUzJiYmxVTTJtNmlTVWlzdkdrRlNBN2hoMGh4VU5xVXRkSV9yTDMxdkFPcUlOZy1oYlhjZUVkazRhWF80UHFxeE5yMVgtQ0lMcDJmbWJIa19ESy0wRjVrNA?oc=5) |
 | **85** | Ethiojobs / Afriwork | Afriwork Platform Update & Super Apply Feature | Paid Freelance Gigs | Rolling | [Open](https://youtu.be/gQYny-t59G0) |
 | **95** | Bachelor's / Common App | IsDB Scholarship Program for Undergraduate | Fully Funded (Tuition, living allowance, healthcare, travel) | Rolling | [Open](https://news.google.com/rss/articles/CBMi4wFBVV95cUxQTGRONVlUOE9yMDRwNHNKSEFyVTNQaFJCa0hXOEZ5WjNhM1ZfODhZc0g1d3AtOFZvYkQ5T1dVWDMtbktTRU0zRlRpVHpTVjFudXE3LUxWS0JKMmh0ZG1EMGlXR0w5cjd3Q295RmVUZENQSEVrXzZibUctM25ILW5NbGJIRWQtZ3htZ0kyVkRGNjJQRFdSV1pTNVJYX3FBMWF3YUxtczBNZ1RuRUF5dnRMbERmSXRyTjlqTjdIVkRXVUdGcmIzRzRwQjBDZHp0QnRqNDluQzZhMkdQRXQ3T3ZfZTdGSQ?oc=5) |
