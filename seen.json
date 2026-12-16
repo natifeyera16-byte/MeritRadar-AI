@@ -1,29 +1,71 @@
 {
+  "version": 2,
   "ids": [
     "2da8a5938df54448",
     "fa0ede612d98c5e5",
     "17f223268f5707f8",
-    "060a9dfac21841b0",
     "2a44299e0bd53c7a",
     "9ff699108ef7a9d9",
     "92df25d9d32628c4",
-    "b3bb7a7713ec1bb0",
     "dfb01a8b4b8fa94e",
     "b22bb73563b3b065",
     "dfa28459d7c55632",
-    "8e928a32608c4e21",
     "4a03f4767ee57b0f",
     "3a340feadef2a833",
     "cf17ec16875af833",
-    "5af63aaafb690ec7",
     "327a06faefd4b96b",
-    "4dc26c5cb9104f0e",
     "049eaa4a66759165",
-    "92cdbdba629a3ef1",
-    "92924a7a99679d53",
-    "c79f0c3148b60066",
-    "21fb74380229c152",
-    "8f757da97ed2880b"
+    "3f6f7adf575cc325",
+    "519a85e71f09bfa7",
+    "df7d51467519630b",
+    "348092f6e6054154",
+    "4dc26c5cb9104f0e"
   ],
-  "history": []
+  "history": [
+    {
+      "date_found": "2026-12-16",
+      "score": 92,
+      "category": "Scholarship",
+      "title": "UGHE Mastercard Foundation Scholars Program 2028",
+      "funding": "100% Fully Funded (Tuition, Stipend, Accommodation, Travel)",
+      "deadline": "2027-01-31",
+      "url": "https://www.opportunitiesforafricans.com/the-university-of-global-health-equity-ughe-mastercard-foundation-scholars-program-2028/"
+    },
+    {
+      "date_found": "2026-12-16",
+      "score": 92,
+      "category": "Fellowship/Grant",
+      "title": "The 2027 GCPS Prize for Transformative Futures in Peace and Security",
+      "funding": "Fully Funded Incubation in Geneva (Valued at CHF 15,000) + Prize & Certificate",
+      "deadline": "2027-03-17",
+      "url": "https://www.opportunitiesforafricans.com/the-2027-gcsp-prize-for-transformative-futures-in-peace-and-security/"
+    },
+    {
+      "date_found": "2026-12-16",
+      "score": 95,
+      "category": "Fellowship/Grant",
+      "title": "Claude Corps 2027 Fellowship",
+      "funding": "$85,000 salary + benefits, relocation support, and API access",
+      "deadline": "2027-02-28",
+      "url": "https://opportunitydesk.org/2026/12/16/claude-corps-2027/"
+    },
+    {
+      "date_found": "2026-12-16",
+      "score": 92,
+      "category": "Scholarship",
+      "title": "Top Scholarships in the Netherlands, Korea, Singapore and Sweden (2027-2028)",
+      "funding": "100% Fully Funded (Tuition & Living Allowances)",
+      "deadline": "2027-01-15",
+      "url": "https://www.scholars4dev.com/new-scholarships-in-the-netherlands-korea-singapore-and-sweden/"
+    },
+    {
+      "date_found": "2026-12-16",
+      "score": 92,
+      "category": "Scholarship",
+      "title": "Maastricht University NL-High Potential Scholarships (Netherlands)",
+      "funding": "100% Fully Funded (Tuition waiver + monthly living allowance ~€1,550, insurance, and visa costs)",
+      "deadline": "2027-02-01",
+      "url": "https://www.scholars4dev.com/scholarships-in-netherlandsfor-international-students/"
+    }
+  ]
 }
