@@ -34,13 +34,13 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python agent.py
 
-      - name: Save Memory & Update Live Dashboard
+      - name: Save Memory & Deploy Live Dashboard
         run: |
           git config user.name "MeritRadar AI Bot"
           git config user.email "bot@meritradar.ai"
-          git add seen.json README.md
+          git add seen.json README.md index.html
           if ! git diff --staged --quiet; then
-            git commit -m "Update opportunities and memory [skip ci]"
+            git commit -m "Update opportunities, memory, and web dashboard [skip ci]"
             git pull --rebase origin main || true
             git push
           fi
