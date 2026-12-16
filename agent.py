@@ -3,6 +3,7 @@ import re
 import json
 import html
 import time
+import random
 import hashlib
 from datetime import datetime, timezone
 import requests
@@ -21,7 +22,7 @@ TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 MODEL_NAME = "gemini-3.5-flash-lite"
 SEEN_FILE = "seen.json"
 README_FILE = "README.md"
-MEMORY_VERSION = 4
+MEMORY_VERSION = 5  # Refreshes memory with rotating search & nationality shield
 MIN_SCORE = 76
 
 HEADERS = {
@@ -30,16 +31,37 @@ HEADERS = {
 }
 
 USER_PROFILE = (
-    "Name: Natnael Feyera (Nati). 2nd-year undergraduate student at Addis Ababa Science and Technology University (AASTU) "
-    "with a 3.98 GPA (entered 2017 E.C.). Graduate of Gelan Boys Boarding Secondary School, where he served as "
-    "Secretary of the Red Cross Charity Club. Builds cross-platform mobile apps with Flutter, Dart, Riverpod, and GitHub Actions "
-    "(including FaydaFix, FaydaVerse, Reposcope, and MeritRadar AI on GitHub). Works as a private Math, Science, and English tutor "
-    "since 2023 and offers freelance app dev & Amharic-English translation on Upwork, Fiverr, and Afriwork. "
+    "Name: Natnael Feyera (Nati), Ethiopian citizen. 2nd-year undergraduate student at Addis Ababa Science and Technology University (AASTU) "
+    "with a 3.98 GPA (entered 2017 E.C.). Graduate of Gelan Boys Boarding Secondary School, former Secretary of the Red Cross Charity Club. "
+    "Builds cross-platform mobile apps with Flutter, Dart, Riverpod, and GitHub Actions (FaydaFix, FaydaVerse, Reposcope, MeritRadar AI). "
+    "Works as a private Math, Science, and English tutor since 2023 and offers freelance app dev & Amharic-English translation on Upwork, Fiverr, and Afriwork. "
     "Fluent in Amharic and English (does NOT speak Afaan Oromoo). "
-    "PRIMARY GOAL: 100% Fully Funded Undergraduate (Bachelor's / BSc) degrees abroad in Computer Science, IT, AI, or Software Engineering "
-    "(Common App full-rides/fee-waivers, KAIST, Stipendium Hungaricum, Turkiye Burslari, MEXT, NYU Abu Dhabi). "
+    "PRIMARY GOAL: Fully Funded Undergraduate (Bachelor's / BSc) degrees abroad open to Ethiopian citizens in Computer Science, IT, AI, or Software Engineering "
+    "(Common App full-rides/fee-waivers, KAIST, Stipendium Hungaricum, Turkiye Burslari, MEXT, NYU Abu Dhabi, Mastercard Foundation). "
     "SECONDARY GOAL: Global tech/AI hackathons, remote internships, grants, and Amharic/English transcription or remote tech gigs."
 )
+
+# Rotating search angles so every 2-hour run explores fresh corners of the web
+UNDERGRAD_SEARCH_ANGLES = [
+    "fully funded undergraduate bachelor scholarships for Ethiopian and African students 2027 computer science STEM",
+    "Common App universities full ride financial aid fee waiver international students 2027 deadlines",
+    "fully funded BSc scholarships in Europe Asia Middle East for developing countries international students 2027",
+    "KAIST Turkiye Burslari Stipendium Hungaricum MEXT NYU Abu Dhabi undergraduate scholarship application 2027",
+]
+
+TECH_GLOBAL_SEARCH_ANGLES = [
+    "global student AI coding hackathon competition cash prize open worldwide 2026 2027",
+    "remote international internship undergraduate students software engineering UN UNICEF NGO 2027",
+    "site:linkedin.com/posts fully funded youth fellowship hackathon grant African students 2027",
+    "youth innovation grant seed funding student startup competition Africa global 2027",
+]
+
+ETHIOPIA_JOB_SEARCH_ANGLES = [
+    "site:ethiojobs.net remote OR part-time OR internship OR transcription OR translator OR IT",
+    "site:afriworket.com transcription OR translator OR flutter OR tutor OR data OR remote",
+    "Amharic English transcription audio transcriber AI language data annotation remote job Ethiopia",
+    "remote freelance mobile app Flutter developer entry level junior job open worldwide",
+]
 
 RSS_FEEDS = [
     "https://www.opportunitiesforafricans.com/feed/",
@@ -145,8 +167,6 @@ def interleave_buckets(buckets):
 # TELEGRAM APPLICATION CO-PILOT (HUMAN-VOICE)
 # ==========================================
 def process_telegram_copilot(seen_data):
-    """Reads questions/answers sent by the user to the Telegram bot, asks for missing details,
-    and drafts natural, human-sounding responses ready to paste into Common App or forms."""
     api_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getUpdates"
     offset = seen_data.get("tg_offset", 0)
     try:
@@ -191,7 +211,7 @@ YOUR JOB:
    - If critical info is missing, ask him 2-4 brief, clear questions in Amharic so he can reply right here in Telegram.
    - If you already have enough details (or for every field you CAN already answer from his profile), write ready-to-paste English answers!
 2. STRICT HUMAN-VOICE WRITING RULES (FOR ALL ENGLISH DRAFTS):
-   - Write like a real, thoughtful, grounded 20-year-old Ethiopian university student—NOT like an AI.
+   - Write like a real, thoughtful, grounded Ethiopian university student, NOT like an AI.
    - NEVER use AI clichés or buzzwords: no "delve", "tapestry", "testament", "pivotal", "foster", "showcase", "moreover", "furthermore", "in conclusion", or dramatic fluff.
    - NEVER use em-dashes (—) or en-dashes (–) inside English application drafts; use normal commas, periods, or parentheses.
    - Keep sentences clear, specific, and concrete (mentioning real details like AASTU, 3.98 GPA, Flutter/Dart apps, tutoring Math/Science, Gelan Boys Boarding, Red Cross Club).
@@ -205,7 +225,6 @@ YOUR JOB:
         )
         reply = (response.text or "").strip()
         if reply:
-            # Send in safe chunks under Telegram's 4096-char limit
             for i in range(0, len(reply), 3800):
                 send_telegram(reply[i:i + 3800])
             print("  ✍️ Co-Pilot replied to user's Telegram message.")
@@ -217,14 +236,16 @@ YOUR JOB:
 # BUCKET 1: BACHELOR'S DEGREES & COMMON APP
 # ==========================================
 def hunt_undergrad_and_commonapp():
+    angle = random.choice(UNDERGRAD_SEARCH_ANGLES)
     prompt = f"""
 Today's date is {TODAY}.
-Use Google Search to find NEW, currently open, 100% FREE / FULLY FUNDED BACHELOR'S (UNDERGRADUATE / BSc) degrees
-for international / Ethiopian students (especially Computer Science, IT, AI, Engineering, STEM, or all fields)—including
-Common App full-ride / fee-waiver universities, KAIST, Stipendium Hungaricum, Turkiye Burslari, MEXT Undergrad, NYU Abu Dhabi, etc.
+Search angle focus: "{angle}"
+Use Google Search to find NEW, currently open, FREE / FULLY FUNDED BACHELOR'S (UNDERGRADUATE / BSc) degrees
+specifically eligible for ETHIOPIAN citizens (open to Africa / developing countries / all international students).
 
 STRICT EXCLUSIONS:
 - NO Master's-only, NO PhD-only, NO Postdoc, NO programs requiring a completed Bachelor's degree!
+- NO regional scholarships restricted to ASEAN-only, EU-citizens-only, US-citizens-only, or Commonwealth-only (Ethiopia is NOT in ASEAN or Commonwealth).
 - NO paid programs or registration fees.
 - NO expired deadlines (must be after {TODAY} or rolling).
 
@@ -234,7 +255,7 @@ Return ONLY a valid JSON array of up to 5 distinct Bachelor's programs:
     "title": "Official Bachelor's scholarship or university name",
     "url": "Direct official URL",
     "source": "Bachelor's / Common App",
-    "summary": "Degree level (Bachelor's), funding, eligibility, and deadline"
+    "summary": "Degree level (Bachelor's), funding, Ethiopian eligibility, and deadline"
   }}
 ]
 """
@@ -244,7 +265,7 @@ Return ONLY a valid JSON array of up to 5 distinct Bachelor's programs:
             contents=prompt,
             config=types.GenerateContentConfig(
                 tools=[types.Tool(google_search=types.GoogleSearch())],
-                temperature=0.2,
+                temperature=0.3,
             ),
         )
         items = extract_json(response.text)
@@ -259,8 +280,10 @@ Return ONLY a valid JSON array of up to 5 distinct Bachelor's programs:
 # BUCKET 2: TECH, HACKATHONS, INTERNSHIPS, GRANTS & LINKEDIN
 # ==========================================
 def hunt_tech_internships_grants_linkedin():
+    angle = random.choice(TECH_GLOBAL_SEARCH_ANGLES)
     prompt = f"""
 Today's date is {TODAY}.
+Search angle focus: "{angle}"
 Use Google Search across the live web AND LinkedIn posts (site:linkedin.com/posts) to find NEW, currently open,
 FREE / FUNDED / PAID opportunities open to current undergraduate students & young builders from Ethiopia:
 1. Global Tech, AI, Software, or Innovation Hackathons & Coding Competitions (with prizes/funding)
@@ -287,7 +310,7 @@ Return ONLY a valid JSON array of up to 6 distinct opportunities:
             contents=prompt,
             config=types.GenerateContentConfig(
                 tools=[types.Tool(google_search=types.GoogleSearch())],
-                temperature=0.25,
+                temperature=0.3,
             ),
         )
         items = extract_json(response.text)
@@ -302,8 +325,10 @@ Return ONLY a valid JSON array of up to 6 distinct opportunities:
 # BUCKET 3: ETHIOJOBS, AFRIWORK & TRANSCRIPTION HUNTER
 # ==========================================
 def hunt_ethiopia_jobs_and_transcription():
+    angle = random.choice(ETHIOPIA_JOB_SEARCH_ANGLES)
     prompt = f"""
 Today's date is {TODAY}.
+Search angle focus: "{angle}"
 Use Google Search to find CURRENTLY OPEN jobs & freelance gigs on:
 - site:ethiojobs.net
 - site:afriworket.com
@@ -334,7 +359,7 @@ Return ONLY a valid JSON array of up to 6 distinct openings:
             contents=prompt,
             config=types.GenerateContentConfig(
                 tools=[types.Tool(google_search=types.GoogleSearch())],
-                temperature=0.2,
+                temperature=0.3,
             ),
         )
         items = extract_json(response.text)
@@ -416,7 +441,7 @@ def collect_telegram_channels(max_per_channel=4):
 
 
 # ==========================================
-# AI DEEP BRAIN: MULTI-DOMAIN FILTER + PERSONAL MENTOR
+# AI DEEP BRAIN: NATIONALITY, DEGREE & MENTOR GATE
 # ==========================================
 def deep_evaluate(item):
     page_text = fetch_page_text(item["url"])
@@ -425,9 +450,7 @@ Today's date is {TODAY}.
 You are a sharp Opportunity & Career Verification AI AND a candid personal mentor for this specific student:
 USER PROFILE: {USER_PROFILE}
 
-Analyze this candidate deeply across ALL valid categories (Bachelor's Degrees/Common App, Tech/AI Hackathons,
-Remote Internships, Youth Grants/Summits, Fellowship/Competitions, AND Ethiojobs/Afriwork/Transcription/Translation/Tutoring gigs):
-
+Analyze this candidate deeply:
 TITLE: {item['title']}
 SOURCE: {item['source']}
 URL: {item['url']}
@@ -436,23 +459,25 @@ FULL WEBPAGE CONTENT:
 {page_text if page_text else "[Webpage blocked scraping - judge strictly from summary and URL credibility]"}
 
 STRICT NON-NEGOTIABLE RULES:
-1. DEGREE LEVEL GATE (FOR SCHOLARSHIPS/DEGREES ONLY):
+1. ETHIOPIAN CITIZENSHIP ELIGIBILITY GATE:
+   - Nati is an ETHIOPIAN citizen.
+   - Immediately reject (is_legit: false, score: 0) if restricted to ASEAN-only, EU/EEA-citizens-only, US-citizens-only, UK-only, or Commonwealth-only (Ethiopia is NOT in ASEAN or the Commonwealth).
+2. DEGREE LEVEL GATE (FOR SCHOLARSHIPS/DEGREES ONLY):
    - If this is a university degree scholarship, it MUST offer a Bachelor's / Undergraduate degree (BSc/BA).
    - If it is ONLY for Master's, MBA, PhD, Postdoc, or requires an already-completed Bachelor's degree -> SET "is_undergrad_eligible": false, "is_legit": false, "score": 0!
-   - Non-degree opportunities (Hackathons, Tech Competitions, Remote Internships, Transcription/Translation/Flutter/Tutoring gigs, Grants, Youth Summits) ARE VALID as long as a current undergraduate student can apply!
-2. SCAM & FEE SHIELD:
+   - Non-degree opportunities (Hackathons, Tech Competitions, Remote Internships, Transcription/Translation/Flutter/Tutoring gigs, Grants, Youth Summits) ARE VALID as long as a current undergraduate student in Ethiopia can apply!
+3. SCAM & FEE SHIELD:
    - Immediately reject (is_legit: false, score: 0) if there is ANY registration/membership/certificate fee, personal bank transfer, or "first-payment first-confirmation" trap.
-3. DEADLINE & LANGUAGE CHECK:
+4. DEADLINE & LANGUAGE CHECK:
    - Reject if deadline passed (before {TODAY}) or marked CLOSED.
    - Reject jobs requiring languages other than Amharic/English (e.g. reject Chinese-only, Afaan Oromoo-only, Somali-only, Tigrinya-only) or female-only restrictions.
-4. PERSONAL MENTOR ADVICE:
+5. PERSONAL MENTOR ADVICE:
    - Write "mentor_advice_amharic" in natural, supportive Amharic advising Nati directly!
-   - Tell him clearly whether he should prioritize it and why it fits his skills (3.98 GPA, Flutter/AI/Python, Amharic/English, Tutoring) or how to approach it.
 
 SCORING (0-100):
-- 90-100: Top-tier match (Fully Funded Bachelor's/Common App full-ride, direct Amharic/English Transcription/AI Data job, remote Flutter/Tech internship, or major global tech hackathon/grant)
+- 90-100: Top-tier match open to Ethiopians (Fully Funded Bachelor's/Common App full-ride, direct Amharic/English Transcription/AI Data job, remote Flutter/Tech internship, or major global tech hackathon/grant)
 - 76-89: Strong undergraduate-eligible opportunity, competition, fellowship, summit, or student-friendly gig
-- <76: Master's/PhD-only, irrelevant senior corporate job (e.g. Store Keeper, Senior Accountant, Veterinary Manager), or weak value
+- <76: Ineligible nationality, Master's/PhD-only, irrelevant senior local corporate job, or weak value
 
 Return ONLY a valid JSON object:
 {{
@@ -463,9 +488,9 @@ Return ONLY a valid JSON object:
   "verdict_badge": "🔥 100% ሞክረው (Top Priority) | ⭐ አሪፍ ዕድል (Worth Trying) | 🛡 ጥሩ Backup",
   "category": "Bachelor's / Common App | Tech / Hackathon | Remote Internship | Transcription / Language | Ethiojobs / Afriwork | Grant / Summit",
   "official_title": "Clean, punchy title",
-  "funding": "100% Fully Funded / Salary / Pay Rate / Cash Prize / Paid Internship",
+  "funding": "Fully Funded / Salary / Pay Rate / Cash Prize / Paid Internship",
   "deadline": "YYYY-MM-DD or Rolling",
-  "eligibility": "Short clear eligibility note",
+  "eligibility": "Short clear eligibility note confirming Ethiopian & Undergraduate eligibility",
   "scam_check": "ነፃ እና በችሎታ (Verified Free & Merit-Based)",
   "amharic_brief": "ግልጽ እና አጭር የአማርኛ ማብራሪያ (1-2 ዓረፍተ ነገር)",
   "mentor_advice_amharic": "ለአንተ በግል የተዘጋጀ የሜንቶር ምክር በአማርኛ (2-3 ዓረፍተ ነገር)",
@@ -506,7 +531,6 @@ def send_telegram(text, url=""):
     try:
         r = requests.post(api_url, json=payload, timeout=15)
         if r.status_code != 200:
-            # Fallback without HTML parse_mode if formatting had an unescaped tag
             payload.pop("parse_mode", None)
             requests.post(api_url, json=payload, timeout=15)
     except Exception as e:
@@ -555,7 +579,7 @@ def update_readme(history):
         "An autonomous AI agent built with **Python**, **Gemini 3.5 Flash-Lite + Live Google Search Grounding**, "
         "and **GitHub Actions**. Every 2 hours, it scans **Bachelor's scholarships & Common App**, **Tech/AI hackathons**, "
         "**Remote internships & grants**, **LinkedIn**, **Ethiojobs**, **Afriwork**, and live Telegram channels, "
-        "blocks pay-to-play scams and Master's/PhD mismatches, and delivers personalized mentor recommendations and "
+        "blocks pay-to-play scams and ineligible/Master's mismatches, and delivers personalized mentor recommendations and "
         "human-voiced application assistance straight to Telegram.",
         "",
         f"**Last Autonomous Scan (UTC):** `{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}`",
@@ -582,14 +606,12 @@ def update_readme(history):
 # MAIN AUTONOMOUS LOOP
 # ==========================================
 def main():
-    print(f"=== MeritRadar AI v4.2 (2-Hour Radar + Telegram Co-Pilot) Starting ({TODAY}) ===")
+    print(f"=== MeritRadar AI v5 (Rotating Search + Ethiopia Eligibility Shield) Starting ({TODAY}) ===")
     seen_data = load_seen()
     seen_ids = set(seen_data["ids"])
 
-    # 1. Process any application questions or replies sent by Nati on Telegram
     process_telegram_copilot(seen_data)
 
-    # 2. Collect from all 5 intelligence buckets and interleave evenly
     b1_undergrad = hunt_undergrad_and_commonapp()
     b2_tech_global = hunt_tech_internships_grants_linkedin()
     b3_ethio_jobs = hunt_ethiopia_jobs_and_transcription()
