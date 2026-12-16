@@ -19,7 +19,11 @@
     "dfa28459d7c55632",
     "35d3ab50dd4441ff",
     "4dc26c5cb9104f0e",
-    "cf17ec16875af833"
+    "cf17ec16875af833",
+    "39a04173e050bc82",
+    "73dae3eb177c75c0",
+    "b22bb73563b3b065",
+    "6ebda8e432d940d0"
   ],
   "history": [
     {
@@ -40,5 +44,7 @@
       "deadline": "2027-02-17",
       "url": "https://www.scholars4dev.com/new-scholarships-in-the-netherlands-korea-singapore-and-sweden/"
     }
-  ]
+  ],
+  "tg_offset": 0,
+  "copilot_notes": []
 }
