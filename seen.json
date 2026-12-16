@@ -1,23 +1,36 @@
 {
-  "version": 5,
+  "version": 6,
   "ids": [
-    "fa0ede612d98c5e5",
-    "17f223268f5707f8",
-    "2a44299e0bd53c7a",
-    "9ff699108ef7a9d9",
-    "92df25d9d32628c4",
-    "0cbeaca8bbcbf7b8",
-    "dfb01a8b4b8fa94e",
-    "8e13439bd47f4675",
-    "b22bb73563b3b065",
-    "98541d69d871e72c",
-    "dfa28459d7c55632",
-    "4d908d732dffdea1",
-    "4dc26c5cb9104f0e",
+    "e3d644be4e7fd6e1",
+    "4a03f4767ee57b0f",
+    "139940de99ea3a15",
     "3a340feadef2a833",
-    "327a06faefd4b96b"
+    "cc32faf0b900161b",
+    "cf17ec16875af833",
+    "f91665c6b53f07a1",
+    "327a06faefd4b96b",
+    "4dc26c5cb9104f0e"
   ],
-  "history": [],
+  "history": [
+    {
+      "date_found": "2026-12-16",
+      "score": 85,
+      "category": "Bachelor's / Common App",
+      "title": "Scholars4Dev New Scholarships Update (Netherlands, Korea, Singapore, Sweden)",
+      "funding": "Fully Funded / Partial Funding",
+      "deadline": "2027-02-05",
+      "url": "https://www.scholars4dev.com/new-scholarships-in-the-netherlands-korea-singapore-and-sweden/"
+    },
+    {
+      "date_found": "2026-12-16",
+      "score": 88,
+      "category": "Bachelor's / Common App",
+      "title": "Top 10+ Scholarships in the Netherlands for International Students (NL Scholarship)",
+      "funding": "Fully Funded / €5,000 to €15,000 stipends & tuition support",
+      "deadline": "2027-02-01",
+      "url": "https://www.scholars4dev.com/scholarships-in-netherlandsfor-international-students/"
+    }
+  ],
   "tg_offset": 0,
   "copilot_notes": []
 }
