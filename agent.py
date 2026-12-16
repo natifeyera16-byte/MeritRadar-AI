@@ -18,17 +18,18 @@ GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 SEEN_FILE = "seen.json"
 README_FILE = "README.md"
-MIN_SCORE = 78  # High-signal threshold (out of 100)
+MEMORY_VERSION = 2  # Auto-resets broken v1 memory automatically
+MIN_SCORE = 75
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                   "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
 }
 
-# Broad Global RSS Feeds
+# Global Opportunity Portals (RSS)
 RSS_FEEDS = [
     "https://www.opportunitiesforafricans.com/feed/",
     "https://opportunitydesk.org/feed/",
@@ -37,12 +38,11 @@ RSS_FEEDS = [
     "https://www.afterschoolafrica.com/feed/",
 ]
 
-# Official Ethiopian Job Channels + Global Opportunity Telegram Channels
+# Verified Public Telegram Channels
 TELEGRAM_CHANNELS = [
     "freelance_ethio",           # Afriwork Official
     "ethiojobsofficial",         # Ethiojobs Official
-    "opportunitiesforafricans",  # Global / Africa Opportunities
-    "opportunitydesk",           # Global Scholarships & Fellowships
+    "opportunitiesforafricans",  # Africa & Global Opportunities
     "youthop",                   # Youth Opportunities
 ]
 
@@ -57,13 +57,16 @@ def load_seen():
     if os.path.exists(SEEN_FILE):
         try:
             with open(SEEN_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
+                data = json.load(f)
+            if data.get("version") == MEMORY_VERSION:
+                return data
         except Exception:
-            return {"ids": [], "history": []}
-    return {"ids": [], "history": []}
+            pass
+    return {"version": MEMORY_VERSION, "ids": [], "history": []}
 
 
 def save_seen(data):
+    data["version"] = MEMORY_VERSION
     data["ids"] = data["ids"][-2500:]
     data["history"] = data["history"][-60:]
     with open(SEEN_FILE, "w", encoding="utf-8") as f:
@@ -220,7 +223,7 @@ def collect_rss_opportunities(max_per_feed=3):
 
 
 # ==========================================
-# SOURCE 3: PUBLIC TELEGRAM CHANNELS (AFRIWORK, ETHIOJOBS & GLOBAL)
+# SOURCE 3: PUBLIC TELEGRAM CHANNELS
 # ==========================================
 def collect_telegram_channels(max_per_channel=4):
     candidates = []
@@ -288,23 +291,23 @@ STRICT FILTERING RULES:
    - Reject jobs requiring 4+ years senior experience, PhD-only, female-only, or languages other than Amharic/English (e.g., reject Chinese-only or Afaan Oromoo-only jobs).
    - Prioritize Transcription/Translation (Amharic/English), Remote/Part-time/Freelance Tech & Internships, Common App full-ride scholarships, and elite global merit programs.
 4. SCORING (0-100):
-   - 90-100: Direct match (e.g. Amharic/English Transcription job, top fully funded scholarship/Common App full-ride, elite remote tech internship/fellowship)
-   - 78-89: Strong, genuinely free/paid, accessible opportunity worth acting on immediately
-   - <78: Irrelevant local full-time senior corporate role (e.g. Store Keeper, Senior Accountant, Construction Manager), narrow eligibility, or weak value
+   - 90-100: Direct golden match (e.g. Amharic/English Transcription job, top fully funded scholarship/Common App full-ride, elite remote tech internship/fellowship)
+   - 75-89: Strong, genuinely free/paid, accessible opportunity worth acting on immediately
+   - <75: Irrelevant local full-time senior corporate role (e.g. Store Keeper, Senior Accountant, Veterinary Manager, Construction Manager), narrow eligibility, or weak value
 
 Return ONLY a valid JSON object:
 {{
   "is_legit": true/false,
   "score": 0-100,
   "category": "Transcription/Language | Ethiojobs/Afriwork | Common App | Scholarship | Tech/Remote | Fellowship/Grant",
-  "official_title": "Clean concise title",
+  "official_title": "Clean, punchy title",
   "funding": "Salary / Pay Rate / 100% Fully Funded / Free + Prize",
   "deadline": "YYYY-MM-DD or Rolling",
-  "eligibility": "Short eligibility note",
-  "scam_check": "Passed - Verified Legit (or rejection reason)",
-  "why_it_matters": "2 sharp sentences on why this is worth applying for now",
+  "eligibility": "Short clear eligibility note",
+  "scam_check": "100% ነፃ እና በችሎታ (Verified Free & Merit-Based)",
+  "why_it_matters": "1-2 sharp sentences explaining why this is a winning move",
   "action_steps": "Exact first step or documents needed",
-  "amharic_brief": "አጭርና ግልጽ የአማርኛ ማጠቃለያ (2 ዓረፍተ ነገር)"
+  "amharic_brief": "ግልጽ፣ ማራኪ እና አጭር የአማርኛ ማብራሪያ (2 ዓረፍተ ነገር)"
 }}
 """
     try:
@@ -322,16 +325,22 @@ Return ONLY a valid JSON object:
 
 
 # ==========================================
-# DELIVERY 1: TELEGRAM BOT ALERT
+# DELIVERY 1: SLEEK TELEGRAM CARD + BUTTON
 # ==========================================
-def send_telegram(text):
+def send_telegram(text, url=""):
     api_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
         "text": text,
         "parse_mode": "HTML",
-        "disable_web_page_preview": False,
+        "disable_web_page_preview": True,
     }
+    if url and url.startswith(("http://", "https://")):
+        payload["reply_markup"] = {
+            "inline_keyboard": [
+                [{"text": "🚀 Apply / ገጹን ክፈት", "url": url}]
+            ]
+        }
     try:
         r = requests.post(api_url, json=payload, timeout=15)
         if r.status_code != 200:
@@ -341,9 +350,11 @@ def send_telegram(text):
 
 
 def format_telegram_alert(item, ev):
+    score = int(ev.get("score", 0))
+    badge = "🔥 TOP GEM" if score >= 90 else "✨ VERIFIED MATCH"
+
     title = html.escape(str(ev.get("official_title") or item["title"]))
     category = html.escape(str(ev.get("category", "Opportunity")))
-    score = ev.get("score", 0)
     funding = html.escape(str(ev.get("funding", "Verified")))
     deadline = html.escape(str(ev.get("deadline", "Check Link")))
     elig = html.escape(str(ev.get("eligibility", "Open")))
@@ -352,20 +363,20 @@ def format_telegram_alert(item, ev):
     steps = html.escape(str(ev.get("action_steps", "")))
     amharic = html.escape(str(ev.get("amharic_brief", "")))
     source = html.escape(str(item.get("source", "Global")))
-    url = html.escape(str(item["url"]))
 
     return (
-        f"🚨 <b>VERIFIED ALERT ({score}/100)</b>\n"
-        f"🏷 <b>{category}</b> | 📡 {source}\n\n"
+        f"<b>{badge}  •  {score}/100</b>\n"
+        f"🏷 <code>{category}</code>  |  📡 <i>{source}</i>\n"
+        f"━━━━━━━━━━━━━━━━━━━━\n\n"
         f"🎯 <b>{title}</b>\n\n"
-        f"🇪🇹 <b>በአጭሩ:</b> {amharic}\n\n"
-        f"💰 <b>Pay / Funding:</b> {funding}\n"
-        f"⏳ <b>Deadline:</b> {deadline}\n"
-        f"🌍 <b>Eligibility:</b> {elig}\n"
-        f"🛡 <b>Scam Shield:</b> {scam}\n\n"
-        f"⚡ <b>Why Act Now:</b> {why}\n"
-        f"📋 <b>Next Step:</b> {steps}\n\n"
-        f"🔗 <a href=\"{url}\">Open Official Link</a>"
+        f"<blockquote>🇪🇹 <b>በአጭሩ፦</b> {amharic}</blockquote>\n\n"
+        f"💰 <b>ክፍያ / Funding:</b> {funding}\n"
+        f"⏳ <b>ቀነ-ገደብ:</b> <code>{deadline}</code>\n"
+        f"🌍 <b>መስፈርት:</b> {elig}\n"
+        f"🛡 <b>ማረጋገጫ:</b> {scam}\n\n"
+        f"⚡ <b>ለምን አሁን?</b>\n{why}\n\n"
+        f"📋 <b>ቀጣይ እርምጃ:</b>\n{steps}\n\n"
+        f"👇 <i>ለማመልከት ከታች ያለውን ቁልፍ ተጫን</i>"
     )
 
 
@@ -376,7 +387,7 @@ def update_readme(history):
     lines = [
         "# 🚀 MeritRadar AI — Autonomous Global Opportunity, Job & Scam-Shield Agent",
         "",
-        "An autonomous AI agent built with **Python**, **Gemini 2.5 Flash + Live Google Search Grounding**, "
+        "An autonomous AI agent built with **Python**, **Gemini 3.5 Flash-Lite + Live Google Search Grounding**, "
         "and **GitHub Actions**. Every 6 hours, it scans **Common App**, **LinkedIn**, **Ethiojobs**, **Afriwork**, "
         "global opportunity portals, and live Telegram channels, deep-reads pages to block pay-to-play scams, "
         "and delivers verified scholarships, remote/transcription gigs, and tech opportunities straight to Telegram.",
@@ -405,11 +416,10 @@ def update_readme(history):
 # MAIN AUTONOMOUS LOOP
 # ==========================================
 def main():
-    print(f"=== MeritRadar AI v2 Starting ({TODAY}) ===")
+    print(f"=== MeritRadar AI v2.1 Starting ({TODAY}) ===")
     seen_data = load_seen()
     seen_ids = set(seen_data["ids"])
 
-    # Gather from ALL layers autonomously
     all_candidates = []
     all_candidates.extend(hunt_global_commonapp_linkedin())
     all_candidates.extend(hunt_ethiopia_jobs_and_transcription())
@@ -433,18 +443,17 @@ def main():
     for item in fresh[:MAX_EVAL_PER_RUN]:
         print(f"Evaluating: {item['title'][:65]}...")
         ev = deep_evaluate(item)
-        seen_data["ids"].append(item["uid"])
-
         if not ev:
             continue
 
+        seen_data["ids"].append(item["uid"])
         is_legit = ev.get("is_legit", False)
         score = int(ev.get("score", 0))
 
         if is_legit and score >= MIN_SCORE:
             gems_found += 1
             msg = format_telegram_alert(item, ev)
-            send_telegram(msg)
+            send_telegram(msg, item["url"])
             seen_data["history"].append({
                 "date_found": TODAY,
                 "score": score,
@@ -458,7 +467,7 @@ def main():
         else:
             print(f"  ❌ Filtered out (legit={is_legit}, score={score})")
 
-        time.sleep(3)
+        time.sleep(2.5)
 
     save_seen(seen_data)
     update_readme(seen_data["history"])
