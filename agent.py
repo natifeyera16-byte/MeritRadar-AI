@@ -6,7 +6,7 @@ import time
 import random
 import hashlib
 from datetime import datetime, timezone, timedelta
-from urllib.parse import urlencode
+from urllib.parse import urlencode, quote_plus
 import requests
 import feedparser
 from bs4 import BeautifulSoup
@@ -43,33 +43,37 @@ USER_PROFILE = (
     "SECONDARY GOAL: Global tech/AI hackathons, remote internships, grants, and Amharic/English transcription or remote tech gigs."
 )
 
-UNDERGRAD_SEARCH_ANGLES = [
-    "fully funded undergraduate bachelor scholarships for Ethiopian and African students 2027 computer science STEM",
-    "Common App universities full ride financial aid fee waiver international students 2027 deadlines",
-    "fully funded BSc scholarships in Europe Asia Middle East for developing countries international students 2027",
-    "KAIST Turkiye Burslari Stipendium Hungaricum MEXT NYU Abu Dhabi undergraduate scholarship application 2027",
-]
+# 100% Free, Unlimited Rotating Google News Search Queries (Zero Gemini Quota Used!)
+GOOGLE_NEWS_QUERIES = {
+    "Bachelor's / Common App": [
+        '"fully funded" undergraduate OR bachelor scholarship international students 2027',
+        'bachelor scholarship "Ethiopian" OR "African students" fully funded 2027',
+        '"Common App" full ride OR financial aid international students 2027',
+        'KAIST OR "Stipendium Hungaricum" OR "Turkiye Burslari" OR MEXT undergraduate scholarship 2027',
+    ],
+    "Tech / Hackathon / Grant": [
+        'global AI OR coding hackathon student cash prize 2026 OR 2027',
+        'remote international internship undergraduate computer science OR UN OR UNICEF 2027',
+        'youth innovation grant OR startup competition African students funded 2027',
+        'site:linkedin.com/posts scholarship OR fellowship OR hackathon undergraduate 2027',
+    ],
+    "Ethiojobs / Afriwork / Transcription": [
+        'site:ethiojobs.net transcription OR translator OR internship OR remote OR IT',
+        'site:afriworket.com transcription OR translator OR flutter OR tutor OR remote',
+        '"Amharic" transcription OR "data annotation" OR localization remote job',
+        'remote junior Flutter OR mobile developer OR AI trainer job worldwide',
+    ],
+}
 
-TECH_GLOBAL_SEARCH_ANGLES = [
-    "global student AI coding hackathon competition cash prize open worldwide 2026 2027",
-    "remote international internship undergraduate students software engineering UN UNICEF NGO 2027",
-    "site:linkedin.com/posts fully funded youth fellowship hackathon grant African students 2027",
-    "youth innovation grant seed funding student startup competition Africa global 2027",
-]
-
-ETHIOPIA_JOB_SEARCH_ANGLES = [
-    "site:ethiojobs.net remote OR part-time OR internship OR transcription OR translator OR IT",
-    "site:afriworket.com transcription OR translator OR flutter OR tutor OR data OR remote",
-    "Amharic English transcription audio transcriber AI language data annotation remote job Ethiopia",
-    "remote freelance mobile app Flutter developer entry level junior job open worldwide",
-]
-
+# Broad Global Scholarship & Opportunity RSS Feeds
 RSS_FEEDS = [
     "https://www.opportunitiesforafricans.com/feed/",
     "https://opportunitydesk.org/feed/",
     "https://www.youthopportunitieshub.com/feed/",
     "https://www.scholars4dev.com/feed/",
     "https://www.afterschoolafrica.com/feed/",
+    "https://opportunitiescorners.com/feed/",
+    "https://scholarship-positions.com/feed/",
 ]
 
 DEFAULT_TELEGRAM_CHANNELS = [
@@ -95,16 +99,16 @@ def load_seen():
                 data = json.load(f)
         except Exception:
             data = {}
-    data["version"] = 7
+    data["version"] = 8
     data.setdefault("ids", [])
     data.setdefault("history", [])
     data.setdefault("tg_offset", 0)
     data.setdefault("copilot_notes", [])
     data.setdefault("custom_channels", [])
     data.setdefault("removed_default_channels", [])
-    data.setdefault("saved", {})       # uid -> {title, url, deadline, category, score, reminded: []}
-    data.setdefault("applied", [])     # list of uids
-    data.setdefault("item_cache", {})  # uid -> {title, url, deadline, category, score}
+    data.setdefault("saved", {})
+    data.setdefault("applied", [])
+    data.setdefault("item_cache", {})
     return data
 
 
@@ -112,7 +116,6 @@ def save_seen(data):
     data["ids"] = data["ids"][-2500:]
     data["history"] = data["history"][-80:]
     data["copilot_notes"] = data.get("copilot_notes", [])[-12:]
-    # Trim item_cache to last 150 entries while keeping saved items
     cache = data.get("item_cache", {})
     if len(cache) > 150:
         keep_keys = set(data.get("saved", {}).keys()) | set(list(cache.keys())[-120:])
@@ -168,24 +171,32 @@ def extract_json(raw_text):
     return None
 
 
-def resolve_url(url):
-    url = (url or "").strip()
-    if not url.startswith(("http://", "https://")):
-        return ""
-    if "vertexaisearch.cloud.google.com" in url:
+def call_gemini_with_retry(contents, temperature=0.15, retries=3):
+    """Calls Gemini plain text API (no expensive search grounding) with auto-retry on 503/429."""
+    wait_secs = [8, 15, 25]
+    for attempt in range(retries):
         try:
-            r = requests.get(url, headers=HEADERS, timeout=8, allow_redirects=True, stream=True)
-            final = r.url
-            r.close()
-            if final and "vertexaisearch.cloud.google.com" not in final:
-                return final
-            return ""
-        except Exception:
-            return ""
-    return url
+            response = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=contents,
+                config=types.GenerateContentConfig(temperature=temperature),
+            )
+            return response.text or ""
+        except Exception as e:
+            err_str = str(e)
+            print(f"[Gemini Attempt {attempt + 1}/{retries} Error] {err_str[:180]}")
+            if attempt < retries - 1 and ("503" in err_str or "429" in err_str or "UNAVAILABLE" in err_str or "RESOURCE_EXHAUSTED" in err_str):
+                delay = wait_secs[min(attempt, len(wait_secs) - 1)]
+                print(f"  ⏳ Waiting {delay}s before retry...")
+                time.sleep(delay)
+            else:
+                break
+    return ""
 
 
-def fetch_page_snippet(url, max_chars=2200):
+def fetch_page_snippet(url, max_chars=2000):
+    if "news.google.com/rss/articles/" in url:
+        return ""
     try:
         resp = requests.get(url, headers=HEADERS, timeout=8, allow_redirects=True)
         if resp.status_code != 200:
@@ -298,7 +309,7 @@ def edit_message_buttons_safe(message_id, reply_markup):
 
 
 # ==========================================
-# FEATURE 1 & 5: TELEGRAM COMMANDS, SAVE/APPLIED BUTTONS & CO-PILOT
+# TELEGRAM COMMANDS, SAVE/APPLIED BUTTONS & CO-PILOT
 # ==========================================
 def process_telegram_updates(seen_data):
     api_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getUpdates"
@@ -325,7 +336,6 @@ def process_telegram_updates(seen_data):
     for upd in updates:
         seen_data["tg_offset"] = max(seen_data.get("tg_offset", 0), upd.get("update_id", 0) + 1)
 
-        # 1) Handle Inline Button Clicks (Save / Applied)
         cb = upd.get("callback_query")
         if cb:
             cb_id = cb.get("id", "")
@@ -387,7 +397,6 @@ def process_telegram_updates(seen_data):
                     edit_message_buttons_safe(msg_id, new_kb)
             continue
 
-        # 2) Handle Text Messages & Bot Commands
         msg = upd.get("message") or {}
         chat_id = str(msg.get("chat", {}).get("id", ""))
         text = (msg.get("text") or "").strip()
@@ -397,7 +406,7 @@ def process_telegram_updates(seen_data):
         low = text.lower()
         if low.startswith("/start") or low.startswith("/help"):
             send_telegram(
-                "🤖 <b>MeritRadar AI v7 — ትዕዛዞች</b>\n\n"
+                "🤖 <b>MeritRadar AI v8 — ትዕዛዞች</b>\n\n"
                 "• <code>/add @channel_name</code> — አዲስ የቴሌግራም ቻናል መጨመር\n"
                 "• <code>/remove @channel_name</code> — ቻናል ማውጣት\n"
                 "• <code>/channels</code> — አሁን የሚታሰሱ ቻናሎችን ማየት\n"
@@ -458,7 +467,6 @@ def process_telegram_updates(seen_data):
             copilot_messages.append(text)
             seen_data["copilot_notes"].append(f"[{TODAY}] {text[:800]}")
 
-    # 3) Run Human-Voice Application Co-Pilot if Nati sent questions/answers
     if copilot_messages:
         combined_input = "\n---\n".join(copilot_messages)
         recent_context = "\n".join(seen_data.get("copilot_notes", [])[-6:])
@@ -484,23 +492,15 @@ YOUR JOB:
    - NEVER use em-dashes or en-dashes inside English drafts; use normal commas, periods, or parentheses.
 3. Format clearly using simple Telegram HTML (<b>, <code>, <pre>).
 """
-        try:
-            response = client.models.generate_content(
-                model=MODEL_NAME,
-                contents=prompt,
-                config=types.GenerateContentConfig(temperature=0.35),
-            )
-            reply = (response.text or "").strip()
-            if reply:
-                for i in range(0, len(reply), 3800):
-                    send_telegram(reply[i:i + 3800])
-                print("  ✍️ Co-Pilot replied to user's Telegram message.")
-        except Exception as e:
-            print(f"[Co-Pilot Error] {e}")
+        reply = call_gemini_with_retry(prompt, temperature=0.35).strip()
+        if reply:
+            for i in range(0, len(reply), 3800):
+                send_telegram(reply[i:i + 3800])
+            print("  ✍️ Co-Pilot replied to user's Telegram message.")
 
 
 # ==========================================
-# FEATURE 1B: DEADLINE COUNTDOWN REMINDERS
+# DEADLINE COUNTDOWN REMINDERS
 # ==========================================
 def check_deadline_reminders(seen_data):
     today_d = NOW_UTC.date()
@@ -545,110 +545,72 @@ def check_deadline_reminders(seen_data):
                 f"<i>ሳያመልጥህ አሁን አመልክት! ከጨረስክ ከታች <b>✅ Applied</b> የሚለውን ተጫን።</i>",
                 reply_markup=kb,
             )
-            print(f"  ⏰ Sent {tag} deadline reminder for {info.get('title', '')[:45]}")
 
 
 # ==========================================
-# LIVE SEARCH HUNTERS
+# 100% FREE UNLIMITED COLLECTORS (ZERO SEARCH QUOTA!)
 # ==========================================
-def run_grounded_search(prompt, default_source):
-    results = []
+def collect_google_news_live(source_label, queries, max_items=4):
+    """Uses Google News RSS live search — completely free, unlimited, zero API quota."""
+    candidates = []
+    q = random.choice(queries)
+    feed_url = f"https://news.google.com/rss/search?q={quote_plus(q + ' when:30d')}&hl=en-US&gl=US&ceid=US:en"
     try:
-        response = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                tools=[types.Tool(google_search=types.GoogleSearch())],
-                temperature=0.25,
-            ),
-        )
-        items = extract_json(response.text)
-        if isinstance(items, list):
-            for i in items:
-                if isinstance(i, dict) and i.get("url"):
-                    clean_url = resolve_url(i["url"])
-                    if clean_url:
-                        results.append({
-                            "title": str(i.get("title", "")).strip(),
-                            "url": clean_url,
-                            "source": str(i.get("source") or default_source),
-                            "summary": str(i.get("summary", ""))[:800],
-                        })
-
-        try:
-            cand = response.candidates[0]
-            gm = getattr(cand, "grounding_metadata", None)
-            chunks = getattr(gm, "grounding_chunks", None) or []
-            existing_urls = {r["url"] for r in results}
-            for ch in chunks[:5]:
-                web = getattr(ch, "web", None)
-                uri = getattr(web, "uri", None) if web else None
-                wtitle = getattr(web, "title", None) if web else None
-                if uri:
-                    clean_url = resolve_url(uri)
-                    if clean_url and clean_url not in existing_urls:
-                        existing_urls.add(clean_url)
-                        results.append({
-                            "title": wtitle or "Discovered Opportunity",
-                            "url": clean_url,
-                            "source": default_source,
-                            "summary": f"Found via live search ({default_source})",
-                        })
-        except Exception:
-            pass
+        feed = feedparser.parse(feed_url)
+        for entry in feed.entries[:max_items]:
+            link = entry.get("link", "").strip()
+            title = entry.get("title", "").strip()
+            summary = BeautifulSoup(entry.get("summary", ""), "html.parser").get_text(" ").strip()
+            t_low = title.lower()
+            if any(k in t_low for k in ("master", "phd", "doctoral", "postdoc", "mba", "msc")) and not any(
+                k in t_low for k in ("bachelor", "undergrad", "bsc", "all degree")
+            ):
+                continue
+            if link and title:
+                candidates.append({
+                    "title": title,
+                    "url": link,
+                    "source": f"Web Search ({source_label})",
+                    "summary": summary[:700],
+                })
     except Exception as e:
-        print(f"[Search Error - {default_source}] {e}")
-    return results
+        print(f"[Google News RSS Error - {source_label}] {e}")
+    return candidates
 
 
-def hunt_undergrad_and_commonapp():
-    angle = random.choice(UNDERGRAD_SEARCH_ANGLES)
-    prompt = f"""
-Today's date is {TODAY}.
-Search focus: "{angle}"
-Find NEW, currently open, FREE / FULLY FUNDED BACHELOR'S (UNDERGRADUATE / BSc) degrees
-specifically eligible for ETHIOPIAN citizens (open to Africa / developing countries / all international students).
-NO Master's-only, NO PhD-only, NO ASEAN-only/EU-only/Commonwealth-only, NO paid programs, NO expired deadlines (must be after {TODAY}).
-
-Return ONLY a JSON array of up to 5 items:
-[{{"title": "...", "url": "https://...", "source": "Bachelor's / Common App", "summary": "..."}}]
-"""
-    return run_grounded_search(prompt, "Bachelor's / Common App")
-
-
-def hunt_tech_internships_grants_linkedin():
-    angle = random.choice(TECH_GLOBAL_SEARCH_ANGLES)
-    prompt = f"""
-Today's date is {TODAY}.
-Search focus: "{angle}"
-Search the live web and LinkedIn (site:linkedin.com/posts) for NEW, currently open, FREE / FUNDED / PAID opportunities
-open to current undergraduate students & young tech builders in Ethiopia:
-1) Global Tech, AI, Software, or Innovation Hackathons & Coding Competitions
-2) Remote International Internships (UN, UNICEF, tech companies, research labs, NGOs)
-3) Youth Innovation Grants, Startup Seed Funding, Fellowships, or Fully Funded Youth Summits
-NO paid conferences, NO expired deadlines (must be after {TODAY}).
-
-Return ONLY a JSON array of up to 5 items:
-[{{"title": "...", "url": "https://...", "source": "Tech / LinkedIn / Global", "summary": "..."}}]
-"""
-    return run_grounded_search(prompt, "Tech / LinkedIn / Global")
-
-
-def hunt_ethiopia_jobs_and_transcription():
-    angle = random.choice(ETHIOPIA_JOB_SEARCH_ANGLES)
-    prompt = f"""
-Today's date is {TODAY}.
-Search focus: "{angle}"
-Find CURRENTLY OPEN jobs & freelance gigs on site:ethiojobs.net, site:afriworket.com, or remote global platforms hiring from Ethiopia:
-1) Amharic or English Transcription, Audio Transcriber, AI Language Data Annotation, Subtitling
-2) Amharic <-> English Translation (NOT requiring Chinese, Oromo-only, Somali-only, or Tigrinya-only)
-3) Remote / Part-time / Entry-level / Student-friendly Tech, Flutter, IT, Data Entry, Tutoring, or Paid Internships
-NO expired deadlines (must be on or after {TODAY}), NO 3+ years senior corporate roles.
-
-Return ONLY a JSON array of up to 5 items:
-[{{"title": "...", "url": "https://...", "source": "Ethiojobs / Afriwork / Remote", "summary": "..."}}]
-"""
-    return run_grounded_search(prompt, "Ethiojobs / Afriwork / Remote")
+def collect_remotive_remote_jobs(max_items=4):
+    """Uses Remotive's free public API for worldwide remote tech/writing/data/intern jobs."""
+    candidates = []
+    try:
+        r = requests.get("https://remotive.com/api/remote-jobs?limit=25", headers=HEADERS, timeout=12)
+        if r.status_code != 200:
+            return []
+        jobs = r.json().get("jobs", [])
+        for j in jobs:
+            loc = str(j.get("candidate_required_location", "")).lower()
+            title = str(j.get("title", "")).strip()
+            t_low = title.lower()
+            # Only keep Worldwide / Anywhere / EMEA / Africa roles that aren't Senior/Staff/Lead/Principal
+            if not any(w in loc for w in ("worldwide", "anywhere", "africa", "emea", "global", "remote")):
+                continue
+            if any(s in t_low for s in ("senior", "staff", "principal", "director", "vp ", "head of", "lead ", "manager")):
+                continue
+            url = str(j.get("url", "")).strip()
+            company = str(j.get("company_name", "")).strip()
+            salary = str(j.get("salary", "")).strip()
+            desc = BeautifulSoup(str(j.get("description", "")), "html.parser").get_text(" ").strip()
+            if url and title:
+                candidates.append({
+                    "title": f"{title} at {company}" if company else title,
+                    "url": url,
+                    "source": "Remotive Worldwide Remote",
+                    "summary": f"Location: {j.get('candidate_required_location', 'Worldwide')} | Salary: {salary or 'Listed on page'} | {desc[:600]}",
+                })
+                if len(candidates) >= max_items:
+                    break
+    except Exception as e:
+        print(f"[Remotive API Error] {e}")
+    return candidates
 
 
 def collect_rss_opportunities(max_per_feed=3):
@@ -661,9 +623,12 @@ def collect_rss_opportunities(max_per_feed=3):
                 title = entry.get("title", "").strip()
                 summary = BeautifulSoup(entry.get("summary", ""), "html.parser").get_text(" ").strip()
                 t_low = title.lower()
+                # Pre-filter obvious Master's/PhD-only or South-Africa-only YES4Youth learnerships
                 if any(k in t_low for k in ("master", "phd", "doctoral", "postdoc", "mba", "msc")) and not any(
                     k in t_low for k in ("bachelor", "undergrad", "bsc", "all degree")
                 ):
+                    continue
+                if "yes4youth" in t_low or "yes 4 youth" in t_low or "learnership" in t_low or "south african" in t_low:
                     continue
                 if link and title:
                     candidates.append({
@@ -714,7 +679,7 @@ def collect_telegram_channels(channels, max_per_channel=4):
 
 
 # ==========================================
-# FAST BATCH AI BRAIN (WITH AUTO-PITCH FOR JOBS)
+# FAST BATCH AI BRAIN (WITH AUTO-RETRY & AUTO-PITCH)
 # ==========================================
 def evaluate_batch(batch_items):
     formatted_items = []
@@ -737,21 +702,21 @@ USER PROFILE: {USER_PROFILE}
 Evaluate all {len(batch_items)} items below.
 
 STRICT RULES:
-1. ETHIOPIAN ELIGIBILITY: Reject (is_legit: false, score: 0) if restricted to ASEAN-only, EU/EEA-citizens-only, US-citizens-only, UK-only, or Commonwealth-only.
+1. ETHIOPIAN ELIGIBILITY: Reject (is_legit: false, score: 0) if restricted to ASEAN-only, South Africa-only (YES4Youth/learnerships), Nigeria-only, EU/EEA-citizens-only, US-citizens-only, UK-only, or Commonwealth-only.
 2. DEGREE GATE: If an item is a university degree scholarship, it MUST offer a Bachelor's / Undergraduate degree (BSc/BA). Reject Master's-only / PhD-only / Postdoc!
-   Non-degree opportunities (Hackathons, Tech Competitions, Remote Internships, Transcription/Translation/Flutter/Tutoring gigs, Grants, Youth Summits) ARE VALID if a current undergraduate student in Ethiopia can apply.
+   Non-degree opportunities (Hackathons, Tech Competitions, Remote Internships, Transcription/Translation/Flutter/Tutoring gigs, Worldwide Remote Tech Jobs, Grants, Youth Summits) ARE VALID if a current undergraduate student in Ethiopia can apply.
 3. SCAM & FEE SHIELD: Reject any registration/membership/certificate fee, personal bank transfer, or pay-to-attend trap.
 4. DEADLINE & LANGUAGE: Reject expired deadlines (before {TODAY}) or jobs requiring Chinese, Afaan Oromoo, Somali, Tigrinya, or female-only.
-5. NOTE ON SCRAPING: If PAGE_SNIPPET says "[Summary/URL only]" because a site blocks bots, do NOT penalize the score if the source/URL is reputable.
+5. NOTE ON SCRAPING: If PAGE_SNIPPET says "[Summary/URL only]", do NOT penalize the score if the source/URL is reputable (Scholars4Dev, OpportunitiesForAfricans, OpportunityDesk, Remotive, Ethiojobs, Afriwork, official news/universities).
 6. AUTO-PITCH FOR JOBS / FREELANCE / INTERNSHIPS:
    - ONLY if the item is a Job, Freelance Gig, Transcription, Translation, Tutoring, or Remote Internship (AND passes with score >= 72), write "auto_pitch": a short (3-4 sentences), natural, human-sounding English application message Nati can copy-paste immediately.
    - NO AI buzzwords (no delve, tapestry, showcase, foster, pivotal, moreover), NO em-dashes or en-dashes. Keep it direct, grounded, and specific to Nati's real skills.
    - For scholarships/degrees/summits, set "auto_pitch" to "".
 
 SCORING (0-100):
-- 88-100: Top match (Fully Funded Bachelor's/Common App full-ride open to Ethiopians, Amharic/English Transcription/AI Data job, remote Flutter/Tech internship, or major hackathon/grant)
+- 88-100: Top match (Fully Funded Bachelor's/Common App full-ride open to Ethiopians, Amharic/English Transcription/AI Data job, remote Flutter/Tech internship or junior job, or major hackathon/grant)
 - 72-87: Solid undergraduate-eligible scholarship, fellowship, summit, competition, or student-friendly gig
-- <72: Ineligible nationality, Master's/PhD-only, senior corporate job (Accountant, Store Keeper, Manager), or weak value
+- <72: Ineligible nationality, Master's/PhD-only, senior corporate job (Accountant, Store Keeper, Manager), generic news article with no actionable opportunity, or weak value
 
 Return ONLY a valid JSON array with one object per item:
 [
@@ -778,18 +743,9 @@ Return ONLY a valid JSON array with one object per item:
 ITEMS TO EVALUATE:
 {"".join(formatted_items)}
 """
-    try:
-        response = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(temperature=0.15),
-        )
-        res = extract_json(response.text)
-        if isinstance(res, list):
-            return res
-    except Exception as e:
-        print(f"[Batch Eval Error] {e}")
-    return []
+    raw = call_gemini_with_retry(prompt, temperature=0.15)
+    res = extract_json(raw)
+    return res if isinstance(res, list) else []
 
 
 # ==========================================
@@ -837,7 +793,7 @@ def format_telegram_alert(item, ev):
 
 
 # ==========================================
-# DELIVERY 2: AUTO-UPDATING README + LIVE WEB DASHBOARD (GITHUB PAGES)
+# DELIVERY 2: AUTO-UPDATING README + LIVE WEB DASHBOARD
 # ==========================================
 def update_readme(history):
     lines = [
@@ -845,9 +801,9 @@ def update_readme(history):
         "",
         f"🌐 **Live Interactive Web Dashboard:** [{DASHBOARD_URL}]({DASHBOARD_URL})",
         "",
-        "An autonomous AI agent built with **Python**, **Gemini 3.5 Flash-Lite + Live Google Search Grounding**, "
+        "An autonomous AI agent built with **Python**, **Gemini 3.5 Flash-Lite**, "
         "and **GitHub Actions**. Every 2 hours, it scans **Bachelor's scholarships & Common App**, **Tech/AI hackathons**, "
-        "**Remote internships & grants**, **LinkedIn**, **Ethiojobs**, **Afriwork**, and live Telegram channels, "
+        "**Worldwide Remote Jobs & internships**, **Ethiojobs**, **Afriwork**, global opportunity portals, and live Telegram channels, "
         "blocks pay-to-play scams and ineligible/Master's mismatches, drafts ready-to-send job proposals, "
         "tracks saved deadlines with automatic reminders, and deploys an interactive web dashboard.",
         "",
@@ -901,7 +857,6 @@ def update_web_dashboard(seen_data):
       --muted: #9ca3af;
       --accent: #38bdf8;
       --green: #22c55e;
-      --amber: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -912,116 +867,41 @@ def update_web_dashboard(seen_data):
       padding: 20px 16px 60px;
     }
     .container { max-width: 1050px; margin: 0 auto; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-    }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 20px; }
     h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
     .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin: 18px 0 22px;
-    }
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 22px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .stat-num { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
     .stat-label { font-size: 0.8rem; color: var(--muted); }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-      align-items: center;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; align-items: center; }
     input[type="search"] {
-      flex: 1 1 240px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
+      flex: 1 1 240px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.95rem; outline: none;
     }
     input[type="search"]:focus { border-color: var(--accent); }
     .pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill {
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.85rem;
-      cursor: pointer;
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 0.85rem; cursor: pointer;
     }
-    .pill.active {
-      background: var(--accent);
-      color: #0b1120;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
-    }
+    .pill.active { background: var(--accent); color: #0b1120; border-color: var(--accent); font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-    }
-    .badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-    }
-    .score {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 800;
-      background: rgba(34, 197, 94, 0.15);
-      color: var(--green);
-    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-weight: 700; background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+    .score { padding: 3px 9px; border-radius: 999px; font-weight: 800; background: rgba(34, 197, 94, 0.15); color: var(--green); }
     .title { font-size: 1.05rem; font-weight: 700; color: #fff; }
     .meta { font-size: 0.84rem; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
     .mentor {
-      font-size: 0.85rem;
-      background: rgba(255,255,255,0.03);
-      border-left: 3px solid var(--accent);
-      padding: 8px 10px;
-      border-radius: 6px;
-      color: #e5e7eb;
+      font-size: 0.85rem; background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent);
+      padding: 8px 10px; border-radius: 6px; color: #e5e7eb;
     }
     .actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
-    .btn {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      padding: 9px 10px;
-      border-radius: 9px;
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
+    .btn { flex: 1; text-align: center; text-decoration: none; padding: 9px 10px; border-radius: 9px; font-size: 0.86rem; font-weight: 700; }
     .btn-primary { background: var(--accent); color: #0b1120; }
     .btn-secondary { background: #1f2937; color: #e5e7eb; }
     .empty { color: var(--muted); text-align: center; padding: 40px 10px; grid-column: 1 / -1; }
@@ -1035,27 +915,22 @@ def update_web_dashboard(seen_data):
       <h1>🚀 MeritRadar AI</h1>
       <p class="subtitle">Autonomous Undergraduate Scholarships, Tech Hackathons, Remote Jobs &amp; Scam-Shield Radar — Built by Natnael Feyera</p>
     </header>
-
     <div class="stats">
       <div class="stat"><div class="stat-num" id="s-total">0</div><div class="stat-label">Verified Opportunities</div></div>
       <div class="stat"><div class="stat-num" id="s-saved">0</div><div class="stat-label">Saved for Deadlines</div></div>
       <div class="stat"><div class="stat-num" id="s-applied">0</div><div class="stat-label">Applied</div></div>
       <div class="stat"><div class="stat-num" id="s-scan" style="font-size:0.95rem;padding-top:6px;">-</div><div class="stat-label">Last Autonomous Scan</div></div>
     </div>
-
     <div class="controls">
       <input type="search" id="search" placeholder="Search scholarships, tech, transcription, countries..." />
       <div class="pills" id="pills"></div>
     </div>
-
     <div class="grid" id="grid"></div>
-
     <footer>
       Powered by Python, Gemini 3.5 Flash-Lite &amp; GitHub Actions •
       <a href="https://github.com/natifeyera16-byte/MeritRadar-AI" target="_blank">View Source on GitHub</a>
     </footer>
   </div>
-
   <script>
     const DATA = __DATA_JSON__;
     const savedSet = new Set(DATA.saved_ids || []);
@@ -1164,27 +1039,26 @@ def update_web_dashboard(seen_data):
 # MAIN AUTONOMOUS LOOP
 # ==========================================
 def main():
-    print(f"=== MeritRadar AI v7 (Pro Suite) Starting ({TODAY}) ===")
+    print(f"=== MeritRadar AI v8 (Zero-Quota Live Search + Auto-Retry) Starting ({TODAY}) ===")
     seen_data = load_seen()
     seen_ids = set(seen_data["ids"])
 
-    # 1. Process Telegram commands (/add, /saved, /channels), Save/Applied clicks & Co-Pilot
+    # 1. Process Telegram commands, Save/Applied clicks & Co-Pilot
     process_telegram_updates(seen_data)
 
     # 2. Send 7-day & 24-hour countdown reminders for saved opportunities
     check_deadline_reminders(seen_data)
 
-    # 3. Hunt across all 5 layers
+    # 3. Collect from 6 completely FREE, unlimited sources (zero Gemini Search quota used!)
     active_channels = get_active_channels(seen_data)
-    b1_undergrad = hunt_undergrad_and_commonapp()
-    time.sleep(2)
-    b2_tech_global = hunt_tech_internships_grants_linkedin()
-    time.sleep(2)
-    b3_ethio_jobs = hunt_ethiopia_jobs_and_transcription()
-    b4_rss = collect_rss_opportunities(max_per_feed=3)
-    b5_telegram = collect_telegram_channels(active_channels, max_per_channel=4)
+    b1_undergrad = collect_google_news_live("Bachelor's / Common App", GOOGLE_NEWS_QUERIES["Bachelor's / Common App"], max_items=4)
+    b2_tech = collect_google_news_live("Tech / Hackathon / Grant", GOOGLE_NEWS_QUERIES["Tech / Hackathon / Grant"], max_items=4)
+    b3_jobs_news = collect_google_news_live("Ethiojobs / Afriwork / Transcription", GOOGLE_NEWS_QUERIES["Ethiojobs / Afriwork / Transcription"], max_items=4)
+    b4_remotive = collect_remotive_remote_jobs(max_items=4)
+    b5_rss = collect_rss_opportunities(max_per_feed=3)
+    b6_telegram = collect_telegram_channels(active_channels, max_per_channel=4)
 
-    all_candidates = interleave_buckets([b1_undergrad, b2_tech_global, b3_ethio_jobs, b4_rss, b5_telegram])
+    all_candidates = interleave_buckets([b1_undergrad, b2_tech, b3_jobs_news, b4_remotive, b5_rss, b6_telegram])
 
     fresh = []
     batch_ids = set()
@@ -1258,7 +1132,7 @@ def main():
             else:
                 print(f"  ❌ Filtered ({score}/100): {item['title'][:50]}")
 
-        time.sleep(3)
+        time.sleep(4)
 
     save_seen(seen_data)
     update_readme(seen_data["history"])
