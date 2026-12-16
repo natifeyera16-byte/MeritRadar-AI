@@ -1,0 +1,39 @@
+name: MeritRadar AI Autonomous Scout
+
+on:
+  schedule:
+    # Runs automatically every 6 hours, 24/7
+    - cron: "0 */6 * * *"
+  workflow_dispatch: # Allows you to click "Run workflow" manually anytime!
+
+permissions:
+  contents: write
+
+jobs:
+  run-scout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run MeritRadar AI Agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python agent.py
+
+      - name: Save Memory & Update Live Dashboard
+        run: |
+          git config user.name "MeritRadar AI Bot"
+          git config user.email "bot@meritradar.ai"
+          git add seen.json README.md
+          git diff --staged --quiet || (git commit -m "Update verified opportunities [skip ci]" && git push)
