@@ -83,7 +83,14 @@
     "2183bfb8cc3c3cca",
     "6175d3af93305b4e",
     "bcb90a9bfeea9f5f",
-    "d44fb83101ad2d45"
+    "d44fb83101ad2d45",
+    "9aaa74dddd301e42",
+    "ef3d1f21b65b9e6c",
+    "793e3de8667244e5",
+    "de2969294f0aac68",
+    "dd9907f045f6c5e4",
+    "98bed9bf256cf813",
+    "cc4659bf4b9069f3"
   ],
   "history": [
     {
@@ -334,6 +341,17 @@
       "deadline": "Rolling",
       "url": "https://opportunitiescorners.com/techleaders-exchange-program-2027/",
       "mentor_advice": "ናቲ፣ ይህ ፕሮግራም ትልቅ ዕድል ቢሆንም አብዛኛውን ጊዜ የልምድ ባለሙያዎችን ይመርጣል። የክህሎት ፖርትፎሊዮህን ይዘህ መሞከር ትችላለህ።"
+    },
+    {
+      "uid": "ef3d1f21b65b9e6c",
+      "date_found": "2026-12-17",
+      "score": 75,
+      "category": "Bachelor's / Common App",
+      "title": "Missouri S&T Kummer Vanguard Scholarship 2027",
+      "funding": "$2,000 Annual Scholarship for International Undergraduate Students",
+      "deadline": "Rolling",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWVmxXOEJ4QW1waXRMMmlMNjVvUm5JUlJmRmJkd19GREd5R1cxNHNOYWlhMkJyNlNrSUh6WmZsXzc4Nks2dW1NVDhhLWpwVkx1ZU5EQXZXNVpBeHpNczRNWWI2ZVgtem9vaHNF?oc=5",
+      "mentor_advice": "ናቲ፣ የ3.98 GPA አለህ፤ ሆኖም ይህ ስኮላርሺፕ 2,000 ዶላር ብቻ ስለሚሰጥ ሙሉ የትምህርት ክፍያ (Full-ride) አይደለም። ተጨማሪ የገንዘብ ምንጮችን ማሰብ ይኖርብሃል።"
     }
   ],
   "tg_offset": 0,
@@ -573,6 +591,17 @@
       "deadline": "Rolling",
       "url": "https://opportunitiescorners.com/techleaders-exchange-program-2027/",
       "mentor_advice": "ናቲ፣ ይህ ፕሮግራም ትልቅ ዕድል ቢሆንም አብዛኛውን ጊዜ የልምድ ባለሙያዎችን ይመርጣል። የክህሎት ፖርትፎሊዮህን ይዘህ መሞከር ትችላለህ።"
+    },
+    "ef3d1f21b65b9e6c": {
+      "uid": "ef3d1f21b65b9e6c",
+      "date_found": "2026-12-17",
+      "score": 75,
+      "category": "Bachelor's / Common App",
+      "title": "Missouri S&T Kummer Vanguard Scholarship 2027",
+      "funding": "$2,000 Annual Scholarship for International Undergraduate Students",
+      "deadline": "Rolling",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWVmxXOEJ4QW1waXRMMmlMNjVvUm5JUlJmRmJkd19GREd5R1cxNHNOYWlhMkJyNlNrSUh6WmZsXzc4Nks2dW1NVDhhLWpwVkx1ZU5EQXZXNVpBeHpNczRNWWI2ZVgtem9vaHNF?oc=5",
+      "mentor_advice": "ናቲ፣ የ3.98 GPA አለህ፤ ሆኖም ይህ ስኮላርሺፕ 2,000 ዶላር ብቻ ስለሚሰጥ ሙሉ የትምህርት ክፍያ (Full-ride) አይደለም። ተጨማሪ የገንዘብ ምንጮችን ማሰብ ይኖርብሃል።"
     }
   }
 }
