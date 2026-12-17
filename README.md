@@ -4,12 +4,13 @@
 
 An autonomous AI agent built with **Python**, **Gemini 3.5 Flash-Lite**, and **GitHub Actions**. Every 2 hours, it scans **Bachelor's scholarships & Common App**, **Tech/AI hackathons**, **Worldwide Remote Jobs & internships**, **Ethiojobs**, **Afriwork**, global opportunity portals, and live Telegram channels, blocks pay-to-play scams and ineligible/Master's mismatches, drafts ready-to-send job proposals, tracks saved deadlines with automatic reminders, and deploys an interactive web dashboard.
 
-**Last Autonomous Scan (UTC):** `2026-12-17 04:34 UTC`
+**Last Autonomous Scan (UTC):** `2026-12-17 06:40 UTC`
 
 ## 🏆 Latest Verified Opportunities & Jobs
 
 | Score | Category | Opportunity / Role | Pay / Funding | Deadline | Link |
 | :---: | :--- | :--- | :--- | :--- | :---: |
+| **85** | Tech / Hackathon | Africa AiPreneur Prize 2027 | US$200,000 cash plus US$100,000 in compute | 2027-01-22 | [Open](https://youthopportunitieshub.com/africa-aipreneur-prize-2027/) |
 | **95** | Grant / Summit | U.S. Department of State Global Undergraduate Exchange Program (Global UGRAD) | Fully Funded (Exchange Year in the US) | 2027-01-05 | [Open](https://news.google.com/rss/articles/CBMixAFBVV95cUxPSHZqWFk0djYzRVRrNUItaklxNlczYnZTeHpRZGZ3RkV6SVRWdVdBSXRUakE5aUNvVUdoQjE1dTltVFBrcGoyblgxemJTQUM5NmJjSG1HLWVqTVlaRWFvQnlyUkkwcFVHVnpZZDEzYXV5UlhPSGZxa2gwV05ZaFk1VDlWMDJpdWdOaF83cktFY1RDaFVfRGU2RlBEQWpRdXFPSzh1TV91NW5kZDFhc1VpM1VHY1ZHdjJIRjdhQm1tanpFcThS?oc=5) |
 | **82** | Bachelor's / Common App | 7 Best Scholarships in South Korea for International Students | Fully Funded (Tuition + Stipend) | 2027-03-31 | [Open](https://news.google.com/rss/articles/CBMickFVX3lxTE5MUTcyb1FLQ1pGZXZSWVpReENuRUpQaVZIRTBSekRReExBUWxZdzRvR2JWVUlEbVI0dVZhRjFXSkJiUUFPbDgwQTgwLXBDVVF6SmliWXZSdXRDaFVqSTF3dlVTc1VKR3pRTktSMkVpdlEtdw?oc=5) |
 | **85** | Bachelor's / Common App | Opportunity Desk Curated Scholarships Listing (December 2026) | Fully Funded / Varies by program | 2027-01-15 | [Open](https://news.google.com/rss/articles/CBMiogFBVV95cUxOcmQxcDVXTkRLX3ctU1UyYmo1YXAtNXVlUUFqb0F4UUpyMGZwclJGTHp2MGdoVm1hbExGWWg2QWE5di1nTUFyNS1LNGVtWW5YSU44TXRuelNBRFNlZkFCT0RZUkhBRHZLaF94eFhfamoyeDlrd1NqUDc1LWl3RDc1dS0wLVlZYUduQlJFbEZ5Y3E5U2ZaaEVxeVE3ZTBXZnFyT3c?oc=5) |

@@ -53,7 +53,20 @@
     "d9dd57766c163622",
     "6aad5c415070d5d4",
     "4a8ddf7345c40089",
-    "dea1f2d3f952048a"
+    "dea1f2d3f952048a",
+    "a8f4874dbeefafd7",
+    "9005f69c1dd2049a",
+    "50fc8050b4ed0c6f",
+    "03d6be8f3d9a1856",
+    "fa615635a3e87cb3",
+    "cda2af74091a1d12",
+    "afb53d6f3d439e05",
+    "b18b5f234163cb17",
+    "ff7ecdb4adf8b7d5",
+    "63b51c286d1a4115",
+    "77ce93bedf943e83",
+    "d11ee6f1e76e7889",
+    "bef1dfbf5d173430"
   ],
   "history": [
     {
@@ -271,6 +284,17 @@
       "deadline": "2027-01-05",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPSHZqWFk0djYzRVRrNUItaklxNlczYnZTeHpRZGZ3RkV6SVRWdVdBSXRUakE5aUNvVUdoQjE1dTltVFBrcGoyblgxemJTQUM5NmJjSG1HLWVqTVlaRWFvQnlyUkkwcFVHVnpZZDEzYXV5UlhPSGZxa2gwV05ZaFk1VDlWMDJpdWdOaF83cktFY1RDaFVfRGU2RlBEQWpRdXFPSzh1TV91NW5kZDFhc1VpM1VHY1ZHdjJIRjdhQm1tanpFcThS?oc=5",
       "mentor_advice": "በአස්ටୁ (AASTU) የያዝከውን ከፍተኛ 3.98 GPA እና የቀድሞ የማህበር አመራር ልምድህን በመጠቀም ይህንን ዕድል በሰፊው ልትሞክረው ይገባል።"
+    },
+    {
+      "uid": "63b51c286d1a4115",
+      "date_found": "2026-12-17",
+      "score": 85,
+      "category": "Tech / Hackathon",
+      "title": "Africa AiPreneur Prize 2027",
+      "funding": "US$200,000 cash plus US$100,000 in compute",
+      "deadline": "2027-01-22",
+      "url": "https://youthopportunitieshub.com/africa-aipreneur-prize-2027/",
+      "mentor_advice": "ናቲ፣ የሰራሃቸውን እንደ MeritRadar AI ያሉ ፕሮጀክቶች በመያዝ ከቡድን አጋሮች ጋር ማመልከት ትችላለህ።"
     }
   ],
   "tg_offset": 0,
@@ -477,6 +501,17 @@
       "deadline": "2027-01-05",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPSHZqWFk0djYzRVRrNUItaklxNlczYnZTeHpRZGZ3RkV6SVRWdVdBSXRUakE5aUNvVUdoQjE1dTltVFBrcGoyblgxemJTQUM5NmJjSG1HLWVqTVlaRWFvQnlyUkkwcFVHVnpZZDEzYXV5UlhPSGZxa2gwV05ZaFk1VDlWMDJpdWdOaF83cktFY1RDaFVfRGU2RlBEQWpRdXFPSzh1TV91NW5kZDFhc1VpM1VHY1ZHdjJIRjdhQm1tanpFcThS?oc=5",
       "mentor_advice": "በአස්ටୁ (AASTU) የያዝከውን ከፍተኛ 3.98 GPA እና የቀድሞ የማህበር አመራር ልምድህን በመጠቀም ይህንን ዕድል በሰፊው ልትሞክረው ይገባል።"
+    },
+    "63b51c286d1a4115": {
+      "uid": "63b51c286d1a4115",
+      "date_found": "2026-12-17",
+      "score": 85,
+      "category": "Tech / Hackathon",
+      "title": "Africa AiPreneur Prize 2027",
+      "funding": "US$200,000 cash plus US$100,000 in compute",
+      "deadline": "2027-01-22",
+      "url": "https://youthopportunitieshub.com/africa-aipreneur-prize-2027/",
+      "mentor_advice": "ናቲ፣ የሰራሃቸውን እንደ MeritRadar AI ያሉ ፕሮጀክቶች በመያዝ ከቡድን አጋሮች ጋር ማመልከት ትችላለህ።"
     }
   }
 }
