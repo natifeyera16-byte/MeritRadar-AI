@@ -4,12 +4,13 @@
 
 An autonomous AI agent built with **Python**, **Gemini 3.5 Flash-Lite**, and **GitHub Actions**. Every 2 hours, it scans **Bachelor's scholarships & Common App**, **Tech/AI hackathons**, **Worldwide Remote Jobs & internships**, **Ethiojobs**, **Afriwork**, global opportunity portals, and live Telegram channels, blocks pay-to-play scams and ineligible/Master's mismatches, drafts ready-to-send job proposals, tracks saved deadlines with automatic reminders, and deploys an interactive web dashboard.
 
-**Last Autonomous Scan (UTC):** `2026-12-17 12:34 UTC`
+**Last Autonomous Scan (UTC):** `2026-12-17 14:38 UTC`
 
 ## 🏆 Latest Verified Opportunities & Jobs
 
 | Score | Category | Opportunity / Role | Pay / Funding | Deadline | Link |
 | :---: | :--- | :--- | :--- | :--- | :---: |
+| **90** | Remote Internship | University of Rochester International Student Summer Research Program | Fully Funded | Rolling | [Open](https://opportunitiescorners.com/university-of-rochester-summer-program-2027/) |
 | **75** | Bachelor's / Common App | Missouri S&T Kummer Vanguard Scholarship 2027 | $2,000 Annual Scholarship for International Undergraduate Students | Rolling | [Open](https://news.google.com/rss/articles/CBMia0FVX3lxTFBWVmxXOEJ4QW1waXRMMmlMNjVvUm5JUlJmRmJkd19GREd5R1cxNHNOYWlhMkJyNlNrSUh6WmZsXzc4Nks2dW1NVDhhLWpwVkx1ZU5EQXZXNVpBeHpNczRNWWI2ZVgtem9vaHNF?oc=5) |
 | **75** | Grant / Summit | TechLeaders Exchange Program 2027 in the USA | Fully Funded | Rolling | [Open](https://opportunitiescorners.com/techleaders-exchange-program-2027/) |
 | **88** | Remote Internship | AIM Safety Fellowship 2027 | Paid Fellowship (Remote friendly with travel grant) | 2026-12-18 | [Open](https://opportunitydesk.org/2026/12/17/aim-safety-fellowship-2027/) |

@@ -90,7 +90,10 @@
     "de2969294f0aac68",
     "dd9907f045f6c5e4",
     "98bed9bf256cf813",
-    "cc4659bf4b9069f3"
+    "cc4659bf4b9069f3",
+    "883dd84258961e37",
+    "b8b7ec7c472c0375",
+    "c43ae4c9157c1420"
   ],
   "history": [
     {
@@ -352,6 +355,17 @@
       "deadline": "Rolling",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWVmxXOEJ4QW1waXRMMmlMNjVvUm5JUlJmRmJkd19GREd5R1cxNHNOYWlhMkJyNlNrSUh6WmZsXzc4Nks2dW1NVDhhLWpwVkx1ZU5EQXZXNVpBeHpNczRNWWI2ZVgtem9vaHNF?oc=5",
       "mentor_advice": "ናቲ፣ የ3.98 GPA አለህ፤ ሆኖም ይህ ስኮላርሺፕ 2,000 ዶላር ብቻ ስለሚሰጥ ሙሉ የትምህርት ክፍያ (Full-ride) አይደለም። ተጨማሪ የገንዘብ ምንጮችን ማሰብ ይኖርብሃል።"
+    },
+    {
+      "uid": "c43ae4c9157c1420",
+      "date_found": "2026-12-17",
+      "score": 90,
+      "category": "Remote Internship",
+      "title": "University of Rochester International Student Summer Research Program",
+      "funding": "Fully Funded",
+      "deadline": "Rolling",
+      "url": "https://opportunitiescorners.com/university-of-rochester-summer-program-2027/",
+      "mentor_advice": "ናቲ, በ 3.98 GPA እና በገነባሃቸው አፕሊኬሽኖች ጠንካራ መገለጫ አለህ። ለአሜሪካ የምርምር መርሃ ግብር ማመልከቻህን አዘጋጅ።"
     }
   ],
   "tg_offset": 0,
@@ -602,6 +616,17 @@
       "deadline": "Rolling",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBWVmxXOEJ4QW1waXRMMmlMNjVvUm5JUlJmRmJkd19GREd5R1cxNHNOYWlhMkJyNlNrSUh6WmZsXzc4Nks2dW1NVDhhLWpwVkx1ZU5EQXZXNVpBeHpNczRNWWI2ZVgtem9vaHNF?oc=5",
       "mentor_advice": "ናቲ፣ የ3.98 GPA አለህ፤ ሆኖም ይህ ስኮላርሺፕ 2,000 ዶላር ብቻ ስለሚሰጥ ሙሉ የትምህርት ክፍያ (Full-ride) አይደለም። ተጨማሪ የገንዘብ ምንጮችን ማሰብ ይኖርብሃል።"
+    },
+    "c43ae4c9157c1420": {
+      "uid": "c43ae4c9157c1420",
+      "date_found": "2026-12-17",
+      "score": 90,
+      "category": "Remote Internship",
+      "title": "University of Rochester International Student Summer Research Program",
+      "funding": "Fully Funded",
+      "deadline": "Rolling",
+      "url": "https://opportunitiescorners.com/university-of-rochester-summer-program-2027/",
+      "mentor_advice": "ናቲ, በ 3.98 GPA እና በገነባሃቸው አፕሊኬሽኖች ጠንካራ መገለጫ አለህ። ለአሜሪካ የምርምር መርሃ ግብር ማመልከቻህን አዘጋጅ።"
     }
   }
 }
