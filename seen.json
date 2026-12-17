@@ -73,7 +73,17 @@
     "9a4915d128d5be66",
     "ffd7e22d0b9172b2",
     "7d96eea6c685597a",
-    "39ad0378b6738642"
+    "39ad0378b6738642",
+    "5aee95fe72bdb0f0",
+    "273a9fd0c15aaf38",
+    "19ffbe4b5f39f1b0",
+    "0963e0de49924917",
+    "6618add81cfdd81d",
+    "6b749c3440fa3113",
+    "2183bfb8cc3c3cca",
+    "6175d3af93305b4e",
+    "bcb90a9bfeea9f5f",
+    "d44fb83101ad2d45"
   ],
   "history": [
     {
@@ -302,6 +312,28 @@
       "deadline": "2027-01-22",
       "url": "https://youthopportunitieshub.com/africa-aipreneur-prize-2027/",
       "mentor_advice": "ናቲ፣ የሰራሃቸውን እንደ MeritRadar AI ያሉ ፕሮጀክቶች በመያዝ ከቡድን አጋሮች ጋር ማመልከት ትችላለህ።"
+    },
+    {
+      "uid": "6618add81cfdd81d",
+      "date_found": "2026-12-17",
+      "score": 88,
+      "category": "Remote Internship",
+      "title": "AIM Safety Fellowship 2027",
+      "funding": "Paid Fellowship (Remote friendly with travel grant)",
+      "deadline": "2026-12-18",
+      "url": "https://opportunitydesk.org/2026/12/17/aim-safety-fellowship-2027/",
+      "mentor_advice": "እንደ MeritRadar AI ያሉ የፕሮጀክት ልምዶች ስሉክ ይህንን በአጭር ጊዜ ውስጥ ሞክረው፤ የፍላተር እና የፕሮግራሚንግ ክህሎትህን እዚህ መጠቀም ትችላለህ።"
+    },
+    {
+      "uid": "d44fb83101ad2d45",
+      "date_found": "2026-12-17",
+      "score": 75,
+      "category": "Grant / Summit",
+      "title": "TechLeaders Exchange Program 2027 in the USA",
+      "funding": "Fully Funded",
+      "deadline": "Rolling",
+      "url": "https://opportunitiescorners.com/techleaders-exchange-program-2027/",
+      "mentor_advice": "ናቲ፣ ይህ ፕሮግራም ትልቅ ዕድል ቢሆንም አብዛኛውን ጊዜ የልምድ ባለሙያዎችን ይመርጣል። የክህሎት ፖርትፎሊዮህን ይዘህ መሞከር ትችላለህ።"
     }
   ],
   "tg_offset": 0,
@@ -519,6 +551,28 @@
       "deadline": "2027-01-22",
       "url": "https://youthopportunitieshub.com/africa-aipreneur-prize-2027/",
       "mentor_advice": "ናቲ፣ የሰራሃቸውን እንደ MeritRadar AI ያሉ ፕሮጀክቶች በመያዝ ከቡድን አጋሮች ጋር ማመልከት ትችላለህ።"
+    },
+    "6618add81cfdd81d": {
+      "uid": "6618add81cfdd81d",
+      "date_found": "2026-12-17",
+      "score": 88,
+      "category": "Remote Internship",
+      "title": "AIM Safety Fellowship 2027",
+      "funding": "Paid Fellowship (Remote friendly with travel grant)",
+      "deadline": "2026-12-18",
+      "url": "https://opportunitydesk.org/2026/12/17/aim-safety-fellowship-2027/",
+      "mentor_advice": "እንደ MeritRadar AI ያሉ የፕሮጀክት ልምዶች ስሉክ ይህንን በአጭር ጊዜ ውስጥ ሞክረው፤ የፍላተር እና የፕሮግራሚንግ ክህሎትህን እዚህ መጠቀም ትችላለህ።"
+    },
+    "d44fb83101ad2d45": {
+      "uid": "d44fb83101ad2d45",
+      "date_found": "2026-12-17",
+      "score": 75,
+      "category": "Grant / Summit",
+      "title": "TechLeaders Exchange Program 2027 in the USA",
+      "funding": "Fully Funded",
+      "deadline": "Rolling",
+      "url": "https://opportunitiescorners.com/techleaders-exchange-program-2027/",
+      "mentor_advice": "ናቲ፣ ይህ ፕሮግራም ትልቅ ዕድል ቢሆንም አብዛኛውን ጊዜ የልምድ ባለሙያዎችን ይመርጣል። የክህሎት ፖርትፎሊዮህን ይዘህ መሞከር ትችላለህ።"
     }
   }
 }
