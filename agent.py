@@ -80,14 +80,21 @@ BLOCKED_KEYWORDS = [
     "series a",
     "early-stage startups with revenue",
     "smes only",
+    "gsma innovation fund",
+    "venture-building",
+    "for africa’s founders",
+    "for africa's founders",
     # Non-application articles, guides, listicles
     "stories families should understand",
     "internships guide",
     "scholarship guide",
+    "career guide",
     "how to get a scholarship",
     "top 10 scholarships",
     "best internships for",
     "everything you need to know about",
+    "curated scholarships listing",
+    "platform update",
     # Graduate / Senior level
     "master's only",
     "masters only",
@@ -131,15 +138,16 @@ Today's date (UTC): {today}
 
 HARD REJECT RULES (Return {{"keep": false, "reason": "..."}} IMMEDIATELY if ANY apply):
 1. COMPANY / STARTUP ONLY: Requires a legally registered company, business registration, revenue, paying customers, or past-MVP market traction, or disqualifies unregistered/informal student projects.
-2. NOT A DIRECT APPLICATION: It is a news article, Forbes story, Coursera/blog guide, advice listicle, or commentary with no actual open application.
+2. NOT A DIRECT APPLICATION: It is a news article, YouTube video, Forbes story, Coursera/blog guide, "top N" listicle, or roundup with no single direct open application.
 3. WRONG LEVEL: Requires a completed Bachelor's degree, Master's, PhD, Postdoc, or 2+ years of full-time work experience.
 4. LOCATION OR CITIZENSHIP BLOCK: Requires on-site or hybrid work outside Ethiopia, OR restricts to EU/US/UK/ASEAN/specific country citizens excluding Ethiopia. NEVER guess Ethiopia is a member of an organization (like IsDB or Commonwealth) unless explicitly stated in the text.
 5. FEES OR SCAMS: Charges an application fee, membership fee, or is a known paywall/scam (e.g., IAPWE).
-6. EXPIRED: Deadline is earlier than {today}.
+6. PARTIAL TINY SCHOLARSHIP: Reject tiny partial discounts (e.g., $2,000 off $40,000 tuition) that are not realistic full-ride or major funding.
+7. EXPIRED: Deadline is earlier than {today}.
 
 APPROVE ({{"keep": true}}) ONLY IF IT IS:
-- A 100% free, merit-based undergraduate scholarship, exchange, or youth summit open to Ethiopian students.
-- A student hackathon, coding contest, or student grant explicitly open to individual students, solo builders, or prototype projects without a registered company.
+- A 100% free, merit-based fully funded undergraduate scholarship, exchange, or youth summit open to Ethiopian students.
+- A student hackathon, coding contest, or student micro-grant explicitly open to individual students, solo builders, or unregistered prototype projects.
 - A genuine remote entry-level/student internship or freelance gig in Flutter, Dart, Python, AI, tutoring, or Amharic/English translation open from Ethiopia.
 
 RETURN STRICT JSON ONLY with these exact keys:
@@ -174,6 +182,11 @@ def make_id(url: str) -> str:
     return hashlib.md5(url.encode("utf-8")).hexdigest()[:10]
 
 
+def normalize_title(title: str) -> str:
+    cleaned = re.sub(r"[^a-z0-9]+", " ", (title or "").lower()).strip()
+    return cleaned[:60]
+
+
 def load_state() -> dict:
     default = {
         "seen_urls": [],
@@ -193,7 +206,6 @@ def load_state() -> dict:
             default["seen_urls"] = data
             return default
         if isinstance(data, dict):
-            # Migrate smoothly from older versions if key names differ
             default["seen_urls"] = list(
                 set(data.get("seen_urls") or data.get("seen") or [])
             )
@@ -215,7 +227,6 @@ def load_state() -> dict:
 
 
 def save_state(state: dict) -> None:
-    # Keep seen_urls bounded so the repo stays lightweight
     state["seen_urls"] = state["seen_urls"][-2500:]
     state["opportunities"] = state["opportunities"][-150:]
     with open(SEEN_FILE, "w", encoding="utf-8") as f:
@@ -246,7 +257,18 @@ def fetch_page_text(url: str, max_chars: int = 2800) -> str:
     return ""
 
 
-def passes_student_prefilter(title: str, text: str) -> bool:
+def passes_student_prefilter(title: str, text: str, url: str = "") -> bool:
+    low_title = (title or "").lower()
+    low_url = (url or "").lower()
+
+    # Block YouTube links and numeric listicle articles ("7 Best...", "70+ Scholarships...")
+    if "youtu.be" in low_url or "youtube.com" in low_url:
+        print(f"  [BLOCKED YouTube] {title[:70]}")
+        return False
+    if re.search(r"\b\d+\+?\s+(best|top|fully funded|scholarships|opportunities|college)\b", low_title):
+        print(f"  [BLOCKED listicle] {title[:70]}")
+        return False
+
     combined = f"{title} {text}".lower()
     for bad in BLOCKED_KEYWORDS:
         if bad in combined:
@@ -536,7 +558,6 @@ def process_telegram_updates(state: dict) -> None:
     for upd in updates:
         state["last_update_id"] = max(state["last_update_id"], upd.get("update_id", 0))
 
-        # Handle inline buttons (Save / Applied)
         cb = upd.get("callback_query")
         if cb:
             data = cb.get("data", "")
@@ -559,7 +580,6 @@ def process_telegram_updates(state: dict) -> None:
                 })
             continue
 
-        # Handle bot commands
         msg = upd.get("message") or {}
         text = (msg.get("text") or "").strip()
         chat_id = str(msg.get("chat", {}).get("id", ""))
@@ -797,6 +817,7 @@ def main() -> None:
     print(f"📡 Collected {len(candidates)} raw candidates.")
 
     seen_set = set(state["seen_urls"])
+    seen_titles = {normalize_title(o.get("title", "")) for o in state["opportunities"]}
     sent_count = 0
 
     for item in candidates:
@@ -804,22 +825,23 @@ def main() -> None:
             break
 
         url = item.get("url", "").strip()
-        if not url or url in seen_set:
+        raw_norm_title = normalize_title(item.get("title", ""))
+        if not url or url in seen_set or raw_norm_title in seen_titles:
             continue
 
         # Mark as seen immediately so rejected items are never re-scanned
         seen_set.add(url)
         state["seen_urls"].append(url)
 
-        # Quick title + snippet pre-filter
-        if not passes_student_prefilter(item["title"], item["content"]):
+        # Quick title + snippet + URL pre-filter
+        if not passes_student_prefilter(item["title"], item["content"], url):
             continue
 
         # Deep page text fetch to catch hidden startup/company/citizenship blocks
         page_text = fetch_page_text(url)
         if page_text:
             item["content"] = f"{item['content']}\n\nPAGE TEXT:\n{page_text}"
-            if not passes_student_prefilter(item["title"], item["content"]):
+            if not passes_student_prefilter(item["title"], item["content"], url):
                 continue
 
         # Strict Gemini Student-Only verification
@@ -833,14 +855,16 @@ def main() -> None:
 
         score = int(result.get("score", 0))
         deadline = str(result.get("deadline", "Rolling")).strip()
+        final_title = result.get("title") or item["title"]
+        norm_final = normalize_title(final_title)
 
-        if score < MIN_SCORE or is_expired(deadline):
-            print(f"  [SKIPPED score={score} dl={deadline}] {item['title'][:60]}")
+        if score < MIN_SCORE or is_expired(deadline) or norm_final in seen_titles:
+            print(f"  [SKIPPED score={score} dl={deadline}] {final_title[:60]}")
             continue
 
         opp = {
             "id": make_id(url),
-            "title": result.get("title") or item["title"],
+            "title": final_title,
             "url": url,
             "source": item["source"],
             "category": result.get("category") or item["cat_hint"],
@@ -857,6 +881,7 @@ def main() -> None:
         }
 
         state["opportunities"].append(opp)
+        seen_titles.add(norm_final)
         send_opportunity_card(opp)
         sent_count += 1
         print(f"  [SENT ✅ {score}/100] {opp['title']}")
