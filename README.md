@@ -4,12 +4,14 @@
 
 An autonomous AI agent built with **Python**, **Gemini 3.5 Flash-Lite**, and **GitHub Actions**. Every 2 hours, it scans **Bachelor's scholarships & Common App**, **Tech/AI hackathons**, **Worldwide Remote Jobs & internships**, **Ethiojobs**, **Afriwork**, global opportunity portals, and live Telegram channels, blocks pay-to-play scams and ineligible/Master's mismatches, drafts ready-to-send job proposals, tracks saved deadlines with automatic reminders, and deploys an interactive web dashboard.
 
-**Last Autonomous Scan (UTC):** `2026-12-18 06:38 UTC`
+**Last Autonomous Scan (UTC):** `2026-12-18 08:39 UTC`
 
 ## 🏆 Latest Verified Opportunities & Jobs
 
 | Score | Category | Opportunity / Role | Pay / Funding | Deadline | Link |
 | :---: | :--- | :--- | :--- | :--- | :---: |
+| **90** | Ethiojobs / Afriwork | Ethiojobs Virtual Job Fair 2027 | Paid Internships & Junior Tech Roles | 2027-02-25 | [Open](https://ethiojobs.net/virtual-job-fair) |
+| **75** | Tech / Hackathon | The Cassava Technologies/AISCA Africa AiPreneur Prize 2027 | US$330,000 cash prize | 2027-01-22 | [Open](https://www.opportunitiesforafricans.com/the-cassava-technologies-aisca-africa-aipreneur-prize-2027/) |
 | **88** | Grant / Summit | The GSMA Innovation Fund for AI-Enabled Financial Health 2026 | Grant Funding & Venture-Building Support | 2027-01-15 | [Open](https://news.google.com/rss/articles/CBMipgFBVV95cUxPUnpHQVBkeFRhMy16blFyNUxQbFpfWUpxaTFSU2d4amptQTFzd1hualR6aXlfVUJZcWE5SEUzb3BTT05jYkVoaW9XY3ZrZ0t0Mnl2QXpob0NJV0o3Ri13WU9rblJ5WnpMSmJnZjFycnRiZ2RidkFPMU1qN0YwT0RaQzR4SkQ0WG5wT0xRckVSSjZRTF81SXpKVXRaSXVXeWxXeWpGTXN3?oc=5) |
 | **75** | Grant / Summit | December 2026: 14 Opportunities for Africa’s Founders & Innovators | Various Grants / Funding / Fellowships | 2026-12-31 | [Open](https://news.google.com/rss/articles/CBMib0FVX3lxTE0wQjRUaTdGMk40dFZtSnllbDFHYmZkTHZPNUFBSDRkbkZYcG9fb2ZGSUJIanozdkJwSndiM2NPNDVyRlkyWjZsVEM1bkMtMS1mM1B5LTF6RnFVVEtaWmFaVnpEZWtCSlRHQk1jTzEzZw?oc=5) |
 | **90** | Remote Internship | University of Rochester International Student Summer Research Program | Fully Funded | Rolling | [Open](https://opportunitiescorners.com/university-of-rochester-summer-program-2027/) |

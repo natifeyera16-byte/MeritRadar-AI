@@ -101,7 +101,13 @@
     "f533252be53043b0",
     "e61507824d7027b9",
     "f8444e6b91a33d2c",
-    "179d78a27416c3cd"
+    "179d78a27416c3cd",
+    "f6828d14fff31bd6",
+    "87fb55e513bf5696",
+    "c48fdd52cb06f8cb",
+    "080e54d87cc1a3e0",
+    "0682fb47d491dd6a",
+    "6d866c533b7cf6d3"
   ],
   "history": [
     {
@@ -396,6 +402,28 @@
       "deadline": "2027-01-15",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUnpHQVBkeFRhMy16blFyNUxQbFpfWUpxaTFSU2d4amptQTFzd1hualR6aXlfVUJZcWE5SEUzb3BTT05jYkVoaW9XY3ZrZ0t0Mnl2QXpob0NJV0o3Ri13WU9rblJ5WnpMSmJnZjFycnRiZ2RidkFPMU1qN0YwT0RaQzR4SkQ0WG5wT0xRckVSSjZRTF81SXpKVXRaSXVXeWxXeWpGTXN3?oc=5",
       "mentor_advice": "ናቲ፣ የሰራሃቸው እንደ FaydaFix ወይም MeritRadar AI ያሉ አፕሊኬሽኖች ለአርቴፊሻል ኢንተለጀንስ (AI) ፋይናንሻል ጤና ሲስተም ማሻሻያ ሊሆኑ ይችላሉ። ቡድን አዋቅረህ ወይም በግልህ ፕሮጀክትህን አጭዶ ማመልከት ትችላለህ።"
+    },
+    {
+      "uid": "f6828d14fff31bd6",
+      "date_found": "2026-12-18",
+      "score": 75,
+      "category": "Tech / Hackathon",
+      "title": "The Cassava Technologies/AISCA Africa AiPreneur Prize 2027",
+      "funding": "US$330,000 cash prize",
+      "deadline": "2027-01-22",
+      "url": "https://www.opportunitiesforafricans.com/the-cassava-technologies-aisca-africa-aipreneur-prize-2027/",
+      "mentor_advice": "እስከ አሁን የሰራሃቸው እንደ MeritRadar AI ያሉ አፕሊኬሽኖች ካሉህ፣ ፕሮጀክትህን በማሳደግ ለዚህ ውድድር ማመልከት ትችላለህ።"
+    },
+    {
+      "uid": "6d866c533b7cf6d3",
+      "date_found": "2026-12-18",
+      "score": 90,
+      "category": "Ethiojobs / Afriwork",
+      "title": "Ethiojobs Virtual Job Fair 2027",
+      "funding": "Paid Internships & Junior Tech Roles",
+      "deadline": "2027-02-25",
+      "url": "https://ethiojobs.net/virtual-job-fair",
+      "mentor_advice": "የFlutter አፕሊኬሽን ግንባታ ችሎታህን እና የጂፓኤ ውጤትህን በመጠቀም ከቀጣሪዎች ጋር በቀጥታ ለመነጋገር ይህንን እድል አትለፈው።"
     }
   ],
   "tg_offset": 0,
@@ -679,6 +707,28 @@
       "deadline": "2027-01-15",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUnpHQVBkeFRhMy16blFyNUxQbFpfWUpxaTFSU2d4amptQTFzd1hualR6aXlfVUJZcWE5SEUzb3BTT05jYkVoaW9XY3ZrZ0t0Mnl2QXpob0NJV0o3Ri13WU9rblJ5WnpMSmJnZjFycnRiZ2RidkFPMU1qN0YwT0RaQzR4SkQ0WG5wT0xRckVSSjZRTF81SXpKVXRaSXVXeWxXeWpGTXN3?oc=5",
       "mentor_advice": "ናቲ፣ የሰራሃቸው እንደ FaydaFix ወይም MeritRadar AI ያሉ አፕሊኬሽኖች ለአርቴፊሻል ኢንተለጀንስ (AI) ፋይናንሻል ጤና ሲስተም ማሻሻያ ሊሆኑ ይችላሉ። ቡድን አዋቅረህ ወይም በግልህ ፕሮጀክትህን አጭዶ ማመልከት ትችላለህ።"
+    },
+    "f6828d14fff31bd6": {
+      "uid": "f6828d14fff31bd6",
+      "date_found": "2026-12-18",
+      "score": 75,
+      "category": "Tech / Hackathon",
+      "title": "The Cassava Technologies/AISCA Africa AiPreneur Prize 2027",
+      "funding": "US$330,000 cash prize",
+      "deadline": "2027-01-22",
+      "url": "https://www.opportunitiesforafricans.com/the-cassava-technologies-aisca-africa-aipreneur-prize-2027/",
+      "mentor_advice": "እስከ አሁን የሰራሃቸው እንደ MeritRadar AI ያሉ አፕሊኬሽኖች ካሉህ፣ ፕሮጀክትህን በማሳደግ ለዚህ ውድድር ማመልከት ትችላለህ።"
+    },
+    "6d866c533b7cf6d3": {
+      "uid": "6d866c533b7cf6d3",
+      "date_found": "2026-12-18",
+      "score": 90,
+      "category": "Ethiojobs / Afriwork",
+      "title": "Ethiojobs Virtual Job Fair 2027",
+      "funding": "Paid Internships & Junior Tech Roles",
+      "deadline": "2027-02-25",
+      "url": "https://ethiojobs.net/virtual-job-fair",
+      "mentor_advice": "የFlutter አፕሊኬሽን ግንባታ ችሎታህን እና የጂፓኤ ውጤትህን በመጠቀም ከቀጣሪዎች ጋር በቀጥታ ለመነጋገር ይህንን እድል አትለፈው።"
     }
   }
 }
