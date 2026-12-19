@@ -3,14 +3,15 @@
 Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **Last Autonomous Scan:** `2026-12-19 13:14 UTC`
-- **Verified Zero-Cost Opportunities:** `12`
+- **Last Autonomous Scan:** `2026-12-19 14:24 UTC`
+- **Verified Zero-Cost Opportunities:** `13`
 - **Monitored Sources:** EthioScholarship, Open Opportunities, UN Careers, LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, Remotive & Global RSS Feeds
 
 ## Latest Verified Opportunities
 
 | Category | Opportunity | Source | Funding / Pay | Deadline | Score |
 |---|---|---|---|---|---|
+| Remote Intern / Job | [MESOB Center Customer Service Volunteer Opportunity](https://t.me/etcareersjobs/3717) | Telegram @etcareersjobs | Free Local Volunteer Opportunity (0 Cost) | 2026-12-24 | 85/100 |
 | Grant / Summit | [NUS IRIS Internship 2027 in Singapore](https://opportunitiescorners.com/iris-internship-2027-in-singapore/) | Opportunities Corners | 100% Fully Funded (SGD 1200/mo stipend, SGD 600 travel allowance, free accommodation) | 2027-01-08 | 95/100 |
 | Grant / Summit | [Youth Empowerment Fellowship Türkiye 2027](https://opportunitiescorners.com/yef-turkiye-2027/) | Opportunities Corners | 100% Fully Funded (Flights, Housing, Meals) | 2027-02-07 | 98/100 |
 | Grant / Summit | [UN Online Volunteering - United Nations Volunteers](https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LQnpfV1JxNlgyMUpweFZJSFdTZEsyVk9KVXlCWXNUdzY4MTJwN0JkSFBSRm5lT1Z4ME9zMUZqUUNOZDM3bzNfQjRoTlNRRlJ0d01rQ3Rn?oc=5) | Web Search (Grant / Summit) | 100% Free Remote Volunteering (0 Cost) | Rolling | 90/100 |
