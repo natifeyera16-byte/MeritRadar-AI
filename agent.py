@@ -1,6 +1,7 @@
 import datetime
 import hashlib
 import html
+import itertools
 import json
 import os
 import re
@@ -24,133 +25,154 @@ TELEGRAM_CHAT_ID = (
 ).strip()
 
 GEMINI_MODELS = [
-    os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip(),
-    "gemini-2.5-flash",
+    os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip(),
+    "gemini-2.5-flash-lite",
     "gemini-2.0-flash",
+    "gemini-3.5-flash-lite",
 ]
 
 SEEN_FILE = "seen.json"
-MAX_NEW_ALERTS_PER_RUN = 6
-MIN_SCORE = 75
+MAX_NEW_ALERTS_PER_RUN = 8
+MAX_AI_CALLS_PER_RUN = 34
+MIN_SCORE = 72
 HTTP_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Linux; Android 15; Pixel 8) "
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-    )
+    ),
+    "Accept-Language": "en-US,en;q=0.9",
 }
 
-# ==================== STUDENT-ONLY SEARCH & SOURCES ====================
-STUDENT_SEARCH_QUERIES = [
-    ("Bachelor's / Common App", '"undergraduate scholarship" Ethiopia 2027 "fully funded" -masters -phd -guide -stories'),
-    ("Bachelor's / Common App", '("Stipendium Hungaricum" OR "MEXT" OR "Turkiye Burslari" OR "KAIST") undergraduate 2027'),
-    ("Tech / Hackathon", '"student hackathon" (AI OR Flutter OR Python) 2027 online free -startup -"registered company"'),
-    ("Tech / Hackathon", '"undergraduate" (hackathon OR "coding competition" OR "micro-grant") 2027 international free'),
-    ("Remote Intern / Job", '("Flutter intern" OR "mobile developer intern") remote 2027 -hybrid -onsite -senior'),
-    ("Grant / Summit", '("youth summit" OR "undergraduate exchange") 2027 "fully funded" Ethiopia -masters'),
-]
-
-RSS_FEEDS = [
-    ("Opportunity Desk", "https://opportunitydesk.org/feed/"),
-    ("Opportunities For Youth", "https://opportunitiesforyouth.org/feed/"),
-]
-
+# ==================== TELEGRAM CHANNELS ====================
 DEFAULT_TG_CHANNELS = [
+    "Maroset",
+    "marosetplatform",
+    "arifjobs",
     "ethiojobs",
+    "etcareersjobs",
     "afriworket",
     "scholarshipopportunities",
 ]
 
-# ==================== HARD PRE-FILTER BLOCKLIST ====================
-BLOCKED_KEYWORDS = [
-    # Registered company / Startup-only traps
-    "legally registered company",
-    "legally registered in",
-    "registered in africa",
-    "registered business",
-    "registered company",
-    "unregistered ventures",
-    "informal projects are not eligible",
-    "past mvp",
-    "earning revenue",
-    "revenue or traction",
-    "documented user traction",
-    "for startups only",
-    "incorporated company",
-    "seed stage",
-    "series a",
-    "early-stage startups with revenue",
-    "smes only",
-    "gsma innovation fund",
-    "venture-building",
-    "for africa’s founders",
-    "for africa's founders",
-    # Non-application articles, guides, listicles
+# ==================== TARGETED WEB SEARCH QUERIES ====================
+STUDENT_SEARCH_QUERIES = [
+    ("Transcription / Language", '"Amharic" (transcription OR translator OR "data annotation" OR "audio" OR "AI trainer") remote'),
+    ("Transcription / Language", '("audio transcription" OR "speech to text" OR "voice recording") remote freelance Ethiopia OR Africa'),
+    ("Remote Intern / Job", 'site:linkedin.com/jobs ("Flutter" OR "Mobile Developer") (intern OR junior) remote'),
+    ("Remote Intern / Job", 'site:ethiojobs.net (intern OR junior OR remote OR Flutter OR translator OR transcription)'),
+    ("Grant / Summit", '(site:careers.un.org OR site:unv.org OR "United Nations" OR "UNICEF") (internship OR "online volunteer") undergraduate OR remote 2027'),
+    ("Bachelor's / Common App", 'site:scholarship.et undergraduate OR internship 2027'),
+    ("Bachelor's / Common App", 'site:openopportunities.org undergraduate OR internship OR scholarship 2027'),
+    ("Bachelor's / Common App", 'undergraduate scholarship Ethiopia OR Africa fully funded 2027'),
+    ("Tech / Hackathon", 'student hackathon online AI OR Flutter OR Python 2027'),
+]
+
+# ==================== RSS FEEDS ====================
+RSS_FEEDS = [
+    ("Opportunity Desk", "https://opportunitydesk.org/feed/"),
+    ("Opportunities For Africans", "https://www.opportunitiesforafricans.com/feed/"),
+    ("Opportunities Corners", "https://opportunitiescorners.com/feed/"),
+    ("Youth Opportunities Hub", "https://youthopportunitieshub.com/feed/"),
+    ("Opportunities For Youth", "https://opportunitiesforyouth.org/feed/"),
+    ("Scholars4Dev", "https://www.scholars4dev.com/feed/"),
+]
+
+# ==================== LINKEDIN GUEST SEARCH QUERIES ====================
+LINKEDIN_QUERIES = [
+    ("Remote Intern / Job", "Flutter intern", "Worldwide", True),
+    ("Remote Intern / Job", "Mobile developer intern", "Worldwide", True),
+    ("Transcription / Language", "Amharic transcription", "Worldwide", False),
+    ("Transcription / Language", "Amharic translator", "Worldwide", True),
+    ("Remote Intern / Job", "Flutter developer", "Ethiopia", False),
+]
+
+# ==================== PRE-FILTER BLOCKLISTS ====================
+TITLE_BLOCKED_KEYWORDS = [
     "stories families should understand",
     "internships guide",
     "scholarship guide",
     "career guide",
     "how to get a scholarship",
-    "top 10 scholarships",
-    "best internships for",
     "everything you need to know about",
     "curated scholarships listing",
     "platform update",
-    # Graduate / Senior level
+    "iapwe",
+    "phd scholarship",
+    "phd fellowship",
+    "postdoctoral",
+    "postdoc",
     "master's only",
     "masters only",
-    "master's degree required",
-    "bachelor's degree required",
-    "phd only",
-    "doctoral",
-    "postdoc",
-    "postgraduate only",
     "senior flutter",
     "senior developer",
+    "senior accountant",
     "staff engineer",
     "principal engineer",
-    "5+ years",
-    "4+ years",
-    "3+ years experience",
-    # Paid / Fee / Scam traps
-    "iapwe",
-    "membership fee",
-    "registration fee required",
-    "pay to apply",
-    "tuition fee required",
-    # Strict non-Ethiopia regional blocks
-    "eu citizens only",
-    "us citizens only",
-    "uk residents only",
-    "asean citizens only",
-    "nigerian citizens only",
-    "kenyan citizens only",
+    "branch manager",
+    "chief health",
+    "p-5",
+    "p-4",
+    "p-3",
+    "driver",
+    "security guard",
+    "cleaner",
+    "cashier",
+    "for africa’s founders",
+    "for africa's founders",
+    "aipreneur prize",
+    "gsma innovation fund",
 ]
 
-# ==================== STRICT STUDENT-ONLY AI PROMPT ====================
+BODY_BLOCKED_KEYWORDS = [
+    "legally registered company",
+    "legally registered in an african country",
+    "unregistered ventures and informal projects are not eligible",
+    "past mvp, with a live product",
+    "earning revenue, or showing clear, documented user traction",
+    "for startups only",
+    "smes only",
+    "iapwe",
+    "membership fee required",
+    "pay to apply",
+    "female applicants only",
+    "female candidates only",
+    "women only",
+]
+
+LOCAL_JOB_RELEVANCE_TERMS = [
+    "intern", "internship", "junior", "entry", "student", "part-time", "part time",
+    "remote", "freelance", "flutter", "dart", "mobile", "python", "software",
+    "developer", "programmer", "web", "it ", "tech", "ai ", "data",
+    "transcrib", "transcription", "translat", "amharic", "audio", "voice",
+    "annotation", "label", "tutor", "teaching", "volunteer", "scholarship",
+    "fellowship", "hackathon", "grant", "trainee", "assistant",
+]
+
+# ==================== CALIBRATED STUDENT AI PROMPT ====================
 STUDENT_EVAL_PROMPT = """
-You are MeritRadar AI, a strict opportunity verifier for Natnael Feyera:
-- Citizenship & Location: Ethiopian citizen living in Addis Ababa, Ethiopia.
-- Education: 2nd-year undergraduate student at Addis Ababa Science and Technology University (AASTU), 3.98/4.00 CGPA, graduated Gelan Boys Boarding Secondary School (509.24/600 ESSLCE).
-- Status: Independent SOLO undergraduate student. He has NO legally registered company, NO business license, NO startup revenue, and NO completed Bachelor's degree yet.
-- Skills & Projects: Flutter, Dart, Riverpod, Python, REST APIs, GitHub Actions, Android APK static security (DroidAudit), FaydaFix (KAMA Project Flutter prototype), MeritRadar AI, private tutoring (Math/Science/English), Amharic/English translation & transcription, Red Cross & AASTU Charity Club leadership.
+You are MeritRadar AI, an opportunity and remote-job scout for Natnael Feyera:
+- Citizenship & Location: Male Ethiopian citizen living in Addis Ababa, Ethiopia.
+- Education: 2nd-year undergraduate student at Addis Ababa Science and Technology University (AASTU), 3.98/4.00 CGPA, Gelan Boys Boarding Secondary School graduate (509.24/600 ESSLCE).
+- Status: Independent SOLO undergraduate student. He has NO legally registered business/company, NO startup revenue, and NO completed Bachelor's degree yet.
+- Skills & Projects: Flutter, Dart, Riverpod, Python, REST APIs, GitHub Actions, Android security (DroidAudit), FaydaFix (KAMA Project Flutter app), MeritRadar AI, private tutoring (Math/Science/English), Amharic/English translation & audio transcription, Red Cross & AASTU Charity Club leadership.
 
 Today's date (UTC): {today}
 
-HARD REJECT RULES (Return {{"keep": false, "reason": "..."}} IMMEDIATELY if ANY apply):
-1. COMPANY / STARTUP ONLY: Requires a legally registered company, business registration, revenue, paying customers, or past-MVP market traction, or disqualifies unregistered/informal student projects.
-2. NOT A DIRECT APPLICATION: It is a news article, YouTube video, Forbes story, Coursera/blog guide, "top N" listicle, or roundup with no single direct open application.
-3. WRONG LEVEL: Requires a completed Bachelor's degree, Master's, PhD, Postdoc, or 2+ years of full-time work experience.
-4. LOCATION OR CITIZENSHIP BLOCK: Requires on-site or hybrid work outside Ethiopia, OR restricts to EU/US/UK/ASEAN/specific country citizens excluding Ethiopia. NEVER guess Ethiopia is a member of an organization (like IsDB or Commonwealth) unless explicitly stated in the text.
-5. FEES OR SCAMS: Charges an application fee, membership fee, or is a known paywall/scam (e.g., IAPWE).
-6. PARTIAL TINY SCHOLARSHIP: Reject tiny partial discounts (e.g., $2,000 off $40,000 tuition) that are not realistic full-ride or major funding.
-7. EXPIRED: Deadline is earlier than {today}.
+REJECT ({{"keep": false, "reason": "..."}}) IF:
+1. REGISTERED COMPANY / STARTUP ONLY: Requires a legally registered company, revenue, paying customers, or disqualifies unregistered student projects.
+2. NOT AN ACTUAL OPPORTUNITY: Pure news article, YouTube video, generic "guide", or "Top 10 / 70+ Scholarships" roundup listicle with no single direct opportunity.
+3. GRADUATE / SENIOR / WRONG FIELD ONLY: Strictly requires a completed Bachelor's degree + Exit Exam, Master's, PhD, Postdoc, 2+ years full-time experience, or unrelated full-time roles (accounting, nursing, driving, banking, senior NGO management). NOTE: If a scholarship covers BOTH Undergraduate AND Master's/PhD, APPROVE it for the Undergraduate track.
+4. GENDER / LOCATION / CITIZENSHIP EXCLUSION: Female-only roles, explicitly excludes Ethiopia, or requires unfunded on-site work outside Ethiopia.
+5. FEES OR SCAMS: Charges an application/membership fee or is a known scam (e.g., IAPWE).
+6. EXPIRED: Exact deadline is earlier than {today}.
 
-APPROVE ({{"keep": true}}) ONLY IF IT IS:
-- A 100% free, merit-based fully funded undergraduate scholarship, exchange, or youth summit open to Ethiopian students.
-- A student hackathon, coding contest, or student micro-grant explicitly open to individual students, solo builders, or unregistered prototype projects.
-- A genuine remote entry-level/student internship or freelance gig in Flutter, Dart, Python, AI, tutoring, or Amharic/English translation open from Ethiopia.
+APPROVE ({{"keep": true}}) IF IT IS:
+- A paid remote/freelance Amharic or English transcription, audio recording, voice annotation, data labeling, subtitling, translation, or AI language trainer gig open from Ethiopia/worldwide.
+- A genuine remote or Addis Ababa student/junior internship, part-time role, or freelance gig in Flutter, Dart, Mobile, Python, IT, AI, or tutoring (from LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, or Remotive).
+- A free, merit-based fully funded undergraduate scholarship, exchange, UN/UNICEF/UNDP student internship or online volunteering role, or youth summit open to Ethiopian students (from EthioScholarship, Open Opportunities, UN Careers, etc.).
+- A student hackathon, coding contest, or micro-grant open to solo students or prototype projects.
 
-RETURN STRICT JSON ONLY with these exact keys:
+RETURN STRICT JSON ONLY:
 {{
   "keep": true or false,
   "reason": "short reason if rejected",
@@ -158,13 +180,13 @@ RETURN STRICT JSON ONLY with these exact keys:
   "category": "Bachelor's / Common App" | "Tech / Hackathon" | "Remote Intern / Job" | "Transcription / Language" | "Grant / Summit",
   "title": "Clean concise opportunity title",
   "amharic_summary": "1-2 short natural Amharic sentences explaining the opportunity",
-  "amharic_advice": "1-2 short natural Amharic sentences tailored to Natnael (3.98 GPA, Flutter/Python, FaydaFix, DroidAudit, MeritRadar AI, Red Cross)",
-  "level": "Bachelor's / Undergraduate" | "Student / Solo Builder" | "Junior / Intern",
-  "funding": "e.g., Fully Funded (Tuition, stipend, airfare) or Cash Prize or Paid Remote",
+  "amharic_advice": "1-2 short natural Amharic sentences tailored to Natnael (3.98 GPA, Flutter/Python, Amharic/English transcription, FaydaFix, DroidAudit, MeritRadar AI, Red Cross)",
+  "level": "Bachelor's / Undergraduate" | "Student / Solo Builder" | "Junior / Intern" | "Freelance / Remote",
+  "funding": "e.g., Fully Funded or Paid Remote or Hourly/Per-task Pay",
   "deadline": "YYYY-MM-DD if exact date is known, otherwise 'Rolling'",
-  "eligibility": "1 short English sentence stating exact eligibility for Ethiopian undergrads",
+  "eligibility": "1 short English sentence on eligibility",
   "next_step": "1 short concrete English action step",
-  "proposal": "2-3 short, plain, human-sounding English sentences Natnael can send if applying. Never use AI buzzwords like 'modern software stacks', 'cutting-edge', 'leverage', 'passionate', or 'scale technological solutions'. Leave empty string if it is a formal scholarship portal."
+  "proposal": "2-3 short, plain, human-sounding English sentences Natnael can send if applying directly by email/form. Never use AI buzzwords like 'modern software stacks', 'cutting-edge', 'leverage', or 'passionate'. Leave empty string for formal scholarship portals."
 }}
 
 OPPORTUNITY DATA:
@@ -172,7 +194,7 @@ Source: {source}
 Category Hint: {cat_hint}
 Title: {title}
 URL: {url}
-Content Snippet:
+Content:
 {content}
 """
 
@@ -194,6 +216,7 @@ def load_state() -> dict:
         "saved_ids": [],
         "applied_ids": [],
         "channels": list(DEFAULT_TG_CHANNELS),
+        "removed_channels": [],
         "last_update_id": 0,
         "reminded": {},
     }
@@ -216,9 +239,15 @@ def load_state() -> dict:
             default["applied_ids"] = list(
                 set(data.get("applied_ids") or data.get("applied") or [])
             )
-            ch = data.get("channels") or data.get("telegram_channels")
-            if isinstance(ch, list) and ch:
-                default["channels"] = ch
+            removed = list(set(data.get("removed_channels") or []))
+            default["removed_channels"] = removed
+            saved_ch = data.get("channels") or data.get("telegram_channels") or []
+            if not isinstance(saved_ch, list):
+                saved_ch = []
+            # Automatically merge new default channels while respecting manual /remove
+            merged = list(dict.fromkeys(DEFAULT_TG_CHANNELS + saved_ch))
+            removed_low = {r.lower() for r in removed}
+            default["channels"] = [c for c in merged if c.lower() not in removed_low]
             default["last_update_id"] = int(data.get("last_update_id") or 0)
             default["reminded"] = data.get("reminded") or {}
     except Exception as e:
@@ -227,8 +256,8 @@ def load_state() -> dict:
 
 
 def save_state(state: dict) -> None:
-    state["seen_urls"] = state["seen_urls"][-2500:]
-    state["opportunities"] = state["opportunities"][-150:]
+    state["seen_urls"] = state["seen_urls"][-3000:]
+    state["opportunities"] = state["opportunities"][-180:]
     with open(SEEN_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
 
@@ -237,31 +266,44 @@ def save_state(state: dict) -> None:
 def strip_html(raw: str) -> str:
     if not raw:
         return ""
-    cleaned = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.S | re.I)
+    cleaned = re.sub(
+        r"<(script|style|nav|aside|footer|header)[^>]*>.*?</\1>",
+        " ",
+        raw,
+        flags=re.S | re.I,
+    )
     cleaned = re.sub(r"<[^>]+>", " ", cleaned)
     cleaned = html.unescape(cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
 
 
-def fetch_page_text(url: str, max_chars: int = 2800) -> str:
-    """Fetch page text so hidden eligibility rules (like 'registered company') are caught."""
-    if not url or "news.google.com/rss/articles" in url:
+def fetch_page_text(url: str, max_chars: int = 2400) -> str:
+    if (
+        not url
+        or "news.google.com/rss/articles" in url
+        or "t.me/" in url
+        or "linkedin.com/" in url
+    ):
         return ""
     try:
         resp = requests.get(url, headers=HTTP_HEADERS, timeout=7, allow_redirects=True)
         if resp.status_code == 200 and "text/html" in resp.headers.get("Content-Type", ""):
-            return strip_html(resp.text)[:max_chars]
+            raw_html = resp.text
+            m = re.search(r"<article[^>]*>(.*?)</article>", raw_html, flags=re.S | re.I)
+            if not m:
+                m = re.search(r"<main[^>]*>(.*?)</main>", raw_html, flags=re.S | re.I)
+            chunk = m.group(1) if m else raw_html
+            return strip_html(chunk)[:max_chars]
     except Exception:
         pass
     return ""
 
 
-def passes_student_prefilter(title: str, text: str, url: str = "") -> bool:
+def passes_title_prefilter(title: str, url: str = "") -> bool:
     low_title = (title or "").lower()
     low_url = (url or "").lower()
 
-    # Block YouTube links and numeric listicle articles ("7 Best...", "70+ Scholarships...")
     if "youtu.be" in low_url or "youtube.com" in low_url:
         print(f"  [BLOCKED YouTube] {title[:70]}")
         return False
@@ -269,12 +311,27 @@ def passes_student_prefilter(title: str, text: str, url: str = "") -> bool:
         print(f"  [BLOCKED listicle] {title[:70]}")
         return False
 
-    combined = f"{title} {text}".lower()
-    for bad in BLOCKED_KEYWORDS:
-        if bad in combined:
-            print(f"  [BLOCKED by pre-filter '{bad}'] {title[:70]}")
+    for bad in TITLE_BLOCKED_KEYWORDS:
+        if bad in low_title:
+            print(f"  [BLOCKED title '{bad}'] {title[:70]}")
             return False
     return True
+
+
+def passes_body_prefilter(title: str, body_text: str) -> bool:
+    low_body = (body_text or "").lower()
+    for bad in BODY_BLOCKED_KEYWORDS:
+        if bad in low_body:
+            print(f"  [BLOCKED body '{bad}'] {title[:70]}")
+            return False
+    return True
+
+
+def is_relevant_local_post(text: str) -> bool:
+    low = (text or "").lower()
+    if any(b in low for b in ["female applicants only", "female only", "women only", "exit exam"]):
+        return False
+    return any(term in low for term in LOCAL_JOB_RELEVANCE_TERMS)
 
 
 def is_expired(deadline_str: str) -> bool:
@@ -288,31 +345,267 @@ def is_expired(deadline_str: str) -> bool:
 
 
 # ==================== DATA COLLECTORS ====================
-def fetch_google_news() -> list:
+def fetch_telegram_channels(channels: list) -> list:
     items = []
-    for cat_hint, query in STUDENT_SEARCH_QUERIES:
-        url = (
-            "https://news.google.com/rss/search?q="
-            + urllib.parse.quote(query)
-            + "&hl=en-US&gl=US&ceid=US:en"
-        )
+    # Channels that mix lots of unrelated full-time local jobs need a quick relevance filter
+    broad_local_channels = {"ethiojobs", "etcareersjobs", "arifjobs"}
+
+    for ch in channels:
+        ch_clean = ch.lstrip("@").strip()
+        if not ch_clean:
+            continue
+        url = f"https://t.me/s/{ch_clean}"
         try:
             r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
+            if r.status_code != 200:
+                continue
+            blocks = re.findall(
+                r'data-post="([^"]+)"[^>]*>.*?<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>',
+                r.text,
+                flags=re.S,
+            )
+            for post_id, raw_msg in blocks[-8:]:
+                text = strip_html(raw_msg)
+                if len(text) < 40:
+                    continue
+                if ch_clean.lower() in broad_local_channels and not is_relevant_local_post(text):
+                    continue
+                first_line = text.split("\n")[0][:110]
+                cat_hint = "Remote Intern / Job"
+                low_t = text.lower()
+                if any(k in low_t for k in ["transcrib", "translat", "amharic", "audio", "voice"]):
+                    cat_hint = "Transcription / Language"
+                elif "scholarship" in low_t:
+                    cat_hint = "Bachelor's / Common App"
+                items.append({
+                    "title": first_line,
+                    "url": f"https://t.me/{post_id}",
+                    "content": text[:2000],
+                    "source": f"Telegram @{ch_clean}",
+                    "cat_hint": cat_hint,
+                })
+        except Exception as e:
+            print(f"[WARN] Telegram scrape error (@{ch_clean}): {e}")
+    return items
+
+
+def fetch_direct_portals() -> list:
+    """Directly scrape EthioScholarship, Open Opportunities, ETcareers, and ArifJob."""
+    items = []
+
+    # 1. EthioScholarship (scholarship.et)
+    for page_url, cat_hint in [
+        ("https://scholarship.et/type/scholarships", "Bachelor's / Common App"),
+        ("https://scholarship.et/country/worldwide", "Remote Intern / Job"),
+    ]:
+        try:
+            r = requests.get(page_url, headers=HTTP_HEADERS, timeout=10)
+            if r.status_code == 200:
+                links = re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', r.text, flags=re.S | re.I)
+                seen_local = set()
+                for href, inner in links:
+                    full_url = urllib.parse.urljoin("https://scholarship.et", href)
+                    if full_url in seen_local:
+                        continue
+                    if not re.search(r"scholarship\.et/(scholarship|opportunity|opportunities|internships)/[^/?#]+", full_url):
+                        continue
+                    title = strip_html(inner)
+                    if len(title) < 12 or len(title) > 160:
+                        continue
+                    seen_local.add(full_url)
+                    items.append({
+                        "title": title,
+                        "url": full_url,
+                        "content": title,
+                        "source": "EthioScholarship",
+                        "cat_hint": cat_hint,
+                    })
+                    if len(seen_local) >= 6:
+                        break
+        except Exception as e:
+            print(f"[WARN] EthioScholarship error: {e}")
+
+    # 2. Open Opportunities (openopportunities.org)
+    for page_url, cat_hint in [
+        ("https://openopportunities.org/opportunity-type/undergraduate/", "Bachelor's / Common App"),
+        ("https://openopportunities.org/opportunity-type/internships/", "Remote Intern / Job"),
+        ("https://openopportunities.org/", "Bachelor's / Common App"),
+    ]:
+        try:
+            r = requests.get(page_url, headers=HTTP_HEADERS, timeout=10)
+            if r.status_code == 200:
+                links = re.findall(r'<a[^>]+href="(https://openopportunities\.org/[^"]+)"[^>]*>(.*?)</a>', r.text, flags=re.S | re.I)
+                seen_local = set()
+                for full_url, inner in links:
+                    if full_url in seen_local:
+                        continue
+                    if any(skip in full_url for skip in ["/opportunity-type/", "/region/", "/country/", "/about", "/blog", "/contact", "/privacy", "/terms"]):
+                        continue
+                    if full_url.rstrip("/") == "https://openopportunities.org":
+                        continue
+                    title = strip_html(inner)
+                    if len(title) < 15 or len(title) > 170 or "view opportunity" in title.lower():
+                        continue
+                    seen_local.add(full_url)
+                    items.append({
+                        "title": title,
+                        "url": full_url,
+                        "content": title,
+                        "source": "Open Opportunities",
+                        "cat_hint": cat_hint,
+                    })
+                    if len(seen_local) >= 5:
+                        break
+        except Exception as e:
+            print(f"[WARN] Open Opportunities error: {e}")
+
+    # 3. ETcareers (etcareers.com/jobs — source behind Gursha Jobs)
+    try:
+        r = requests.get("https://etcareers.com/jobs", headers=HTTP_HEADERS, timeout=10)
+        if r.status_code == 200:
+            links = re.findall(r'<a[^>]+href="([^"]*etcareers\.com/job/[^"]+|/job/[^"]+)"[^>]*>(.*?)</a>', r.text, flags=re.S | re.I)
+            seen_local = set()
+            for href, inner in links:
+                full_url = urllib.parse.urljoin("https://etcareers.com", href)
+                if full_url in seen_local:
+                    continue
+                title = strip_html(inner)
+                if len(title) < 8 or len(title) > 150:
+                    continue
+                if not is_relevant_local_post(title):
+                    continue
+                seen_local.add(full_url)
+                items.append({
+                    "title": title,
+                    "url": full_url,
+                    "content": f"Job posted on ETcareers (Ethiopia): {title}",
+                    "source": "ETcareers (Gursha Jobs)",
+                    "cat_hint": "Remote Intern / Job",
+                })
+                if len(seen_local) >= 6:
+                    break
+    except Exception as e:
+        print(f"[WARN] ETcareers error: {e}")
+
+    # 4. ArifJob (arifjob.com)
+    try:
+        r = requests.get("https://arifjob.com/feed/", headers=HTTP_HEADERS, timeout=8)
+        if r.status_code == 200 and "<item>" in r.text:
             root = ET.fromstring(r.content)
-            for item in root.findall(".//item")[:5]:
+            for item in root.findall(".//item")[:8]:
                 title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 desc = strip_html(item.findtext("description") or "")
-                if title and link:
+                if title and link and is_relevant_local_post(f"{title} {desc}"):
                     items.append({
                         "title": title,
                         "url": link,
-                        "content": desc,
-                        "source": f"Web Search ({cat_hint})",
-                        "cat_hint": cat_hint,
+                        "content": desc[:1800],
+                        "source": "ArifJob",
+                        "cat_hint": "Remote Intern / Job",
                     })
+    except Exception as e:
+        print(f"[WARN] ArifJob RSS error: {e}")
+
+    return items
+
+
+def fetch_linkedin_jobs() -> list:
+    """Fetch public remote/entry LinkedIn jobs via guest search endpoint."""
+    items = []
+    for cat_hint, kw, loc, remote_only in LINKEDIN_QUERIES:
+        params = {
+            "keywords": kw,
+            "location": loc,
+            "start": "0",
+        }
+        if remote_only:
+            params["f_WT"] = "2"  # LinkedIn Remote filter
+        url = (
+            "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
+            + urllib.parse.urlencode(params)
+        )
+        try:
+            r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
+            if r.status_code != 200:
+                continue
+            cards = re.findall(r"<li[^>]*>(.*?)</li>", r.text, flags=re.S)
+            count = 0
+            for card in cards:
+                link_m = re.search(r'href="(https://[^"]*linkedin\.com/jobs/view/[^"?]+)', card)
+                title_m = re.search(r'base-search-card__title[^>]*>(.*?)</h3>', card, flags=re.S)
+                comp_m = re.search(r'base-search-card__subtitle[^>]*>(.*?)</h4>', card, flags=re.S)
+                loc_m = re.search(r'job-search-card__location[^>]*>(.*?)</span>', card, flags=re.S)
+                if not link_m or not title_m:
+                    continue
+                jurl = link_m.group(1).strip()
+                jtitle = strip_html(title_m.group(1))
+                jcomp = strip_html(comp_m.group(1)) if comp_m else "Company"
+                jloc = strip_html(loc_m.group(1)) if loc_m else loc
+                if not jtitle:
+                    continue
+                full_title = f"{jtitle} at {jcomp}"
+                items.append({
+                    "title": full_title,
+                    "url": jurl,
+                    "content": f"LinkedIn Job: {jtitle} | Company: {jcomp} | Location: {jloc} | Query: {kw}",
+                    "source": "LinkedIn Jobs",
+                    "cat_hint": cat_hint,
+                })
+                count += 1
+                if count >= 4:
+                    break
+            time.sleep(0.8)
         except Exception as e:
-            print(f"[WARN] Google News error for {cat_hint}: {e}")
+            print(f"[WARN] LinkedIn guest search error ({kw}): {e}")
+    return items
+
+
+def fetch_remotive() -> list:
+    items = []
+    endpoints = [
+        ("Remote Intern / Job", "https://remotive.com/api/remote-jobs?search=flutter&limit=10"),
+        ("Remote Intern / Job", "https://remotive.com/api/remote-jobs?search=intern&limit=15"),
+        ("Transcription / Language", "https://remotive.com/api/remote-jobs?search=transcription&limit=10"),
+        ("Transcription / Language", "https://remotive.com/api/remote-jobs?search=translator&limit=10"),
+        ("Remote Intern / Job", "https://remotive.com/api/remote-jobs?category=software-dev&limit=25"),
+    ]
+    seen_local = set()
+    for cat_hint, ep in endpoints:
+        try:
+            r = requests.get(ep, headers=HTTP_HEADERS, timeout=10)
+            jobs = r.json().get("jobs", [])
+            for job in jobs:
+                jurl = job.get("url", "")
+                if not jurl or jurl in seen_local:
+                    continue
+                title = job.get("title", "")
+                low_title = title.lower()
+                allowed_terms = [
+                    "intern", "junior", "entry", "flutter", "mobile", "dart",
+                    "python", "transcrib", "translat", "audio", "annotat", "amharic",
+                ]
+                if not any(k in low_title for k in allowed_terms):
+                    continue
+                if any(k in low_title for k in ["senior", "lead", "staff", "principal", "manager", "architect"]):
+                    continue
+                loc = (job.get("candidate_required_location") or "").lower()
+                if loc and not any(w in loc for w in ["worldwide", "anywhere", "africa", "emea", "global"]):
+                    continue
+                seen_local.add(jurl)
+                items.append({
+                    "title": f"{title} at {job.get('company_name', 'Company')}",
+                    "url": jurl,
+                    "content": (
+                        f"Location: {job.get('candidate_required_location')} | "
+                        f"Salary: {job.get('salary')} | "
+                        + strip_html(job.get("description", ""))[:1800]
+                    ),
+                    "source": "Remotive",
+                    "cat_hint": cat_hint,
+                })
+        except Exception as e:
+            print(f"[WARN] Remotive error: {e}")
     return items
 
 
@@ -321,8 +614,10 @@ def fetch_rss_feeds() -> list:
     for source_name, feed_url in RSS_FEEDS:
         try:
             r = requests.get(feed_url, headers=HTTP_HEADERS, timeout=10)
+            if r.status_code != 200:
+                continue
             root = ET.fromstring(r.content)
-            for item in root.findall(".//item")[:8]:
+            for item in root.findall(".//item")[:5]:
                 title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 desc = strip_html(item.findtext("description") or "")
@@ -339,69 +634,42 @@ def fetch_rss_feeds() -> list:
     return items
 
 
-def fetch_remotive() -> list:
+def fetch_google_news() -> list:
     items = []
-    try:
-        r = requests.get(
-            "https://remotive.com/api/remote-jobs?category=software-dev&limit=25",
-            headers=HTTP_HEADERS,
-            timeout=10,
+    for cat_hint, query in STUDENT_SEARCH_QUERIES:
+        url = (
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(query)
+            + "&hl=en-US&gl=US&ceid=US:en"
         )
-        jobs = r.json().get("jobs", [])
-        for job in jobs:
-            title = job.get("title", "")
-            low_title = title.lower()
-            if not any(k in low_title for k in ["intern", "junior", "entry", "flutter", "mobile", "dart"]):
-                continue
-            if any(k in low_title for k in ["senior", "lead", "staff", "principal", "manager"]):
-                continue
-            loc = (job.get("candidate_required_location") or "").lower()
-            if loc and not any(w in loc for w in ["worldwide", "anywhere", "africa", "emea", "global"]):
-                continue
-            items.append({
-                "title": f"{title} at {job.get('company_name', 'Company')}",
-                "url": job.get("url", ""),
-                "content": f"Location: {job.get('candidate_required_location')} | Salary: {job.get('salary')} | "
-                           + strip_html(job.get("description", ""))[:1800],
-                "source": "Remotive",
-                "cat_hint": "Remote Intern / Job",
-            })
-    except Exception as e:
-        print(f"[WARN] Remotive error: {e}")
-    return items
-
-
-def fetch_telegram_channels(channels: list) -> list:
-    items = []
-    for ch in channels:
-        ch_clean = ch.lstrip("@").strip()
-        if not ch_clean:
-            continue
-        url = f"https://t.me/s/{ch_clean}"
         try:
             r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
-            if r.status_code != 200:
-                continue
-            blocks = re.findall(
-                r'data-post="([^"]+)"[^>]*>.*?<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>',
-                r.text,
-                flags=re.S,
-            )
-            for post_id, raw_msg in blocks[-5:]:
-                text = strip_html(raw_msg)
-                if len(text) < 40:
-                    continue
-                first_line = text.split("\n")[0][:110]
-                items.append({
-                    "title": first_line,
-                    "url": f"https://t.me/{post_id}",
-                    "content": text[:1800],
-                    "source": f"Telegram @{ch_clean}",
-                    "cat_hint": "Local / Remote Opportunity",
-                })
+            root = ET.fromstring(r.content)
+            for item in root.findall(".//item")[:4]:
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                desc = strip_html(item.findtext("description") or "")
+                if title and link:
+                    items.append({
+                        "title": title,
+                        "url": link,
+                        "content": desc,
+                        "source": f"Web Search ({cat_hint})",
+                        "cat_hint": cat_hint,
+                    })
         except Exception as e:
-            print(f"[WARN] Telegram scrape error (@{ch_clean}): {e}")
+            print(f"[WARN] Google News error for {cat_hint}: {e}")
     return items
+
+
+def interleave_buckets(*buckets: list) -> list:
+    """Round-robin mix across all sources so no single site monopolizes AI calls."""
+    mixed = []
+    for group in itertools.zip_longest(*buckets):
+        for item in group:
+            if item is not None:
+                mixed.append(item)
+    return mixed
 
 
 # ==================== GEMINI EVALUATOR ====================
@@ -417,7 +685,7 @@ def evaluate_with_gemini(item: dict) -> dict | None:
         cat_hint=item["cat_hint"],
         title=item["title"],
         url=item["url"],
-        content=item["content"][:3000],
+        content=item["content"][:2800],
     )
 
     payload = {
@@ -437,10 +705,12 @@ def evaluate_with_gemini(item: dict) -> dict | None:
         )
         try:
             resp = requests.post(endpoint, json=payload, timeout=30)
-            if resp.status_code == 404:
+            if resp.status_code in (400, 404):
+                print(f"  [INFO] Model {model} returned {resp.status_code}, trying fallback...")
                 continue
             if resp.status_code == 429:
-                time.sleep(4)
+                print(f"  [WARN] Rate limit (429) on {model}, waiting 5s...")
+                time.sleep(5)
                 continue
             resp.raise_for_status()
             data = resp.json()
@@ -453,7 +723,7 @@ def evaluate_with_gemini(item: dict) -> dict | None:
             text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip(), flags=re.S)
             return json.loads(text)
         except Exception as e:
-            print(f"[WARN] Gemini error on {model}: {e}")
+            print(f"  [WARN] Gemini error on {model}: {e}")
     return None
 
 
@@ -588,16 +858,34 @@ def process_telegram_updates(state: dict) -> None:
 
         if text.startswith("/add "):
             ch = text.split(" ", 1)[1].strip().lstrip("@")
-            if ch and ch not in state["channels"]:
-                state["channels"].append(ch)
+            if ch:
+                state["removed_channels"] = [
+                    r for r in state["removed_channels"] if r.lower() != ch.lower()
+                ]
+                if ch.lower() not in {c.lower() for c in state["channels"]}:
+                    state["channels"].append(ch)
             tg_api("sendMessage", {"chat_id": chat_id, "text": f"✅ @{ch} ወደ ዝርዝሩ ተጨምሯል።"})
         elif text.startswith("/remove "):
             ch = text.split(" ", 1)[1].strip().lstrip("@")
-            state["channels"] = [c for c in state["channels"] if c != ch]
+            state["channels"] = [c for c in state["channels"] if c.lower() != ch.lower()]
+            if ch and ch.lower() not in {r.lower() for r in state["removed_channels"]}:
+                state["removed_channels"].append(ch)
             tg_api("sendMessage", {"chat_id": chat_id, "text": f"🗑️ @{ch} ከዝርዝሩ ተወግዷል።"})
         elif text == "/channels":
             lst = "\n".join(f"• @{c}" for c in state["channels"]) or "ምንም ቻናል የለም"
             tg_api("sendMessage", {"chat_id": chat_id, "text": f"📡 የሚፈተሹ ቻናሎች:\n{lst}"})
+        elif text == "/status":
+            now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+            tg_api("sendMessage", {
+                "chat_id": chat_id,
+                "text": (
+                    f"🟢 MeritRadar AI v10 እየሠራ ነው!\n"
+                    f"• Verified Opportunities: {len(state['opportunities'])}\n"
+                    f"• Active TG Channels: {len(state['channels'])}\n"
+                    f"• Saved: {len(state['saved_ids'])} | Applied: {len(state['applied_ids'])}\n"
+                    f"• Last Check: {now_utc}"
+                ),
+            })
         elif text == "/saved":
             lines = []
             for oid in state["saved_ids"]:
@@ -695,19 +983,20 @@ def generate_dashboard(state: dict) -> None:
 <body>
   <div class="wrap">
     <h1>🚀 MeritRadar AI</h1>
-    <p class="sub">Autonomous Undergraduate Scholarships, Student Hackathons, Remote Internships &amp; Scam-Shield Radar — Built by Natnael Feyera</p>
+    <p class="sub">Autonomous Undergraduate Scholarships, Transcription Gigs, Remote Internships &amp; Scam-Shield Radar — Built by Natnael Feyera</p>
     <div class="stats">
       <div class="stat"><div class="val">{len(opps)}</div><div class="lbl">Verified Student Opportunities</div></div>
       <div class="stat"><div class="val">{len(saved_set)}</div><div class="lbl">Saved for Deadlines</div></div>
       <div class="stat"><div class="val">{len(applied_set)}</div><div class="lbl">Applied</div></div>
       <div class="stat"><div class="val" style="font-size:1rem">{now_utc}</div><div class="lbl">Last Autonomous Scan</div></div>
     </div>
-    <input id="q" class="search" type="text" placeholder="Search scholarships, Flutter, hackathons, countries..." />
+    <input id="q" class="search" type="text" placeholder="Search scholarships, Flutter, transcription, UN, Maroset..." />
     <div class="filters">
       <button class="pill active" data-f="all">All</button>
       <button class="pill" data-f="bachelor">Bachelor's</button>
       <button class="pill" data-f="tech">Tech</button>
       <button class="pill" data-f="job">Jobs</button>
+      <button class="pill" data-f="transcription">Transcription</button>
       <button class="pill" data-f="saved">Saved</button>
     </div>
     <div id="list"></div>
@@ -728,10 +1017,11 @@ def generate_dashboard(state: dict) -> None:
         const cat = (o.category || "").toLowerCase();
         if (activeFilter === "bachelor" && !(cat.includes("bachelor") || cat.includes("grant") || cat.includes("summit"))) return false;
         if (activeFilter === "tech" && !cat.includes("tech") && !cat.includes("hackathon")) return false;
-        if (activeFilter === "job" && !(cat.includes("job") || cat.includes("intern") || cat.includes("transcription"))) return false;
+        if (activeFilter === "job" && !(cat.includes("job") || cat.includes("intern"))) return false;
+        if (activeFilter === "transcription" && !(cat.includes("transcription") || cat.includes("language"))) return false;
         if (activeFilter === "saved" && !o.is_saved) return false;
         if (q) {{
-          const hay = (o.title + " " + o.category + " " + o.funding + " " + o.amharic_advice + " " + o.eligibility).toLowerCase();
+          const hay = (o.title + " " + o.category + " " + o.source + " " + o.funding + " " + o.amharic_advice + " " + o.eligibility).toLowerCase();
           if (!hay.includes(q)) return false;
         }}
         return true;
@@ -745,7 +1035,7 @@ def generate_dashboard(state: dict) -> None:
       listEl.innerHTML = filtered.map(o => `
         <div class="card">
           <div class="top">
-            <span class="tag">${{esc(o.category)}}</span>
+            <span class="tag">${{esc(o.category)}} • ${{esc(o.source)}}</span>
             <span class="score">${{esc(o.score)}}/100</span>
           </div>
           <div class="title">${{esc(o.title)}}</div>
@@ -777,20 +1067,21 @@ def generate_dashboard(state: dict) -> None:
 
 def generate_readme(state: dict) -> None:
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    recent = list(reversed(state["opportunities"]))[:15]
+    recent = list(reversed(state["opportunities"]))[:20]
     rows = "\n".join(
-        f"| {o['category']} | [{o['title'].replace('|', '-')}]({o['url']}) | {o['funding']} | {o['deadline']} | {o['score']}/100 |"
+        f"| {o['category']} | [{o['title'].replace('|', '-')}]({o['url']}) | {o['source']} | {o['funding']} | {o['deadline']} | {o['score']}/100 |"
         for o in recent
     )
     readme = (
-        f"# 🚀 MeritRadar AI (Student-Only Edition)\n\n"
-        f"Autonomous undergraduate scholarship, student hackathon, and remote internship tracker built by **Natnael Feyera**.\n\n"
+        f"# 🚀 MeritRadar AI (Student-Only Edition v10)\n\n"
+        f"Autonomous undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.\n\n"
         f"- **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/\n"
         f"- **Last Autonomous Scan:** `{now_utc}`\n"
-        f"- **Verified Student Opportunities:** `{len(state['opportunities'])}`\n\n"
+        f"- **Verified Student Opportunities:** `{len(state['opportunities'])}`\n"
+        f"- **Monitored Sources:** EthioScholarship, Open Opportunities, UN Careers, LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, Remotive & Global RSS Feeds\n\n"
         f"## Latest Verified Opportunities\n\n"
-        f"| Category | Opportunity | Funding / Pay | Deadline | Score |\n"
-        f"|---|---|---|---|---|\n"
+        f"| Category | Opportunity | Source | Funding / Pay | Deadline | Score |\n"
+        f"|---|---|---|---|---|---|\n"
         f"{rows}\n"
     )
     with open("README.md", "w", encoding="utf-8") as f:
@@ -799,29 +1090,36 @@ def generate_readme(state: dict) -> None:
 
 # ==================== MAIN AUTONOMOUS LOOP ====================
 def main() -> None:
-    print("🚀 MeritRadar AI v9 (Student-Only Shield) starting...")
+    print("🚀 MeritRadar AI v10 (Multi-Source Student & Transcription Radar) starting...")
     state = load_state()
 
-    # 1. Process Telegram commands & button clicks
     process_telegram_updates(state)
-
-    # 2. Send 7-day / 24-hour deadline reminders
     send_deadline_reminders(state)
 
-    # 3. Collect raw candidates
-    candidates = []
-    candidates.extend(fetch_google_news())
-    candidates.extend(fetch_rss_feeds())
-    candidates.extend(fetch_remotive())
-    candidates.extend(fetch_telegram_channels(state["channels"]))
-    print(f"📡 Collected {len(candidates)} raw candidates.")
+    tg_items = fetch_telegram_channels(state["channels"])
+    portal_items = fetch_direct_portals()
+    linkedin_items = fetch_linkedin_jobs()
+    remotive_items = fetch_remotive()
+    rss_items = fetch_rss_feeds()
+    news_items = fetch_google_news()
+
+    print(
+        f"📡 Collected raw candidates -> TG: {len(tg_items)}, Portals: {len(portal_items)}, "
+        f"LinkedIn: {len(linkedin_items)}, Remotive: {len(remotive_items)}, "
+        f"RSS: {len(rss_items)}, WebSearch: {len(news_items)}"
+    )
+
+    candidates = interleave_buckets(
+        tg_items, portal_items, linkedin_items, remotive_items, rss_items, news_items
+    )
 
     seen_set = set(state["seen_urls"])
     seen_titles = {normalize_title(o.get("title", "")) for o in state["opportunities"]}
     sent_count = 0
+    ai_calls = 0
 
     for item in candidates:
-        if sent_count >= MAX_NEW_ALERTS_PER_RUN:
+        if sent_count >= MAX_NEW_ALERTS_PER_RUN or ai_calls >= MAX_AI_CALLS_PER_RUN:
             break
 
         url = item.get("url", "").strip()
@@ -829,28 +1127,30 @@ def main() -> None:
         if not url or url in seen_set or raw_norm_title in seen_titles:
             continue
 
-        # Mark as seen immediately so rejected items are never re-scanned
-        seen_set.add(url)
-        state["seen_urls"].append(url)
-
-        # Quick title + snippet + URL pre-filter
-        if not passes_student_prefilter(item["title"], item["content"], url):
+        if not passes_title_prefilter(item["title"], url):
+            seen_set.add(url)
+            state["seen_urls"].append(url)
             continue
 
-        # Deep page text fetch to catch hidden startup/company/citizenship blocks
         page_text = fetch_page_text(url)
         if page_text:
-            item["content"] = f"{item['content']}\n\nPAGE TEXT:\n{page_text}"
-            if not passes_student_prefilter(item["title"], item["content"], url):
+            if not passes_body_prefilter(item["title"], page_text):
+                seen_set.add(url)
+                state["seen_urls"].append(url)
                 continue
+            item["content"] = f"{item['content']}\n\nARTICLE TEXT:\n{page_text}"
 
-        # Strict Gemini Student-Only verification
+        ai_calls += 1
         result = evaluate_with_gemini(item)
         if not result:
             continue
 
+        seen_set.add(url)
+        state["seen_urls"].append(url)
+
         if not result.get("keep"):
             print(f"  [AI REJECTED] {item['title'][:60]} -> {result.get('reason', '')}")
+            time.sleep(1.5)
             continue
 
         score = int(result.get("score", 0))
@@ -860,6 +1160,7 @@ def main() -> None:
 
         if score < MIN_SCORE or is_expired(deadline) or norm_final in seen_titles:
             print(f"  [SKIPPED score={score} dl={deadline}] {final_title[:60]}")
+            time.sleep(1.5)
             continue
 
         opp = {
@@ -885,13 +1186,12 @@ def main() -> None:
         send_opportunity_card(opp)
         sent_count += 1
         print(f"  [SENT ✅ {score}/100] {opp['title']}")
-        time.sleep(1.5)
+        time.sleep(2.0)
 
-    # 4. Update state, dashboard, and README
     save_state(state)
     generate_dashboard(state)
     generate_readme(state)
-    print(f"✅ Scan complete. Sent {sent_count} new verified student opportunities.")
+    print(f"✅ Scan complete. AI calls: {ai_calls} | Sent: {sent_count} new verified opportunities.")
 
 
 if __name__ == "__main__":
