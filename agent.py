@@ -34,7 +34,7 @@ GEMINI_MODELS = [
 SEEN_FILE = "seen.json"
 MAX_NEW_ALERTS_PER_RUN = 8
 MAX_AI_CALLS_PER_RUN = 34
-MIN_SCORE = 72
+MIN_SCORE = 74
 HTTP_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Linux; Android 15; Pixel 8) "
@@ -60,11 +60,11 @@ STUDENT_SEARCH_QUERIES = [
     ("Transcription / Language", '("audio transcription" OR "speech to text" OR "voice recording") remote freelance Ethiopia OR Africa'),
     ("Remote Intern / Job", 'site:linkedin.com/jobs ("Flutter" OR "Mobile Developer") (intern OR junior) remote'),
     ("Remote Intern / Job", 'site:ethiojobs.net (intern OR junior OR remote OR Flutter OR translator OR transcription)'),
-    ("Grant / Summit", '(site:careers.un.org OR site:unv.org OR "United Nations" OR "UNICEF") (internship OR "online volunteer") undergraduate OR remote 2027'),
-    ("Bachelor's / Common App", 'site:scholarship.et undergraduate OR internship 2027'),
-    ("Bachelor's / Common App", 'site:openopportunities.org undergraduate OR internship OR scholarship 2027'),
-    ("Bachelor's / Common App", 'undergraduate scholarship Ethiopia OR Africa fully funded 2027'),
-    ("Tech / Hackathon", 'student hackathon online AI OR Flutter OR Python 2027'),
+    ("Grant / Summit", '(site:careers.un.org OR site:unv.org OR "UNV" OR "UNICEF") ("online volunteer" OR "remote internship") undergraduate OR student 2027'),
+    ("Bachelor's / Common App", 'site:scholarship.et undergraduate "fully funded" 2027'),
+    ("Bachelor's / Common App", 'site:openopportunities.org (undergraduate OR remote) "fully funded" 2027'),
+    ("Bachelor's / Common App", 'undergraduate scholarship Ethiopia OR Africa "fully funded" airfare stipend 2027'),
+    ("Tech / Hackathon", 'student hackathon online AI OR Flutter OR Python 2027 free prize'),
 ]
 
 # ==================== RSS FEEDS ====================
@@ -97,6 +97,10 @@ TITLE_BLOCKED_KEYWORDS = [
     "curated scholarships listing",
     "platform update",
     "iapwe",
+    "self-funded",
+    "self funded",
+    "partially funded",
+    "partial scholarship",
     "phd scholarship",
     "phd fellowship",
     "postdoctoral",
@@ -124,6 +128,33 @@ TITLE_BLOCKED_KEYWORDS = [
 ]
 
 BODY_BLOCKED_KEYWORDS = [
+    # Out-of-pocket / Relocation / Hidden Cost Traps
+    "not responsible for living expenses",
+    "not responsible for travel",
+    "not responsible for visa",
+    "responsible for their own housing",
+    "responsible for their own travel",
+    "responsible for your own travel",
+    "responsible for your own accommodation",
+    "responsible for accommodation",
+    "visa-related costs",
+    "travel expenses are not covered",
+    "travel costs are not covered",
+    "accommodation is not provided",
+    "no relocation assistance",
+    "relocation costs are not covered",
+    "pay your own airfare",
+    "own travel and accommodation",
+    "application fee is non-refundable",
+    "non-refundable application fee",
+    "delegate fee",
+    "participation fee",
+    "program fee required",
+    "registration fee required",
+    "membership fee required",
+    "pay to apply",
+    "iapwe",
+    # Registered company / Startup-only traps
     "legally registered company",
     "legally registered in an african country",
     "unregistered ventures and informal projects are not eligible",
@@ -131,9 +162,7 @@ BODY_BLOCKED_KEYWORDS = [
     "earning revenue, or showing clear, documented user traction",
     "for startups only",
     "smes only",
-    "iapwe",
-    "membership fee required",
-    "pay to apply",
+    # Gender exclusions
     "female applicants only",
     "female candidates only",
     "women only",
@@ -148,29 +177,34 @@ LOCAL_JOB_RELEVANCE_TERMS = [
     "fellowship", "hackathon", "grant", "trainee", "assistant",
 ]
 
-# ==================== CALIBRATED STUDENT AI PROMPT ====================
+# ==================== ZERO-OUT-OF-POCKET STUDENT AI PROMPT ====================
 STUDENT_EVAL_PROMPT = """
-You are MeritRadar AI, an opportunity and remote-job scout for Natnael Feyera:
+You are MeritRadar AI, a strict ZERO-OUT-OF-POCKET opportunity and remote-job scout for Natnael Feyera:
 - Citizenship & Location: Male Ethiopian citizen living in Addis Ababa, Ethiopia.
-- Education: 2nd-year undergraduate student at Addis Ababa Science and Technology University (AASTU), 3.98/4.00 CGPA, Gelan Boys Boarding Secondary School graduate (509.24/600 ESSLCE).
-- Status: Independent SOLO undergraduate student. He has NO legally registered business/company, NO startup revenue, and NO completed Bachelor's degree yet.
+- Financial Constraint (CRITICAL): Natnael has $0 budget to spend on applications, visas, flights, relocation, housing, or partial tuition. He MUST NOT pay money out of pocket.
+- Education: Currently in his 2nd year (has completed 1 full year / freshman year, has NOT yet completed 2 full years) at Addis Ababa Science and Technology University (AASTU), 3.98/4.00 CGPA, Gelan Boys Boarding Secondary School graduate (509.24/600 ESSLCE).
+- Status: Independent SOLO undergraduate student. NO registered company, NO startup revenue, NO completed Bachelor's degree yet.
 - Skills & Projects: Flutter, Dart, Riverpod, Python, REST APIs, GitHub Actions, Android security (DroidAudit), FaydaFix (KAMA Project Flutter app), MeritRadar AI, private tutoring (Math/Science/English), Amharic/English translation & audio transcription, Red Cross & AASTU Charity Club leadership.
 
 Today's date (UTC): {today}
 
-REJECT ({{"keep": false, "reason": "..."}}) IF:
-1. REGISTERED COMPANY / STARTUP ONLY: Requires a legally registered company, revenue, paying customers, or disqualifies unregistered student projects.
-2. NOT AN ACTUAL OPPORTUNITY: Pure news article, YouTube video, generic "guide", or "Top 10 / 70+ Scholarships" roundup listicle with no single direct opportunity.
-3. GRADUATE / SENIOR / WRONG FIELD ONLY: Strictly requires a completed Bachelor's degree + Exit Exam, Master's, PhD, Postdoc, 2+ years full-time experience, or unrelated full-time roles (accounting, nursing, driving, banking, senior NGO management). NOTE: If a scholarship covers BOTH Undergraduate AND Master's/PhD, APPROVE it for the Undergraduate track.
-4. GENDER / LOCATION / CITIZENSHIP EXCLUSION: Female-only roles, explicitly excludes Ethiopia, or requires unfunded on-site work outside Ethiopia.
-5. FEES OR SCAMS: Charges an application/membership fee or is a known scam (e.g., IAPWE).
+HARD REJECT ({{"keep": false, "reason": "..."}}) IF ANY OF THESE APPLY:
+1. ANY OUT-OF-POCKET COST (MOST IMPORTANT):
+   - Reject ANY abroad/international internship, fellowship, exchange, summit, or scholarship where the participant must pay for their own flight/airfare, visa, accommodation/housing, living expenses, delegate/program fee, or application fee.
+   - Reject partial scholarships (e.g., $2,000-$10,000 off tuition or tuition-only waivers with no living stipend/housing/flight).
+   - Reject on-site or hybrid internships outside Ethiopia (e.g., Rome, Geneva, New York, London) unless the organization explicitly pays 100% of flights + housing + visa + living stipend. (A stipend alone while requiring self-funded relocation/visa/housing MUST be rejected!)
+   - Reject pay-to-join or fee-charging platforms (e.g., IAPWE).
+2. REGISTERED COMPANY / STARTUP ONLY: Requires a legally registered company, revenue, paying customers, or disqualifies unregistered student projects.
+3. NOT AN ACTUAL OPPORTUNITY: Pure news article, YouTube video, generic "guide", or "Top 10 / 70+ Scholarships" roundup listicle with no single direct opportunity.
+4. ACADEMIC / EXPERIENCE MISMATCH: Strictly requires a completed Bachelor's degree, Exit Exam, Master's, PhD, Postdoc, 2+ years full-time experience, OR strictly requires "completed at least two years of undergraduate study" before a near-term deadline (since Natnael is currently in year 2 and has only completed 1 full year). NOTE: If a scholarship covers BOTH Undergraduate AND Master's/PhD, APPROVE it for the Undergraduate track only if it is 100% fully funded.
+5. GENDER / CITIZENSHIP EXCLUSION: Female-only roles, or explicitly excludes Ethiopian citizens.
 6. EXPIRED: Exact deadline is earlier than {today}.
 
-APPROVE ({{"keep": true}}) IF IT IS:
-- A paid remote/freelance Amharic or English transcription, audio recording, voice annotation, data labeling, subtitling, translation, or AI language trainer gig open from Ethiopia/worldwide.
-- A genuine remote or Addis Ababa student/junior internship, part-time role, or freelance gig in Flutter, Dart, Mobile, Python, IT, AI, or tutoring (from LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, or Remotive).
-- A free, merit-based fully funded undergraduate scholarship, exchange, UN/UNICEF/UNDP student internship or online volunteering role, or youth summit open to Ethiopian students (from EthioScholarship, Open Opportunities, UN Careers, etc.).
-- A student hackathon, coding contest, or micro-grant open to solo students or prototype projects.
+APPROVE ({{"keep": true}}) ONLY IF COST TO NATNAEL IS $0 (ZERO OUT-OF-POCKET):
+- 100% REMOTE (work from Ethiopia with $0 travel/fee): Paid remote/freelance Amharic or English transcription, audio recording, voice annotation, data labeling, translation, AI language trainer, Flutter/Dart/Python remote internship or junior dev role, or free online UN/NGO volunteering/internship.
+- LOCAL IN ADDIS ABABA, ETHIOPIA ($0 fee): Free-to-apply student internships, part-time Flutter/tech/tutoring/translation roles in Addis Ababa.
+- 100% FULLY FUNDED ABROAD ($0 out-of-pocket): Undergraduate scholarships, exchanges, summer research, or youth summits open to Ethiopians that explicitly cover tuition/fees + round-trip flights + accommodation + monthly stipend/living expenses.
+- 100% FREE ONLINE STUDENT HACKATHONS / CONTESTS / MICRO-GRANTS open to solo students.
 
 RETURN STRICT JSON ONLY:
 {{
@@ -179,10 +213,10 @@ RETURN STRICT JSON ONLY:
   "score": integer 0 to 100,
   "category": "Bachelor's / Common App" | "Tech / Hackathon" | "Remote Intern / Job" | "Transcription / Language" | "Grant / Summit",
   "title": "Clean concise opportunity title",
-  "amharic_summary": "1-2 short natural Amharic sentences explaining the opportunity",
+  "amharic_summary": "1-2 short natural Amharic sentences explaining the opportunity and confirming why it costs 0 birr",
   "amharic_advice": "1-2 short natural Amharic sentences tailored to Natnael (3.98 GPA, Flutter/Python, Amharic/English transcription, FaydaFix, DroidAudit, MeritRadar AI, Red Cross)",
   "level": "Bachelor's / Undergraduate" | "Student / Solo Builder" | "Junior / Intern" | "Freelance / Remote",
-  "funding": "e.g., Fully Funded or Paid Remote or Hourly/Per-task Pay",
+  "funding": "e.g., 100% Fully Funded (Tuition, Flights, Housing, Stipend) or Paid 100% Remote (0 Cost)",
   "deadline": "YYYY-MM-DD if exact date is known, otherwise 'Rolling'",
   "eligibility": "1 short English sentence on eligibility",
   "next_step": "1 short concrete English action step",
@@ -244,7 +278,6 @@ def load_state() -> dict:
             saved_ch = data.get("channels") or data.get("telegram_channels") or []
             if not isinstance(saved_ch, list):
                 saved_ch = []
-            # Automatically merge new default channels while respecting manual /remove
             merged = list(dict.fromkeys(DEFAULT_TG_CHANNELS + saved_ch))
             removed_low = {r.lower() for r in removed}
             default["channels"] = [c for c in merged if c.lower() not in removed_low]
@@ -278,7 +311,7 @@ def strip_html(raw: str) -> str:
     return cleaned
 
 
-def fetch_page_text(url: str, max_chars: int = 2400) -> str:
+def fetch_page_text(url: str, max_chars: int = 2600) -> str:
     if (
         not url
         or "news.google.com/rss/articles" in url
@@ -322,7 +355,7 @@ def passes_body_prefilter(title: str, body_text: str) -> bool:
     low_body = (body_text or "").lower()
     for bad in BODY_BLOCKED_KEYWORDS:
         if bad in low_body:
-            print(f"  [BLOCKED body '{bad}'] {title[:70]}")
+            print(f"  [BLOCKED cost/rule '{bad}'] {title[:70]}")
             return False
     return True
 
@@ -347,7 +380,6 @@ def is_expired(deadline_str: str) -> bool:
 # ==================== DATA COLLECTORS ====================
 def fetch_telegram_channels(channels: list) -> list:
     items = []
-    # Channels that mix lots of unrelated full-time local jobs need a quick relevance filter
     broad_local_channels = {"ethiojobs", "etcareersjobs", "arifjobs"}
 
     for ch in channels:
@@ -390,7 +422,6 @@ def fetch_telegram_channels(channels: list) -> list:
 
 
 def fetch_direct_portals() -> list:
-    """Directly scrape EthioScholarship, Open Opportunities, ETcareers, and ArifJob."""
     items = []
 
     # 1. EthioScholarship (scholarship.et)
@@ -511,7 +542,6 @@ def fetch_direct_portals() -> list:
 
 
 def fetch_linkedin_jobs() -> list:
-    """Fetch public remote/entry LinkedIn jobs via guest search endpoint."""
     items = []
     for cat_hint, kw, loc, remote_only in LINKEDIN_QUERIES:
         params = {
@@ -520,7 +550,7 @@ def fetch_linkedin_jobs() -> list:
             "start": "0",
         }
         if remote_only:
-            params["f_WT"] = "2"  # LinkedIn Remote filter
+            params["f_WT"] = "2"
         url = (
             "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
             + urllib.parse.urlencode(params)
@@ -548,7 +578,7 @@ def fetch_linkedin_jobs() -> list:
                 items.append({
                     "title": full_title,
                     "url": jurl,
-                    "content": f"LinkedIn Job: {jtitle} | Company: {jcomp} | Location: {jloc} | Query: {kw}",
+                    "content": f"LinkedIn Job: {jtitle} | Company: {jcomp} | Location: {jloc} | Remote Filter: {remote_only} | Query: {kw}",
                     "source": "LinkedIn Jobs",
                     "cat_hint": cat_hint,
                 })
@@ -597,7 +627,7 @@ def fetch_remotive() -> list:
                     "title": f"{title} at {job.get('company_name', 'Company')}",
                     "url": jurl,
                     "content": (
-                        f"Location: {job.get('candidate_required_location')} | "
+                        f"100% Remote Job | Location: {job.get('candidate_required_location')} | "
                         f"Salary: {job.get('salary')} | "
                         + strip_html(job.get("description", ""))[:1800]
                     ),
@@ -663,7 +693,6 @@ def fetch_google_news() -> list:
 
 
 def interleave_buckets(*buckets: list) -> list:
-    """Round-robin mix across all sources so no single site monopolizes AI calls."""
     mixed = []
     for group in itertools.zip_longest(*buckets):
         for item in group:
@@ -787,7 +816,7 @@ def send_opportunity_card(opp: dict) -> None:
         f"💰 <b>ክፍያ / Funding:</b> {funding}\n"
         f"⏳ <b>ቀነ-ገደብ:</b> <code>{deadline}</code>\n"
         f"🌍 <b>መስፈርት:</b> {elig}\n"
-        f"🛡️ <b>ማረጋገጫ:</b> ነፃ እና በችሎታ (Student Verified)\n\n"
+        f"🛡️ <b>ማረጋገጫ:</b> 0 ብር ወጪ (Zero Out-of-Pocket Verified)\n\n"
         f"📋 <b>ቀጣይ እርምጃ:</b>\n{next_step}\n"
     )
 
@@ -879,7 +908,7 @@ def process_telegram_updates(state: dict) -> None:
             tg_api("sendMessage", {
                 "chat_id": chat_id,
                 "text": (
-                    f"🟢 MeritRadar AI v10 እየሠራ ነው!\n"
+                    f"🟢 MeritRadar AI v10.1 (Zero-Cost Shield) እየሠራ ነው!\n"
                     f"• Verified Opportunities: {len(state['opportunities'])}\n"
                     f"• Active TG Channels: {len(state['channels'])}\n"
                     f"• Saved: {len(state['saved_ids'])} | Applied: {len(state['applied_ids'])}\n"
@@ -954,7 +983,7 @@ def generate_dashboard(state: dict) -> None:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MeritRadar AI — Student Opportunity Dashboard</title>
+  <title>MeritRadar AI — Zero-Cost Student Opportunity Dashboard</title>
   <style>
     * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
     body {{ background: #0b1120; color: #e2e8f0; padding: 20px 14px 48px; }}
@@ -983,9 +1012,9 @@ def generate_dashboard(state: dict) -> None:
 <body>
   <div class="wrap">
     <h1>🚀 MeritRadar AI</h1>
-    <p class="sub">Autonomous Undergraduate Scholarships, Transcription Gigs, Remote Internships &amp; Scam-Shield Radar — Built by Natnael Feyera</p>
+    <p class="sub">Zero-Out-of-Pocket Undergraduate Scholarships, Transcription Gigs, Remote Internships &amp; Scam-Shield Radar — Built by Natnael Feyera</p>
     <div class="stats">
-      <div class="stat"><div class="val">{len(opps)}</div><div class="lbl">Verified Student Opportunities</div></div>
+      <div class="stat"><div class="val">{len(opps)}</div><div class="lbl">Verified Zero-Cost Opportunities</div></div>
       <div class="stat"><div class="val">{len(saved_set)}</div><div class="lbl">Saved for Deadlines</div></div>
       <div class="stat"><div class="val">{len(applied_set)}</div><div class="lbl">Applied</div></div>
       <div class="stat"><div class="val" style="font-size:1rem">{now_utc}</div><div class="lbl">Last Autonomous Scan</div></div>
@@ -1028,7 +1057,7 @@ def generate_dashboard(state: dict) -> None:
       }});
 
       if (!filtered.length) {{
-        listEl.innerHTML = '<div class="empty">No matching student opportunities yet.</div>';
+        listEl.innerHTML = '<div class="empty">No matching zero-cost opportunities yet.</div>';
         return;
       }}
 
@@ -1073,11 +1102,11 @@ def generate_readme(state: dict) -> None:
         for o in recent
     )
     readme = (
-        f"# 🚀 MeritRadar AI (Student-Only Edition v10)\n\n"
-        f"Autonomous undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.\n\n"
+        f"# 🚀 MeritRadar AI (Zero-Cost Student Edition v10.1)\n\n"
+        f"Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.\n\n"
         f"- **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/\n"
         f"- **Last Autonomous Scan:** `{now_utc}`\n"
-        f"- **Verified Student Opportunities:** `{len(state['opportunities'])}`\n"
+        f"- **Verified Zero-Cost Opportunities:** `{len(state['opportunities'])}`\n"
         f"- **Monitored Sources:** EthioScholarship, Open Opportunities, UN Careers, LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, Remotive & Global RSS Feeds\n\n"
         f"## Latest Verified Opportunities\n\n"
         f"| Category | Opportunity | Source | Funding / Pay | Deadline | Score |\n"
@@ -1090,7 +1119,7 @@ def generate_readme(state: dict) -> None:
 
 # ==================== MAIN AUTONOMOUS LOOP ====================
 def main() -> None:
-    print("🚀 MeritRadar AI v10 (Multi-Source Student & Transcription Radar) starting...")
+    print("🚀 MeritRadar AI v10.1 (Zero Out-of-Pocket Student Shield) starting...")
     state = load_state()
 
     process_telegram_updates(state)
@@ -1173,7 +1202,7 @@ def main() -> None:
             "amharic_summary": result.get("amharic_summary", ""),
             "amharic_advice": result.get("amharic_advice", ""),
             "level": result.get("level", "Bachelor's / Undergraduate"),
-            "funding": result.get("funding", "Free / Merit-Based"),
+            "funding": result.get("funding", "Zero Out-of-Pocket / Fully Funded"),
             "deadline": deadline,
             "eligibility": result.get("eligibility", "Open to Ethiopian undergraduate students."),
             "next_step": result.get("next_step", "Open the application portal and review required documents."),
@@ -1191,7 +1220,7 @@ def main() -> None:
     save_state(state)
     generate_dashboard(state)
     generate_readme(state)
-    print(f"✅ Scan complete. AI calls: {ai_calls} | Sent: {sent_count} new verified opportunities.")
+    print(f"✅ Scan complete. AI calls: {ai_calls} | Sent: {sent_count} new zero-cost opportunities.")
 
 
 if __name__ == "__main__":
