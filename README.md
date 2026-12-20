@@ -3,14 +3,15 @@
 Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **Last Autonomous Scan:** `2026-12-20 14:40 UTC`
-- **Verified Zero-Cost Opportunities:** `13`
+- **Last Autonomous Scan:** `2026-12-20 16:45 UTC`
+- **Verified Zero-Cost Opportunities:** `14`
 - **Monitored Sources:** EthioScholarship, Open Opportunities, UN Careers, LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, Remotive & Global RSS Feeds
 
 ## Latest Verified Opportunities
 
 | Category | Opportunity | Source | Funding / Pay | Deadline | Score |
 |---|---|---|---|---|---|
+| Remote Intern / Job | [COOL AI - AI/ML Engineer Vacancies (Remote Ethiopia)](https://t.me/etcareersjobs/3722) | Telegram @etcareersjobs | Paid 100% Remote (0 Cost) | Rolling | 95/100 |
 | Remote Intern / Job | [MESOB Center Customer Service Volunteer Opportunity](https://t.me/etcareersjobs/3717) | Telegram @etcareersjobs | Free Local Volunteer Opportunity (0 Cost) | 2026-12-24 | 85/100 |
 | Grant / Summit | [NUS IRIS Internship 2027 in Singapore](https://opportunitiescorners.com/iris-internship-2027-in-singapore/) | Opportunities Corners | 100% Fully Funded (SGD 1200/mo stipend, SGD 600 travel allowance, free accommodation) | 2027-01-08 | 95/100 |
 | Grant / Summit | [Youth Empowerment Fellowship Türkiye 2027](https://opportunitiescorners.com/yef-turkiye-2027/) | Opportunities Corners | 100% Fully Funded (Flights, Housing, Meals) | 2027-02-07 | 98/100 |
