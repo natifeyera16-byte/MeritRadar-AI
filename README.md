@@ -3,14 +3,15 @@
 Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **Last Autonomous Scan:** `2026-12-21 16:37 UTC`
-- **Verified Zero-Cost Opportunities:** `18`
+- **Last Autonomous Scan:** `2026-12-21 18:34 UTC`
+- **Verified Zero-Cost Opportunities:** `19`
 - **Monitored Sources:** EthioScholarship, Open Opportunities, UN Careers, LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, Remotive & Global RSS Feeds
 
 ## Latest Verified Opportunities
 
 | Category | Opportunity | Source | Funding / Pay | Deadline | Score |
 |---|---|---|---|---|---|
+| Grant / Summit | [MATS Summer 2027 Research Fellowship in USA](https://opportunitiescorners.com/mats-summer-2027-fellowship/) | Opportunities Corners | 100% Fully Funded (Flights, Housing, Stipend, Visa) | 2027-01-10 | 95/100 |
 | Bachelor's / Common App | [Global Undergraduate Exchange Program (Global UGRAD) 2027-28](https://www.scholars4dev.com/global-undergraduate-exchange-program-global-ugrad/) | Scholars4Dev | 100% Fully Funded (Tuition, Round-trip Flights, Housing, Health Insurance, Book Allowance, and Living Stipend) | 2027-01-11 | 98/100 |
 | Remote Intern / Job | [UWC Building a Sustainable Future Online Course Facilitator](https://t.me/arifjobs/1842) | Telegram @arifjobs | Paid 100% Remote (0 Cost) with €200 Compensation | 2027-01-15 | 95/100 |
 | Grant / Summit | [Volunteer Management, Recruitment and Institutional Systems Development - UNV](https://news.google.com/rss/articles/CBMiX0FVX3lxTE1xb2pzMFZxYzVRWEhXanlsaTFMTDV2MXVaeG5NempITldiZVRCNlhWZ3lnemlveDNXaGlVRmh1R1M4Y3RZQURqVnpQckNja1Y3ak1wQjdkZjdzZ3Yya0hR?oc=5) | Web Search (Grant / Summit) | 100% Free Remote / UN Volunteer Opportunity | Rolling | 90/100 |
