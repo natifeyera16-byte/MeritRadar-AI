@@ -3,14 +3,16 @@
 Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **Last Autonomous Scan:** `2026-12-21 02:46 UTC`
-- **Verified Zero-Cost Opportunities:** `14`
+- **Last Autonomous Scan:** `2026-12-21 04:51 UTC`
+- **Verified Zero-Cost Opportunities:** `16`
 - **Monitored Sources:** EthioScholarship, Open Opportunities, UN Careers, LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, Remotive & Global RSS Feeds
 
 ## Latest Verified Opportunities
 
 | Category | Opportunity | Source | Funding / Pay | Deadline | Score |
 |---|---|---|---|---|---|
+| Grant / Summit | [Volunteer Management, Recruitment and Institutional Systems Development - UNV](https://news.google.com/rss/articles/CBMiX0FVX3lxTE1xb2pzMFZxYzVRWEhXanlsaTFMTDV2MXVaeG5NempITldiZVRCNlhWZ3lnemlveDNXaGlVRmh1R1M4Y3RZQURqVnpQckNja1Y3ak1wQjdkZjdzZ3Yya0hR?oc=5) | Web Search (Grant / Summit) | 100% Free Remote / UN Volunteer Opportunity | Rolling | 90/100 |
+| Grant / Summit | [United Nations Online Volunteering Service](https://news.google.com/rss/articles/CBMiYkFVX3lxTE13S1BKWS1lak01SVJlZjc0eTR1eUhfWjBZYkt6Q2RtLXdxbUd2QjNaOFZkUWxUV21DNlNFSlZCMVlfUVVzOWJtcmhoNUlwZFZoaUpIYlZraXNLal9CT2R0c2Vn?oc=5) | Web Search (Grant / Summit) | 100% Free Remote Volunteering ($0 Cost) | Rolling | 85/100 |
 | Remote Intern / Job | [COOL AI - AI/ML Engineer Vacancies (Remote Ethiopia)](https://t.me/etcareersjobs/3722) | Telegram @etcareersjobs | Paid 100% Remote (0 Cost) | Rolling | 95/100 |
 | Remote Intern / Job | [MESOB Center Customer Service Volunteer Opportunity](https://t.me/etcareersjobs/3717) | Telegram @etcareersjobs | Free Local Volunteer Opportunity (0 Cost) | 2026-12-24 | 85/100 |
 | Grant / Summit | [NUS IRIS Internship 2027 in Singapore](https://opportunitiescorners.com/iris-internship-2027-in-singapore/) | Opportunities Corners | 100% Fully Funded (SGD 1200/mo stipend, SGD 600 travel allowance, free accommodation) | 2027-01-08 | 95/100 |
