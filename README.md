@@ -3,14 +3,15 @@
 Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **Last Autonomous Scan:** `2026-12-22 02:42 UTC`
-- **Verified Zero-Cost Opportunities:** `19`
+- **Last Autonomous Scan:** `2026-12-22 04:42 UTC`
+- **Verified Zero-Cost Opportunities:** `20`
 - **Monitored Sources:** EthioScholarship, Open Opportunities, UN Careers, LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, Remotive & Global RSS Feeds
 
 ## Latest Verified Opportunities
 
 | Category | Opportunity | Source | Funding / Pay | Deadline | Score |
 |---|---|---|---|---|---|
+| Grant / Summit | [ACEP Next Generation Resource Governance Leaders Program Cohort 12](https://www.opportunitiesforafricans.com/the-africa-centre-for-energy-policy-acep-next-generation-resource-governance-leaders-program-cohort-12/) | Opportunities For Africans | 100% Fully Funded (Flights, Housing, Stipend) | 2027-01-18 | 90/100 |
 | Grant / Summit | [MATS Summer 2027 Research Fellowship in USA](https://opportunitiescorners.com/mats-summer-2027-fellowship/) | Opportunities Corners | 100% Fully Funded (Flights, Housing, Stipend, Visa) | 2027-01-10 | 95/100 |
 | Bachelor's / Common App | [Global Undergraduate Exchange Program (Global UGRAD) 2027-28](https://www.scholars4dev.com/global-undergraduate-exchange-program-global-ugrad/) | Scholars4Dev | 100% Fully Funded (Tuition, Round-trip Flights, Housing, Health Insurance, Book Allowance, and Living Stipend) | 2027-01-11 | 98/100 |
 | Remote Intern / Job | [UWC Building a Sustainable Future Online Course Facilitator](https://t.me/arifjobs/1842) | Telegram @arifjobs | Paid 100% Remote (0 Cost) with €200 Compensation | 2027-01-15 | 95/100 |
