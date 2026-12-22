@@ -1,16 +1,17 @@
-# 🚀 MeritRadar AI (Zero-Cost Student Edition v10.1)
+# 🚀 MeritRadar AI (Zero-Cost Student Edition v10.2)
 
 Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **Last Autonomous Scan:** `2026-12-22 12:41 UTC`
-- **Verified Zero-Cost Opportunities:** `22`
+- **Last Autonomous Scan:** `2026-12-22 13:17 UTC`
+- **Verified Zero-Cost Opportunities:** `23`
 - **Monitored Sources:** EthioScholarship, Open Opportunities, UN Careers, LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, Remotive & Global RSS Feeds
 
 ## Latest Verified Opportunities
 
 | Category | Opportunity | Source | Funding / Pay | Deadline | Score |
 |---|---|---|---|---|---|
+| Grant / Summit | [UNESCO Chair on Health, Race and Human Rights Student Fellowship 2027](https://opportunitiesforyouth.org/2026/12/22/unesco-chair-on-health-race-and-human-rights-student-fellowship-2027-international-research-fellowship-for-undergraduate-graduate-and-professional-students/) | Opportunities For Youth | 100% Free Remote Fellowship (0 Cost) | 2026-12-24 | 95/100 |
 | Tech / Hackathon | [SPAR Spring 2027: Remote AI Safety Research Fellowship](https://opportunitiesforyouth.org/2026/12/22/spar-spring-2027-how-to-apply-for-the-remote-ai-safety-research-fellowship/) | Opportunities For Youth | Paid / Stipend (100% Fully Remote, 0 Cost) | 2027-01-13 | 95/100 |
 | Grant / Summit | [19th APNG Camp 2027 in Malaysia (Fully Funded)](https://opportunitiescorners.com/19th-apng-camp-2027-in-malaysia/) | Opportunities Corners | 100% Fully Funded (Flights, Housing, Meals, Registration) | 2027-01-04 | 98/100 |
 | Grant / Summit | [ACEP Next Generation Resource Governance Leaders Program Cohort 12](https://www.opportunitiesforafricans.com/the-africa-centre-for-energy-policy-acep-next-generation-resource-governance-leaders-program-cohort-12/) | Opportunities For Africans | 100% Fully Funded (Flights, Housing, Stipend) | 2027-01-18 | 90/100 |
@@ -30,4 +31,3 @@ Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, stud
 | Remote Intern / Job | [Ethiojobs Virtual Job Fair 2027](https://ethiojobs.net/virtual-job-fair) | Ethiojobs | Paid Internships & Junior Tech Roles | 2027-02-25 | 90/100 |
 | Remote Intern / Job | [University of Rochester International Student Summer Research Program](https://opportunitiescorners.com/university-of-rochester-summer-program-2027/) | Opportunities Corners | Fully Funded | Rolling | 90/100 |
 | Grant / Summit | [U.S. Department of State Global Undergraduate Exchange Program (Global UGRAD)](https://news.google.com/rss/articles/CBMixAFBVV95cUxPSHZqWFk0djYzRVRrNUItaklxNlczYnZTeHpRZGZ3RkV6SVRWdVdBSXRUakE5aUNvVUdoQjE1dTltVFBrcGoyblgxemJTQUM5NmJjSG1HLWVqTVlaRWFvQnlyUkkwcFVHVnpZZDEzYXV5UlhPSGZxa2gwV05ZaFk1VDlWMDJpdWdOaF83cktFY1RDaFVfRGU2RlBEQWpRdXFPSzh1TV91NW5kZDFhc1VpM1VHY1ZHdjJIRjdhQm1tanpFcThS?oc=5) | Web Search (Bachelor's / Common App) | Fully Funded (Exchange Program in the US) | 2027-01-05 | 95/100 |
-| Bachelor's / Common App | [Debrecen Full-Time Undergraduate Scholarships for Ethiopians](https://news.google.com/rss/articles/CBMicEFVX3lxTE1vQlkyVGVPOFh0cWE5MC1YQWllanZ4WTNwLVpGSUdscjM3SFdiNmZaWTRYd1ZGajhUN1NLTjZlT2NNaE1fVGlBUW9hU2tJZ0VQNU1wQVl1NDU3LThRdDVvdXBuQy1yTnREWmkyS3otSmw?oc=5) | Web Search (Bachelor's / Common App) | Fully Funded | Rolling | 95/100 |
