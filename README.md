@@ -3,14 +3,16 @@
 Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **Last Autonomous Scan:** `2026-12-22 08:45 UTC`
-- **Verified Zero-Cost Opportunities:** `20`
+- **Last Autonomous Scan:** `2026-12-22 10:39 UTC`
+- **Verified Zero-Cost Opportunities:** `22`
 - **Monitored Sources:** EthioScholarship, Open Opportunities, UN Careers, LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, Remotive & Global RSS Feeds
 
 ## Latest Verified Opportunities
 
 | Category | Opportunity | Source | Funding / Pay | Deadline | Score |
 |---|---|---|---|---|---|
+| Tech / Hackathon | [SPAR Spring 2027: Remote AI Safety Research Fellowship](https://opportunitiesforyouth.org/2026/12/22/spar-spring-2027-how-to-apply-for-the-remote-ai-safety-research-fellowship/) | Opportunities For Youth | Paid / Stipend (100% Fully Remote, 0 Cost) | 2027-01-13 | 95/100 |
+| Grant / Summit | [19th APNG Camp 2027 in Malaysia (Fully Funded)](https://opportunitiescorners.com/19th-apng-camp-2027-in-malaysia/) | Opportunities Corners | 100% Fully Funded (Flights, Housing, Meals, Registration) | 2027-01-04 | 98/100 |
 | Grant / Summit | [ACEP Next Generation Resource Governance Leaders Program Cohort 12](https://www.opportunitiesforafricans.com/the-africa-centre-for-energy-policy-acep-next-generation-resource-governance-leaders-program-cohort-12/) | Opportunities For Africans | 100% Fully Funded (Flights, Housing, Stipend) | 2027-01-18 | 90/100 |
 | Grant / Summit | [MATS Summer 2027 Research Fellowship in USA](https://opportunitiescorners.com/mats-summer-2027-fellowship/) | Opportunities Corners | 100% Fully Funded (Flights, Housing, Stipend, Visa) | 2027-01-10 | 95/100 |
 | Bachelor's / Common App | [Global Undergraduate Exchange Program (Global UGRAD) 2027-28](https://www.scholars4dev.com/global-undergraduate-exchange-program-global-ugrad/) | Scholars4Dev | 100% Fully Funded (Tuition, Round-trip Flights, Housing, Health Insurance, Book Allowance, and Living Stipend) | 2027-01-11 | 98/100 |
@@ -29,5 +31,3 @@ Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, stud
 | Remote Intern / Job | [University of Rochester International Student Summer Research Program](https://opportunitiescorners.com/university-of-rochester-summer-program-2027/) | Opportunities Corners | Fully Funded | Rolling | 90/100 |
 | Grant / Summit | [U.S. Department of State Global Undergraduate Exchange Program (Global UGRAD)](https://news.google.com/rss/articles/CBMixAFBVV95cUxPSHZqWFk0djYzRVRrNUItaklxNlczYnZTeHpRZGZ3RkV6SVRWdVdBSXRUakE5aUNvVUdoQjE1dTltVFBrcGoyblgxemJTQUM5NmJjSG1HLWVqTVlaRWFvQnlyUkkwcFVHVnpZZDEzYXV5UlhPSGZxa2gwV05ZaFk1VDlWMDJpdWdOaF83cktFY1RDaFVfRGU2RlBEQWpRdXFPSzh1TV91NW5kZDFhc1VpM1VHY1ZHdjJIRjdhQm1tanpFcThS?oc=5) | Web Search (Bachelor's / Common App) | Fully Funded (Exchange Program in the US) | 2027-01-05 | 95/100 |
 | Bachelor's / Common App | [Debrecen Full-Time Undergraduate Scholarships for Ethiopians](https://news.google.com/rss/articles/CBMicEFVX3lxTE1vQlkyVGVPOFh0cWE5MC1YQWllanZ4WTNwLVpGSUdscjM3SFdiNmZaWTRYd1ZGajhUN1NLTjZlT2NNaE1fVGlBUW9hU2tJZ0VQNU1wQVl1NDU3LThRdDVvdXBuQy1yTnREWmkyS3otSmw?oc=5) | Web Search (Bachelor's / Common App) | Fully Funded | Rolling | 95/100 |
-| Bachelor's / Common App | [Stipendium Hungaricum & Government Scholarships (Hungary)](https://news.google.com/rss/articles/CBMiuAJBVV95cUxNM3pkbmNYb21tSGpaNkVkQXA2UU1fXzlvV2ZmeTFfMnB1eVhjNVdhRWZXV1ZmcUVzVmhkRWVJMzA4ajBkeWhOLWRoRlppTmJ6Ykt3cEVLOFBBb1B6dEVTUHNyOFlkVTA2dkhwcGZFR2Q3VDVUdkJNaTVVMGtEM3F5aHRWSVlPS2xtNkY0MEtRYjVMZGlDUDdKQzFIVFRQWXRqemtwVkt2bXdrWEJ1dHFXb1NEVWdxVmUzZURYTG5ua0N1OGk4b0FkX2Z4RVJKUGxwRzNXMFNrdVJld2NLNWZFdjl1ZHdCVVRBbkJjbjF5YjEweFNWbXJrcGJoUUlXbWRkNzhUcVhjR3JPUEVYclNfUkZCYVc1Ynd1MFpfSkJFNm9QRHlST0NGZ2FNV1RYV3BXRUNSTDc4T2vSAb4CQVVfeXFMTkxFaGd4eDVucnBEY3Q2S2drYkdlbFdvNDZCdEVlZzdqUkVwM184NG1JQnJTUFR6M0xhbF9ySXZtUjRuVW0xR3ZGMUZSTHlnMm05SXBhZzdrRHBRTmZub3UzTHFqUmJUazA5UkhjaUlmN1FTNEYwbGtUS1J6Ujl5Y20wUi1tcGVhOTBZaFlGSEtwZ3M5Um44cjBCTmlDOUtJQWtaUFZtTldidW5iY2stc0lodGkydFRzaVh2UGZKWm4tY0I2Uzg2Wm8yVFNMTkVUMTBVNEllcWxsZDFaY2FPcllvbnpNaVgzSGhGM3hjTS1QU0lrXzE0UlRhMHRONDlJVGp4bW1nTjE2RzV5UExBb0llbHVUY19aZ0prZ3UxOXczRklvMlZmUnItM1prTW5LUF9RdXNrXzRRa3IxLUt3?oc=5) | Web Search (Bachelor's / Common App) | Fully Funded (Tuition, housing allowance, monthly stipend) | Rolling | 88/100 |
-| Bachelor's / Common App | [MEXT Scholarship (Japanese Government Undergraduate Scholarship)](https://news.google.com/rss/articles/CBMie0FVX3lxTFAzSFNGOWhGeUdLZ2tsX2ZDd1VBZm9oeF9qMXUwRDFId0ltOVVjcl9WR2ZKVFRCMGVhQnRTclBuZmNhVTA5OFA5TDJNX1FzZ2drV2F2YnZ6eDlMV21IaDRBRFJGRkVYWmFHWWF3dVVmWExwb2VhRlc3TUVQWQ?oc=5) | Web Search (Bachelor's / Common App) | Fully Funded (Tuition waiver, monthly stipend, round-trip airfare) | Rolling | 90/100 |
