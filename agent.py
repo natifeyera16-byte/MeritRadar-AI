@@ -87,6 +87,11 @@ LINKEDIN_QUERIES = [
 ]
 
 # ==================== PRE-FILTER BLOCKLISTS ====================
+BLOCKED_DOMAINS = [
+    "sparai.org",
+    "matsprogram.org",
+]
+
 TITLE_BLOCKED_KEYWORDS = [
     "stories families should understand",
     "internships guide",
@@ -125,6 +130,17 @@ TITLE_BLOCKED_KEYWORDS = [
     "for africa's founders",
     "aipreneur prize",
     "gsma innovation fund",
+    # Strict Anti-AI / Keystroke-Tracking Programs
+    "spar spring",
+    "spar fall",
+    "spar summer",
+    "spar winter",
+    "spar fellowship",
+    "spar ai",
+    "mats summer",
+    "mats winter",
+    "mats fellowship",
+    "mats program",
 ]
 
 BODY_BLOCKED_KEYWORDS = [
@@ -166,6 +182,29 @@ BODY_BLOCKED_KEYWORDS = [
     "female applicants only",
     "female candidates only",
     "women only",
+    # Anti-AI / AI Detector / Keystroke-Tracking Traps
+    "do not use ai",
+    "do not use ai assistance",
+    "without ai assistance",
+    "without ai writing",
+    "no ai assistance",
+    "no ai tools",
+    "use of ai is prohibited",
+    "use of ai tools is prohibited",
+    "ai is strictly prohibited",
+    "chatgpt is prohibited",
+    "ai-generated responses",
+    "ai detection",
+    "ai detector",
+    "screen all free-text responses with ai",
+    "screened with ai",
+    "grammarly-like tools",
+    "ai-use policy",
+    "we record how people use this form",
+    "including what you type",
+    "keystroke tracking",
+    "sparai.org",
+    "matsprogram.org",
 ]
 
 LOCAL_JOB_RELEVANCE_TERMS = [
@@ -199,6 +238,8 @@ HARD REJECT ({{"keep": false, "reason": "..."}}) IF ANY OF THESE APPLY:
 4. ACADEMIC / EXPERIENCE MISMATCH: Strictly requires a completed Bachelor's degree, Exit Exam, Master's, PhD, Postdoc, 2+ years full-time experience, OR strictly requires "completed at least two years of undergraduate study" before a near-term deadline (since Natnael is currently in year 2 and has only completed 1 full year). NOTE: If a scholarship covers BOTH Undergraduate AND Master's/PhD, APPROVE it for the Undergraduate track only if it is 100% fully funded.
 5. GENDER / CITIZENSHIP EXCLUSION: Female-only roles, or explicitly excludes Ethiopian citizens.
 6. EXPIRED: Exact deadline is earlier than {today}.
+7. STRICT ANTI-AI / AI-DETECTOR / FORM-TRACKING RESTRICTIONS:
+   - Reject ANY program, fellowship, or form that explicitly forbids AI writing/editing/translation assistance (including Grammarly-like tools), screens responses with AI detection tools, records typing/keystrokes, or belongs to programs known for strict anti-AI policing (such as SPAR / sparai.org or MATS / matsprogram.org).
 
 APPROVE ({{"keep": true}}) ONLY IF COST TO NATNAEL IS $0 (ZERO OUT-OF-POCKET):
 - 100% REMOTE (work from Ethiopia with $0 travel/fee): Paid remote/freelance Amharic or English transcription, audio recording, voice annotation, data labeling, translation, AI language trainer, Flutter/Dart/Python remote internship or junior dev role, or free online UN/NGO volunteering/internship.
@@ -311,14 +352,45 @@ def strip_html(raw: str) -> str:
     return cleaned
 
 
-def fetch_page_text(url: str, max_chars: int = 2600) -> str:
+def extract_apply_url(raw_html: str, base_url: str) -> str:
+    if not raw_html:
+        return ""
+    base_host = urllib.parse.urlparse(base_url).netloc.lower()
+    skip_hosts = (
+        "facebook.com", "twitter.com", "x.com", "whatsapp.com", "t.me",
+        "instagram.com", "youtube.com", "youtu.be", "pinterest.com",
+        "linkedin.com/share", "mailto:", "javascript:",
+    )
+    links = re.findall(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>', raw_html, flags=re.S | re.I)
+    for href, inner in links:
+        low_href = href.lower()
+        if any(s in low_href for s in skip_hosts):
+            continue
+        host = urllib.parse.urlparse(href).netloc.lower()
+        if host == base_host:
+            continue
+        label = strip_html(inner).lower()
+        if any(k in label for k in ("apply", "application", "official", "register", "portal", "form")):
+            return href.strip()
+        if any(k in low_href for k in ("apply", "forms.", "application", "airtable.com", "typeform.com")):
+            return href.strip()
+    return ""
+
+
+def fetch_page_and_apply_text(url: str, max_chars: int = 2600) -> tuple[str, str, str]:
     if (
         not url
         or "news.google.com/rss/articles" in url
         or "t.me/" in url
         or "linkedin.com/" in url
     ):
-        return ""
+        return "", "", ""
+
+    page_text = ""
+    raw_html = ""
+    apply_url = ""
+    apply_text = ""
+
     try:
         resp = requests.get(url, headers=HTTP_HEADERS, timeout=7, allow_redirects=True)
         if resp.status_code == 200 and "text/html" in resp.headers.get("Content-Type", ""):
@@ -327,10 +399,20 @@ def fetch_page_text(url: str, max_chars: int = 2600) -> str:
             if not m:
                 m = re.search(r"<main[^>]*>(.*?)</main>", raw_html, flags=re.S | re.I)
             chunk = m.group(1) if m else raw_html
-            return strip_html(chunk)[:max_chars]
+            page_text = strip_html(chunk)[:max_chars]
+
+            apply_url = extract_apply_url(chunk, resp.url)
+            if apply_url and not any(d in apply_url.lower() for d in BLOCKED_DOMAINS):
+                try:
+                    ar = requests.get(apply_url, headers=HTTP_HEADERS, timeout=5, allow_redirects=True)
+                    if ar.status_code == 200 and "text/html" in ar.headers.get("Content-Type", ""):
+                        apply_text = strip_html(ar.text)[:1600]
+                except Exception:
+                    pass
     except Exception:
         pass
-    return ""
+
+    return page_text, f"{apply_url} {raw_html[:12000]}", apply_text
 
 
 def passes_title_prefilter(title: str, url: str = "") -> bool:
@@ -340,6 +422,10 @@ def passes_title_prefilter(title: str, url: str = "") -> bool:
     if "youtu.be" in low_url or "youtube.com" in low_url:
         print(f"  [BLOCKED YouTube] {title[:70]}")
         return False
+    for dom in BLOCKED_DOMAINS:
+        if dom in low_url:
+            print(f"  [BLOCKED domain '{dom}'] {title[:70]}")
+            return False
     if re.search(r"\b\d+\+?\s+(best|top|fully funded|scholarships|opportunities|college)\b", low_title):
         print(f"  [BLOCKED listicle] {title[:70]}")
         return False
@@ -353,6 +439,10 @@ def passes_title_prefilter(title: str, url: str = "") -> bool:
 
 def passes_body_prefilter(title: str, body_text: str) -> bool:
     low_body = (body_text or "").lower()
+    for dom in BLOCKED_DOMAINS:
+        if dom in low_body:
+            print(f"  [BLOCKED linked domain '{dom}'] {title[:70]}")
+            return False
     for bad in BODY_BLOCKED_KEYWORDS:
         if bad in low_body:
             print(f"  [BLOCKED cost/rule '{bad}'] {title[:70]}")
@@ -908,7 +998,7 @@ def process_telegram_updates(state: dict) -> None:
             tg_api("sendMessage", {
                 "chat_id": chat_id,
                 "text": (
-                    f"🟢 MeritRadar AI v10.1 (Zero-Cost Shield) እየሠራ ነው!\n"
+                    f"🟢 MeritRadar AI v10.2 (Zero-Cost + Anti-AI Shield) እየሠራ ነው!\n"
                     f"• Verified Opportunities: {len(state['opportunities'])}\n"
                     f"• Active TG Channels: {len(state['channels'])}\n"
                     f"• Saved: {len(state['saved_ids'])} | Applied: {len(state['applied_ids'])}\n"
@@ -1102,7 +1192,7 @@ def generate_readme(state: dict) -> None:
         for o in recent
     )
     readme = (
-        f"# 🚀 MeritRadar AI (Zero-Cost Student Edition v10.1)\n\n"
+        f"# 🚀 MeritRadar AI (Zero-Cost Student Edition v10.2)\n\n"
         f"Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.\n\n"
         f"- **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/\n"
         f"- **Last Autonomous Scan:** `{now_utc}`\n"
@@ -1119,7 +1209,7 @@ def generate_readme(state: dict) -> None:
 
 # ==================== MAIN AUTONOMOUS LOOP ====================
 def main() -> None:
-    print("🚀 MeritRadar AI v10.1 (Zero Out-of-Pocket Student Shield) starting...")
+    print("🚀 MeritRadar AI v10.2 (Zero Out-of-Pocket + Anti-AI Shield) starting...")
     state = load_state()
 
     process_telegram_updates(state)
@@ -1161,13 +1251,22 @@ def main() -> None:
             state["seen_urls"].append(url)
             continue
 
-        page_text = fetch_page_text(url)
-        if page_text:
-            if not passes_body_prefilter(item["title"], page_text):
+        if not passes_body_prefilter(item["title"], item.get("content", "")):
+            seen_set.add(url)
+            state["seen_urls"].append(url)
+            continue
+
+        page_text, raw_links_chunk, apply_text = fetch_page_and_apply_text(url)
+        combined_fetched = f"{page_text}\n{raw_links_chunk}\n{apply_text}"
+        if combined_fetched.strip():
+            if not passes_body_prefilter(item["title"], combined_fetched):
                 seen_set.add(url)
                 state["seen_urls"].append(url)
                 continue
-            item["content"] = f"{item['content']}\n\nARTICLE TEXT:\n{page_text}"
+            if page_text:
+                item["content"] = f"{item['content']}\n\nARTICLE TEXT:\n{page_text}"
+            if apply_text:
+                item["content"] = f"{item['content']}\n\nAPPLY FORM TEXT:\n{apply_text[:900]}"
 
         ai_calls += 1
         result = evaluate_with_gemini(item)
