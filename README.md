@@ -3,7 +3,7 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-23 18:48 UTC`
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-23 20:42 UTC`
 - **ሁሉም የተረጋገጡ ዕድሎች:** `48` (Scholarship: 18 · Volunteer: 13 · Tutoring: 7 · Remote: 10)
 - **የሚፈተሹ የTelegram ቻናሎች:** @afriwork, @arifjobs, @josad_software, @aaunetwork, @opportunitydesk, @ethiojobs, @Maroset, @marosetplatform, @etcareersjobs, @afriworket, @scholarshipopportunities, @ethioscholarship, @hahujobs, @geezjobs, @jobsinethiopia, @opportunitiesforafricans, @opportunitiescorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia, @tutorjobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
