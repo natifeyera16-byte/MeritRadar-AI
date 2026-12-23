@@ -3,8 +3,8 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-23 14:56 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `47` (Scholarship: 18 · Volunteer: 13 · Tutoring: 7 · Remote: 9)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-23 16:53 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `48` (Scholarship: 18 · Volunteer: 13 · Tutoring: 7 · Remote: 10)
 - **የሚፈተሹ የTelegram ቻናሎች:** @afriwork, @arifjobs, @josad_software, @aaunetwork, @opportunitydesk, @ethiojobs, @Maroset, @marosetplatform, @etcareersjobs, @afriworket, @scholarshipopportunities, @ethioscholarship, @hahujobs, @geezjobs, @jobsinethiopia, @opportunitiesforafricans, @opportunitiescorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia, @tutorjobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
@@ -95,7 +95,7 @@
 - **[Tutor at Allegiance Global](https://et.linkedin.com/jobs/view/tutor-at-allegiance-global-4505144648)** — Paid Tutor Job (0 Cost to Apply) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በኣዲስ አበባ የሚገኝ የቱቶሪንግ የስራ እድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
 
-## Remote — የርቀት ስራ (9)
+## Remote — የርቀት ስራ (10)
 
 - **[UWC Building a Sustainable Future Online Course Facilitator](https://t.me/arifjobs/1842)** — Paid 100% Remote (0 Cost) with €200 Compensation | የመዝጊያ ቀን፦ 2027-01-15 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 95/100
   - የዩናይትድ ዎርልድ ኮሌጅስ (UWC) የመስመር ላይ ኮርስ ፋሲሊቴተር በመሆን €200 ማካካሻ ማግኘት የሚችሉበት ሙሉ በሙሉ በኦንላይን የሚሰጥ ስራ ነው። ምንም ወጪ አይጠይቅም።
@@ -113,5 +113,7 @@
   - ሂሮጄት የተባለ ኩባንያ የፍላትተር ዴቨሎፐር የርቀት ስራ ክፍት የስራ መደብ አውጥቷል። ይህ ስራ ሙሉ በሙሉ በኢንተርኔት የሚሰራ እና ምንም አይነት ወጪ የማይጠይቅ ነው።
 - **[Remote Office Assistant at Coalition Technologies](https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Remotive | ነጥብ፦ 85/100
   - ይህ በዓለም አቀፍ ደረጃ የሚሰራ የርቀት ስራ ሲሆን ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆነው ማመልከት ይችላሉ። ምንም ዓይነት የገንዘብ ወጪ አይጠይቅም።
+- **[Software Engineer at Matsku](https://t.me/josad_software/5931)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Telegram @josad_software | ነጥብ፦ 85/100
+  - ማትስኩ የተባለ ኩባንያ የሶፍትዌር ኢንጂነር የትርፍ ሰዓት የርቀት ሥራ ክፍት የሥራ መደብ አውጥቷል። ይህ አጠቃላይ ሂደት ምንም አይነት ወጪ የማይጠይቅ እና ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆነው የሚሰሩበት ነው።
 - **[Software Engineering Intern - Client (Mobile) at Nudge](https://in.linkedin.com/jobs/view/software-engineering-intern-client-mobile-at-nudge-4487655731)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ የሞባይል ሶፍትዌር ኢንጂነሪንግ የኢንተርንሺፕ እድል ሙሉ በሙሉ በርቀት የሚሰራ እና ምንም አይነት ወጪ የማይጠይቅ ነው።
