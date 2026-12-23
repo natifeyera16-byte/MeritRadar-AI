@@ -3,14 +3,15 @@
 Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, student hackathon, and remote internship tracker built by **Natnael Feyera**.
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **Last Autonomous Scan:** `2026-12-23 06:46 UTC`
-- **Verified Zero-Cost Opportunities:** `25`
+- **Last Autonomous Scan:** `2026-12-23 08:46 UTC`
+- **Verified Zero-Cost Opportunities:** `26`
 - **Monitored Sources:** EthioScholarship, Open Opportunities, UN Careers, LinkedIn, Maroset, ArifJobs, Ethiojobs, ETcareers, Afriwork, Remotive & Global RSS Feeds
 
 ## Latest Verified Opportunities
 
 | Category | Opportunity | Source | Funding / Pay | Deadline | Score |
 |---|---|---|---|---|---|
+| Remote Intern / Job | [Rise Tutors Part-Time Tutor](https://t.me/arifjobs/1875) | Telegram @arifjobs | Paid Part-Time / Assignment-based (0 Cost) | Rolling | 90/100 |
 | Tech / Hackathon | [AAIF Ambassador Program 2027: Represent Open Source Agentic AI](https://opportunitiesforyouth.org/2026/12/22/aaif-ambassador-program-2027-represent-open-source-agentic-ai/) | Opportunities For Youth | 100% Free Online Program (0 Out-of-Pocket Cost) | Rolling | 90/100 |
 | Remote Intern / Job | [Constellations Fellowship Spring 2027](https://opportunitiesforyouth.org/2026/12/22/constellations-fellowship-2027-apply-for-paid-remote-climate-change-fellowships-worldwide-and-earn-a-1000-stipend/) | Opportunities For Youth | Paid 100% Remote ($1,000 Stipend, 0 Cost) | Rolling | 95/100 |
 | Grant / Summit | [UNESCO Chair on Health, Race and Human Rights Student Fellowship 2027](https://opportunitiesforyouth.org/2026/12/22/unesco-chair-on-health-race-and-human-rights-student-fellowship-2027-international-research-fellowship-for-undergraduate-graduate-and-professional-students/) | Opportunities For Youth | 100% Free Remote Fellowship (0 Cost) | 2026-12-24 | 95/100 |
@@ -30,4 +31,3 @@ Autonomous zero-out-of-pocket undergraduate scholarship, transcription gig, stud
 | Remote Intern / Job | [Internship in High Value Donor Team at World Food Programme - Rome, Italy](https://openopportunities.org/opportunities/internship-in-high-value-donor-team-at-world-food-programme-rome-italy/) | Open Opportunities | Paid Stipend (Up to US$1,000 per month) | Rolling | 92/100 |
 | Bachelor's / Common App | [Stipendium Hungaricum Scholarship at University of Debrecen](https://openopportunities.org/opportunities/stipendium-hungaricum-scholarship-at-university-of-debrecen/) | Open Opportunities | Fully Funded | Rolling | 95/100 |
 | Remote Intern / Job | [Research Internship at the University of Tokyo, Japan](https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbEI4ZDZGZmNmYWRXZWYxV3gzYmtEdS1BenBaaFowZXJkZ1EtWGtDVTlmSzQ0OTBUX3ZOc21oVTNLYVRvLWNPTVNBWVVpSkRabno1UmVKTnh3OElSV1RzVXhfVnRMZ21pLXJFMkhzeEx1OXVGSjJLaTRNTWhkRHhTVGNodGFjcnFFS2VvU1o3MXBLRnpZUUtScWp6WVRxdlJqRklZazVtUDNCdUJ5X09JSnVnMjhaYUh5eHVOUEE1TXdFTTV1U3F3YnFqTDN4U0xiaHFWaQ?oc=5) | Web Search (Remote Intern / Job) | Paid Internship | 2027-03-31 | 89/100 |
-| Remote Intern / Job | [Ethiojobs Virtual Job Fair 2027](https://ethiojobs.net/virtual-job-fair) | Ethiojobs | Paid Internships & Junior Tech Roles | 2027-02-25 | 90/100 |
