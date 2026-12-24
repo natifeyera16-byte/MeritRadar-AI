@@ -3,8 +3,8 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-24 10:48 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `60` (Scholarship: 22 · Volunteer: 16 · Tutoring: 10 · Remote: 12)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-24 12:46 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `64` (Scholarship: 22 · Volunteer: 19 · Tutoring: 10 · Remote: 13)
 - **የሚፈተሹ የTelegram ቻናሎች:** @afriwork, @arifjobs, @josad_software, @aaunetwork, @opportunitydesk, @ethiojobs, @Maroset, @marosetplatform, @etcareersjobs, @afriworket, @scholarshipopportunities, @ethioscholarship, @hahujobs, @geezjobs, @jobsinethiopia, @opportunitiesforafricans, @opportunitiescorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia, @tutorjobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
@@ -57,7 +57,7 @@
 - **[Global Youth Biodiversity Network](https://openopportunities.org/opportunities/global-youth-biodiversity-network/)** — 100% Free / Fully Covered Network Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ የአካባቢ ጥበቃ እና ሉዓላዊ ወጣቶች ንቅናቄ ሲሆን ምንም አይነት ወጪ ሳይጠይቅ በአለም አቀፍ ደረጃ በጎ ፈቃደኛ በመሆን እንዲሳተፉ ያስችላል።
 
-## Volunteer — የበጎ ፈቃድ (16)
+## Volunteer — የበጎ ፈቃድ (19)
 
 - **[MESOB Center Customer Service Volunteer Opportunity](https://t.me/etcareersjobs/3717)** — Free Local Volunteer Opportunity (0 Cost) | የመዝጊያ ቀን፦ 2026-12-24 | ምንጭ፦ Telegram @etcareersjobs | ነጥብ፦ 85/100
   - የMESOB ሴንተር በአዲስ አበባ ለሚገኙ ወጣቶች ያዘጋጀው የፈቃደኝነት የሥራ ዕድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
@@ -69,6 +69,8 @@
   - ይህ ከቤት ሆነው የሚሰሩበት ሙሉ በሙሉ ነፃ የበጎ ፈቃድ / የስራ ልምምድ ፕሮግራም ሲሆን ምንም ወጪ አይጠይቅም።
 - **[Nature Positive Universities 2026/27 Student Ambassador Programme](https://openopportunities.org/opportunities/nature-positive-universities-2026-27-student-ambassador-programme/)** — 100% Free / Online Volunteering (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 92/100
   - ይህ ዓለም አቀፍ የበጎ ፈቃድ መርሃ ግብር ተማሪዎች በአካባቢ ጥበቃ እና በአረንጓዴ ልማት ዙሪያ እንዲሳተፉ የሚያስችል ሲሆን፣ ሙሉ በሙሉ በነጻ (0 ብር) በመስመር ላይ የሚሰጥ ነው።
+- **[SDSN Youth Remote Networks Project Officer](https://news.google.com/rss/articles/CBMia0FVX3lxTE1xQWFWdXJIN19BOTJaSm01X3BJTllCRE9IVzlBSm1MQmVSQlRobzUzaFJjYk5BZG9Fb2h2NVhGMjVwa3BkNnpveGl5NG1Qd01kdUV0cnRJUERQS1NxOGJ2ZmxZZ1RvSEhCeTZr?oc=5)** — 100% Free Remote Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 92/100
+  - ይህ የ SDSN Youth የርቀት ፕሮጀክት ኦፊሰር የስራ መደብ ሲሆን ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆኖ በመስራት ወጣት መሪዎችን ማጠናከር ያስችላል። ምንም ዓይነት የገንዘብ ወጪ አይጠይቅም።
 - **[AAIF Ambassador Program 2027: Represent Open Source Agentic AI](https://opportunitiesforyouth.org/2026/12/22/aaif-ambassador-program-2027-represent-open-source-agentic-ai/)** — 100% Free Online Program (0 Out-of-Pocket Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 90/100
   - ይህ የኢንተርኔት ፕሮግራም ክፍት ምንጭ (Open Source) አርቴፊሻል ኢንተለጀንስ ቴክኖሎጂዎችን እንድታስተዋውቅ እድል ይሰጥሃል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[Digital Platform and Engagement Associate - United Nations Volunteers](https://news.google.com/rss/articles/CBMiX0FVX3lxTE9seGVTQXotcjgwOHJpRnp3bEdzWUwyWFlYQWdfaHhicjZlSVUxeDkyT3ZlVktQT3gzZ2toWF9ZN3U3M2N2SldTVEdkbTlHaXdaQk9GNS1jdDV2QzVpMVhB?oc=5)** — 100% Fully Funded Remote Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 90/100
@@ -87,8 +89,12 @@
   - ይህ የUN የመስመር ላይ የበጎ ፈቃድ መርሃ ግብር ከኢትዮጵያ ሆነው በነጻ የሚሰሩበት እና ምንም ወጪ የማይጠይቅ እድል ነው።
 - **[Volunteer Management, Recruitment and Institutional Systems Development - UNV](https://news.google.com/rss/articles/CBMiX0FVX3lxTE1xb2pzMFZxYzVRWEhXanlsaTFMTDV2MXVaeG5NempITldiZVRCNlhWZ3lnemlveDNXaGlVRmh1R1M4Y3RZQURqVnpQckNja1Y3ak1wQjdkZjdzZ3Yya0hR?oc=5)** — 100% Free Remote / UN Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Grant / Summit) | ነጥብ፦ 90/100
   - ይህ የዩናይትድ ናቸንስ ቮለንተርስ (UNV) የክንውን እና የስርዓት ልማት እድል ሲሆን፣ ከቤት ሆነው በኦንላይ የሚሰራ እና ምንም ወጪ የማይጠይቅ ነው።
+- **[Volunteer Social Media Manager at Talkmind](https://uk.linkedin.com/jobs/view/volunteer-social-media-manager-at-talkmind-4502734953)** — 100% Free Remote Volunteer (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 90/100
+  - ይህ የኦንላይን የጎንዮሽ ስራ ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆነው መስራት የሚችሉት ሲሆን፣ ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[AEIP Citizen Advisory Committee Membership](https://openopportunities.org/opportunities/aeip-citizen-advisory-committee-membership/)** — 100% Free / Online Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ ከፈረንሳይ እና አፍሪካ ህብረት ጋር የተያያዘ የክህሎት ማጎልበቻ የበጎ ፈድ እድል ሲሆን ከኢትዮጵያ ሆነው በኦንላይን በመሳተፍ ምንም ዓይነት ወጪ አይጠይቅም።
+- **[Online community moderator at VAST_BC](https://ca.linkedin.com/jobs/view/volunteer-opportunity-online-community-moderator-at-vast-bc-4455627570)** — 100% Free Remote Volunteer | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
+  - ይህ ከኢትዮጵያ ሆኖ በኦንላይን መስራት የሚቻል የበጎ ፈቃድ የስራ እድል ሲሆን ምንም አይነት ወጪ አይጠይቅም።
 - **[United Nations Online Volunteering Service](https://news.google.com/rss/articles/CBMiYkFVX3lxTE13S1BKWS1lak01SVJlZjc0eTR1eUhfWjBZYkt6Q2RtLXdxbUd2QjNaOFZkUWxUV21DNlNFSlZCMVlfUVVzOWJtcmhoNUlwZFZoaUpIYlZraXNLal9CT2R0c2Vn?oc=5)** — 100% Free Remote Volunteering ($0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Grant / Summit) | ነጥብ፦ 85/100
   - ይህ የUN የመስመር ላይ በጎ ፈቃድ አገልግሎት ከቤትዎ ሆነው ያለ ምንም ወጪ በዲጂታል ስራዎች ላይ እንዲሳተፉ ያስችልዎታል። ምንም አይነት የትራንስፖርት ወይም የገንዘብ ወጪ አይጠይቅም።
 
@@ -115,7 +121,7 @@
 - **[Tutor at Allegiance Global](https://et.linkedin.com/jobs/view/tutor-at-allegiance-global-4505144648)** — Paid Tutor Job (0 Cost to Apply) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በኣዲስ አበባ የሚገኝ የቱቶሪንግ የስራ እድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
 
-## Remote — የርቀት ስራ (12)
+## Remote — የርቀት ስራ (13)
 
 - **[UWC Building a Sustainable Future Online Course Facilitator](https://t.me/arifjobs/1842)** — Paid 100% Remote (0 Cost) with €200 Compensation | የመዝጊያ ቀን፦ 2027-01-15 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 95/100
   - የዩናይትድ ዎርልድ ኮሌጅስ (UWC) የመስመር ላይ ኮርስ ፋሲሊቴተር በመሆን €200 ማካካሻ ማግኘት የሚችሉበት ሙሉ በሙሉ በኦንላይን የሚሰጥ ስራ ነው። ምንም ወጪ አይጠይቅም።
@@ -129,6 +135,8 @@
   - ይህ ለወጣት ለውጥ አራማጆች የተዘጋጀ ዓለም አቀፍ የሽልማት ፕሮግራም ሲሆን እስከ 5,000 ፓውንድ የገንዘብ ሽልማት እና ግሎባል እውቅና ይሰጣል። ማመልከቻው ሙሉ በሙሉ ነፃ ነው።
 - **[COOL AI - AI/ML Engineer Vacancies (Remote Ethiopia)](https://t.me/etcareersjobs/3722)** — Paid 100% Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Telegram @etcareersjobs | ነጥብ፦ 95/100
   - ይህ የርቀት (Remote) የኤአይ/ማሽን ኒንግ ኢንጂነር የስራ ዕድል ሲሆን ዜሮ ወጪ የሚጠይቅ እና ከኢትዮጵያ ሆኖ መስራት የሚቻልበት ነው።
+- **[UNDP Remote Internship in Digital, AI and Innovation 2026](https://news.google.com/rss/articles/CBMixwFBVV95cUxOMU5LOFFaNldrdGJiS1BKYU5zaHdEQ1lwOTJ2TTBEVlpQZEdPWVYyaW5GdHNBZktKdHN5SjdYRDM3MFRGOWFxM3Q1TjhzYUZuNFFMdUEtOTJPM3VFZV9XVnRSSGY0RnQzQlY4Si16TmxNbHV4TENxYnlkUE1aV2txcFZleUtFNFlCcFpQclp6RzhUQndqa2ZHZklUc2Y0S3lyQnRpWFJVbFVGODNLdzBiLUVXMTNYTjJ3dFMyb3VpV2N6R2E5TmQ0?oc=5)** — 100% Paid Remote ($500 Monthly Stipend, 0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Remote) | ነጥብ፦ 95/100
+  - ይህ የዩኤንዲፒ የርቀት የኢንተርንሺፕ ፕሮግራም በዲጂታል እና አርቴፊሻል ኢንተለጀንስ ዙሪያ የሚሰራ ሲሆን በወር 500 ዶላር አበል ይከፍላል፤ ምንም አይነት ወጪ አይጠይቅም።
 - **[Internship in High Value Donor Team at World Food Programme - Rome, Italy](https://openopportunities.org/opportunities/internship-in-high-value-donor-team-at-world-food-programme-rome-italy/)** — Paid Stipend (Up to US$1,000 per month) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 92/100
   - የዓለም የምግብ መርሃ ግብር (WFP) በሮም፣ ጣሊያን ከፍ ያለ ግርዶሽ ለጋሾች ቡድን የርቀት እና የድብልቅ (Hybrid) የኢንተርንሺፕ እድል አውጥቷል።
 - **[University of Rochester International Student Summer Research Program](https://opportunitiescorners.com/university-of-rochester-summer-program-2027/)** — Fully Funded | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Opportunities Corners | ነጥብ፦ 90/100
