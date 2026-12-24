@@ -3,8 +3,8 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-24 12:46 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `64` (Scholarship: 22 · Volunteer: 19 · Tutoring: 10 · Remote: 13)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-24 14:46 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `69` (Scholarship: 22 · Volunteer: 22 · Tutoring: 12 · Remote: 13)
 - **የሚፈተሹ የTelegram ቻናሎች:** @afriwork, @arifjobs, @josad_software, @aaunetwork, @opportunitydesk, @ethiojobs, @Maroset, @marosetplatform, @etcareersjobs, @afriworket, @scholarshipopportunities, @ethioscholarship, @hahujobs, @geezjobs, @jobsinethiopia, @opportunitiesforafricans, @opportunitiescorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia, @tutorjobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
@@ -57,7 +57,7 @@
 - **[Global Youth Biodiversity Network](https://openopportunities.org/opportunities/global-youth-biodiversity-network/)** — 100% Free / Fully Covered Network Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ የአካባቢ ጥበቃ እና ሉዓላዊ ወጣቶች ንቅናቄ ሲሆን ምንም አይነት ወጪ ሳይጠይቅ በአለም አቀፍ ደረጃ በጎ ፈቃደኛ በመሆን እንዲሳተፉ ያስችላል።
 
-## Volunteer — የበጎ ፈቃድ (19)
+## Volunteer — የበጎ ፈቃድ (22)
 
 - **[MESOB Center Customer Service Volunteer Opportunity](https://t.me/etcareersjobs/3717)** — Free Local Volunteer Opportunity (0 Cost) | የመዝጊያ ቀን፦ 2026-12-24 | ምንጭ፦ Telegram @etcareersjobs | ነጥብ፦ 85/100
   - የMESOB ሴንተር በአዲስ አበባ ለሚገኙ ወጣቶች ያዘጋጀው የፈቃደኝነት የሥራ ዕድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
@@ -85,20 +85,26 @@
   - ይህ ዓለም አቀፍ የአማካሪነት ፕሮግራም ከታዋቂ ባለሙያዎች ጋር በማገናኘት የባለሙያነት ክህሎትዎን እንዲያዳብሩ ይረዳል። ምንም ክፍያ የለውም።
 - **[Legal and Substantive Support to UNCITRAL WGs III and VI and Related Activities - United Nations Volunteers](https://news.google.com/rss/articles/CBMiX0FVX3lxTE83T3h0bVkxWDhsczJDaVJBclZ0RW9mRERMWXJHMUV6dTR0SG1FY3ZDWGVEZGVOSmctR1pwWXhUOW1LTmNlOXh5UkpUMVVxRkdhVVBYM3pJVHZmNHVwandF?oc=5)** — 100% Fully Funded (Remote / Online Volunteer) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 90/100
   - ይህ የተባበሩት መንግስታት የበጎ ፈቃድ ፕሮግራም ሲሆን ሙሉ በሙሉ በኦንላይን የሚከናወን እና ምንም አይነት ወጪ የማይጠይቅ የህግ እና አስተዳደራዊ ድጋፍ ስራ ነው።
+- **[Research Volunteer at The Research Circle](https://au.linkedin.com/jobs/view/research-volunteer-at-the-research-circle-4503386520)** — 100% Free Remote Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 90/100
+  - ይህ ከኢትዮጵያ ሆኖ በኦንላይን መስራት የሚቻል የምርምር ሰኞች (volunteer) እድል ሲሆን፣ ምንም ወጪ አይጠይቅም።
 - **[UN Online Volunteering - United Nations Volunteers](https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LQnpfV1JxNlgyMUpweFZJSFdTZEsyVk9KVXlCWXNUdzY4MTJwN0JkSFBSRm5lT1Z4ME9zMUZqUUNOZDM3bzNfQjRoTlNRRlJ0d01rQ3Rn?oc=5)** — 100% Free Remote Volunteering (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Grant / Summit) | ነጥብ፦ 90/100
   - ይህ የUN የመስመር ላይ የበጎ ፈቃድ መርሃ ግብር ከኢትዮጵያ ሆነው በነጻ የሚሰሩበት እና ምንም ወጪ የማይጠይቅ እድል ነው።
 - **[Volunteer Management, Recruitment and Institutional Systems Development - UNV](https://news.google.com/rss/articles/CBMiX0FVX3lxTE1xb2pzMFZxYzVRWEhXanlsaTFMTDV2MXVaeG5NempITldiZVRCNlhWZ3lnemlveDNXaGlVRmh1R1M4Y3RZQURqVnpQckNja1Y3ak1wQjdkZjdzZ3Yya0hR?oc=5)** — 100% Free Remote / UN Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Grant / Summit) | ነጥብ፦ 90/100
   - ይህ የዩናይትድ ናቸንስ ቮለንተርስ (UNV) የክንውን እና የስርዓት ልማት እድል ሲሆን፣ ከቤት ሆነው በኦንላይ የሚሰራ እና ምንም ወጪ የማይጠይቅ ነው።
 - **[Volunteer Social Media Manager at Talkmind](https://uk.linkedin.com/jobs/view/volunteer-social-media-manager-at-talkmind-4502734953)** — 100% Free Remote Volunteer (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 90/100
   - ይህ የኦንላይን የጎንዮሽ ስራ ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆነው መስራት የሚችሉት ሲሆን፣ ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
+- **[WEBSITE/SOCIAL MEDIA VOLUNTEER at Volunteer Success](https://ca.linkedin.com/jobs/view/website-social-media-volunteer-at-volunteer-success-4497366486)** — 100% Free Remote Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 90/100
+  - ይህ የኦንላይን በጎ ፈቃድ እድል ሙሉ በሙሉ ከኢትዮጵያ በነጻ ሊሰራ የሚችል ሲሆን ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[AEIP Citizen Advisory Committee Membership](https://openopportunities.org/opportunities/aeip-citizen-advisory-committee-membership/)** — 100% Free / Online Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ ከፈረንሳይ እና አፍሪካ ህብረት ጋር የተያያዘ የክህሎት ማጎልበቻ የበጎ ፈድ እድል ሲሆን ከኢትዮጵያ ሆነው በኦንላይን በመሳተፍ ምንም ዓይነት ወጪ አይጠይቅም።
 - **[Online community moderator at VAST_BC](https://ca.linkedin.com/jobs/view/volunteer-opportunity-online-community-moderator-at-vast-bc-4455627570)** — 100% Free Remote Volunteer | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ ከኢትዮጵያ ሆኖ በኦንላይን መስራት የሚቻል የበጎ ፈቃድ የስራ እድል ሲሆን ምንም አይነት ወጪ አይጠይቅም።
+- **[Scholar Member at Cyber Jurisprudence International Initiative (CyJurII)](https://no.linkedin.com/jobs/view/scholar-member-at-cyber-jurisprudence-international-initiative-cyjurii-4504335323)** — 100% Free Remote Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
+  - ይህ ከክፍያ ነጻ የሆነ የኦንላይን የበጎ አድራጎት የምርምር እድል ሲሆን ከኢትዮጵያ ሆነው መሳተፍ ይችላሉ።
 - **[United Nations Online Volunteering Service](https://news.google.com/rss/articles/CBMiYkFVX3lxTE13S1BKWS1lak01SVJlZjc0eTR1eUhfWjBZYkt6Q2RtLXdxbUd2QjNaOFZkUWxUV21DNlNFSlZCMVlfUVVzOWJtcmhoNUlwZFZoaUpIYlZraXNLal9CT2R0c2Vn?oc=5)** — 100% Free Remote Volunteering ($0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Grant / Summit) | ነጥብ፦ 85/100
   - ይህ የUN የመስመር ላይ በጎ ፈቃድ አገልግሎት ከቤትዎ ሆነው ያለ ምንም ወጪ በዲጂታል ስራዎች ላይ እንዲሳተፉ ያስችልዎታል። ምንም አይነት የትራንስፖርት ወይም የገንዘብ ወጪ አይጠይቅም።
 
-## Tutoring — የማስጠናት ስራ (10)
+## Tutoring — የማስጠናት ስራ (12)
 
 - **[Abi Tutor Home to Home Tutors](https://t.me/arifjobs/1881)** — Paid Hourly (0 Cost to Apply) | የመዝጊያ ቀን፦ 2027-01-22 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 92/100
   - አቢ ቱተር ለአዲስ አበባ ዩንቨርሲቲ ተማሪዎች የቤት ውስጥ የማስተማር ስራ ዕድል አቅርቧል። ይህ ስራ ሙሉ በሙሉ ነፃ ሲሆን ተጨማሪ ገቢ ለማግኘት ያስችለዋል።
@@ -108,10 +114,14 @@
   - አዲስ አበባ ውስጥ በግል ትምህርት ማስተማር ለሚፈልጉ ክፍት የስራ መደብ ሲሆን፣ ምንም ወጪ የማይጠይቅ እና በጊዜ ሰሌዳዎ የሚመች ነው።
 - **[Afriwork (Freelance Ethiopia) - Private Tutoring & Remote Jobs](https://news.google.com/rss/articles/CBMiV0FVX3lxTE1oaUlxQkNUbUMzMWZhdlEyZl91bkxUbnVLSFk2U1BGbURBT0VvSnczLU83LVhfU0h3aEtVNThqekdqaDNuNUpuNzdiLWtiaVVHVndwTGtyZw?oc=5)** — Paid Freelance / Tutoring (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Tutoring) | ነጥብ፦ 85/100
   - ይህ መድረክ በአዲስ አበባ ውስጥ በቤት ውስጥ የግል ትምህርት (ማስተማር) እና ሌሎች የክፍያ ስራዎችን ለማግኘት የሚያስችል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
+- **[Afriwork (Freelance Ethiopia) - Telegram Messenger](https://news.google.com/rss/articles/CBMiVkFVX3lxTE9HLUw2SnBkOTVZcGhfTGNoZThuNlhDMkg4bWx6VDhlby0xQnNmSnJWaG1HRHhScWo1VW9MX29aQUtxb3VIZm9ONEhzelVYQ0xUbXdlVWxB?oc=5)** — Paid Local / Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Tutoring) | ነጥብ፦ 85/100
+  - ይህ የቴሌግራም ቻናል በአዲስ አበባ ውስጥ የቤት ውስጥ እና የኦንላይን የ ፊ (ቱቶሪንግ) እንዲሁም የፍሪላንስ ስራዎችን የሚያገኙበት ሲሆን ሙሉ በሙሉ በነጻ የሚሰራ ነው።
 - **[Afriwork (Freelance Ethiopia) Tutoring Gigs](https://news.google.com/rss/articles/CBMiTEFVX3lxTE4wNmJ1dFU5WkYxWDA1UVh4aEcwRFRNS3FCY0J4UEd1ODFidDNkeUJrYTJoNU14Yk1manVETDdIZEtuR2g0QlRIQWNUSzM?oc=5)** — Paid Local Tutoring (0 Cost to Apply) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Tutoring) | ነጥብ፦ 85/100
   - ይህ የቴሌግራም ቻናል በአዲስ አበባ ውስጥ የቤት ውስጥ እና ኦንላይን የማስተማር ስራዎችን በቀላሉ ለማግኘት የሚያስችል ነፃ መድረክ ነው።
 - **[Afriwork Private Tutoring Channel](https://news.google.com/rss/articles/CBMiVkFVX3lxTE9KU2xwaTBUV2c4aW1rVlF5VjFNUFUyNW01eFZZd0J5Z3psNGowdFZCTmRNQXJPODloWUhSaGNiNFplZlFta0ZUUnYwTjRlMUVLQ3hKNFZn?oc=5)** — Paid In-Person/Online Tutoring (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Tutoring) | ነጥብ፦ 85/100
   - ይህ በቴሌግራም የሚገኝ የሥራ ማስታወቂያ ሰሌዳ ሲሆን፤ በአዲስ አበባ ውስጥ የቤት ውስጥ ቱተሪንግ (የግል ትምህርት) እና የክፍለ ጊዜ ሥራዎችን ያለምንም ክፍያ በቀጥታ ለማግኘት ያስችላል።
+- **[Afriwork Private Tutoring Jobs](https://news.google.com/rss/articles/CBMiV0FVX3lxTE1NQml5Sm03cm1BVG1LNE5CcHFVX1Rlb2podXpSX2xBQmJnUDdSOW1ibzdNSTVfM2tCWDEydDlJRTk1ZjRsS1ZLNktseXZVMnFQRXBxMDNtdw?oc=5)** — Paid Tutoring Job (0 Cost to apply) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Tutoring) | ነጥብ፦ 85/100
+  - ይህ የቴሌግራም ቻናል በአዲስ አበባ ውስጥ የቤት ውስጥ እና የኦንላይን የ ፊ (ቱተሪንግ) የሥራ እድሎችን ይሰጣል። ማመልከቻው ሙሉ በሙሉ ነፃ ነው።
 - **[Afriwork Telegram Job Channel (Private Tutoring)](https://news.google.com/rss/articles/CBMiVkFVX3lxTFBueXU4XzRMUzZWb1ZhVmhXUGJiaDFubUFTeHlRZ1RwWGVmb1lFYTZCWHhMUGFMazlaaFRsSXBBV3RoYWt4NkpybkxkZkpKWGlfVThWUXJB?oc=5)** — Paid Local Tutoring (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Tutoring) | ነጥብ፦ 85/100
   - ይህ የቴሌግራም ቻናል በሂሳብ፣ ሳይንስ እና እንግሊዝኛ የቤት ውስጥ እና ኦንላይን የቱቶሪንግ ስራዎችን በነጻ ለማግኘት ያስችላል።
 - **[Online English Teacher at Iginte Tutors](https://et.linkedin.com/jobs/view/online-english-teacher-4502828008)** — Paid Remote / Home Tutoring (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
