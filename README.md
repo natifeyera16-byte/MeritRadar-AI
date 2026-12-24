@@ -3,14 +3,14 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-24 08:56 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `59` (Scholarship: 21 · Volunteer: 16 · Tutoring: 10 · Remote: 12)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-24 10:48 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `60` (Scholarship: 22 · Volunteer: 16 · Tutoring: 10 · Remote: 12)
 - **የሚፈተሹ የTelegram ቻናሎች:** @afriwork, @arifjobs, @josad_software, @aaunetwork, @opportunitydesk, @ethiojobs, @Maroset, @marosetplatform, @etcareersjobs, @afriworket, @scholarshipopportunities, @ethioscholarship, @hahujobs, @geezjobs, @jobsinethiopia, @opportunitiesforafricans, @opportunitiescorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia, @tutorjobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
 ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ እና AI በጥብቅ የሚከለክሉ ዕድሎች በራስ-ሰር ይወገዳሉ።
 
-## Scholarship — ስኮላርሺፕ (21)
+## Scholarship — ስኮላርሺፕ (22)
 
 - **[UNESCO Chair on Health, Race and Human Rights Student Fellowship 2027](https://opportunitiesforyouth.org/2026/12/22/unesco-chair-on-health-race-and-human-rights-student-fellowship-2027-international-research-fellowship-for-undergraduate-graduate-and-professional-students/)** — 100% Free Remote Fellowship (0 Cost) | የመዝጊያ ቀን፦ 2026-12-24 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 95/100
   - ይህ የዩኔስኮ የምርምር fellowship ከቤት ውጭ ሆኖ በኦንላይን የሚሰራ እና ምንም ወጪ የማይጠይቅ እድል ነው።
@@ -24,6 +24,8 @@
   - ይህ ሙሉ በሙሉ በነጻ (በረራ እና መኖሪያን ጨምሮ) አክራ ውስጥ የሚዘጋጅ የስልጠና እና የኢንተርንሺፕ ፕሮግራም ሲሆን ለናቲ ምንም ወጪ አያስወጣም።
 - **[Youth Empowerment Fellowship Türkiye 2027](https://opportunitiescorners.com/yef-turkiye-2027/)** — 100% Fully Funded (Flights, Housing, Meals) | የመዝጊያ ቀን፦ 2027-02-07 | ምንጭ፦ Opportunities Corners | ነጥብ፦ 98/100
   - ይህ ሙሉ በሙሉ በስፖንሰር የተሸፈነ የአራት ቀናት ስብሰባ በኢስታንቡል, ቱርክ የሚካሄድ ሲሆን የጉዞ, የመኝታ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል.
+- **[Global Peace Summit London 2027](https://opportunitiescorners.com/global-peace-summit-london-2027/)** — 100% Fully Funded (Airfare, Accommodation, Meals, Summit Fee) | የመዝጊያ ቀን፦ 2027-02-20 | ምንጭ፦ Opportunities Corners | ነጥብ፦ 95/100
+  - ይህ በለንደን የሚካሄድ ሙሉ በሙሉ የተሸፈነ የአለም አቀፍ ሰላም ጉባኤ ሲሆን የጉዞ፣ የመኝታ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[UNIQLO Global Management Program](https://t.me/youthopportunitieshub/558)** — 100% Fully Funded (Flights, Hotel, Visa, Insurance, Meals) | የመዝጊያ ቀን፦ 2027-02-28 | ምንጭ፦ Telegram @youthopportunitieshub | ነጥብ፦ 98/100
   - ይህ በቶኪዮ, ጃፓን የሚካሄድ የ6 ቀናት ዓለም አቀፍ የንግድ መሪዎች ፕሮግራም ሲሆን የትኬት, የመኖሪያ, የቪዛ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል.
 - **[UNIQLO Global Management Program 2027 in Japan](https://opportunitiesforyouth.org/2026/12/23/uniqlo-global-management-program-2027-in-japan-fully-funded-six-day-leadership-programme-for-undergraduate-and-postgraduate-students-worldwide/)** — 100% Fully Funded (Tuition, Flights, Housing, Stipend) | የመዝጊያ ቀን፦ 2027-02-28 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 95/100
