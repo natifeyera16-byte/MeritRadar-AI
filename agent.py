@@ -60,7 +60,11 @@ def _env_int(name: str, default: int) -> int:
 SEEN_FILE = os.environ.get("SEEN_FILE", "seen.json")
 # Generous caps, tunable from GitHub Actions env vars. The dashboard always
 # shows every stored opportunity, grouped by category — no small display cap.
-MAX_NEW_ALERTS_PER_RUN = _env_int("MAX_NEW_ALERTS_PER_RUN", 60)
+# Telegram alerts are capped so the bot never floods Nati: at most 3 per
+# run and 5 per day (the scout runs twice a day). The dashboard still
+# stores and shows every valid opportunity.
+MAX_NEW_ALERTS_PER_RUN = _env_int("MAX_NEW_ALERTS_PER_RUN", 3)
+MAX_TELEGRAM_ALERTS_PER_DAY = _env_int("MAX_TELEGRAM_ALERTS_PER_DAY", 5)
 MAX_AI_CALLS_PER_RUN = _env_int("MAX_AI_CALLS_PER_RUN", 250)
 MIN_SCORE = _env_int("MIN_SCORE", 60)
 TG_POSTS_PER_CHANNEL = _env_int("TG_POSTS_PER_CHANNEL", 30)
@@ -88,34 +92,50 @@ HTTP_HEADERS = {
 # starting list — the user can add/remove channels from Telegram with
 # /add and /remove, and web/RSS/portal sources below widen coverage further.
 DEFAULT_TG_CHANNELS = [
-    "afriwork",
+    "freelance_ethio",
+    "afriworkamharic",
     "arifjobs",
     "josad_software",
-    "aaunetwork",
     "opportunitydesk",
-    "ethiojobs",
+    "ethiojobsofficial",
     "Maroset",
     "marosetplatform",
     "etcareersjobs",
-    "afriworket",
     "scholarshipopportunities",
-    "ethioscholarship",
     "hahujobs",
-    "geezjobs",
-    "jobsinethiopia",
+    "geezjobs_ethiopia",
     "opportunitiesforafricans",
-    "opportunitiescorners",
+    "opcorners",
     "youthopportunitieshub",
     "scholarshipsforafricans",
     "remotejobsethiopia",
-    "tutorjobsethiopia",
 ]
+
+# Old channel names that were verified on 2026-12-24 to have no readable
+# public preview under that name; map saved copies to the real channel.
+RENAMED_TG_CHANNELS = {
+    "afriwork": "freelance_ethio",
+    "ethiojobs": "ethiojobsofficial",
+    "geezjobs": "geezjobs_ethiopia",
+    "opportunitiescorners": "opcorners",
+}
+
+# Names with no readable public channel (verified 2026-12-24); drop them
+# even if an old seen.json still lists them.
+DEAD_TG_CHANNELS = {
+    "aaunetwork",
+    "ethioscholarship",
+    "afriworket",
+    "jobsinethiopia",
+    "tutorjobsethiopia",
+}
 
 # Channels whose posts are mostly general local jobs: keep only posts that
 # look relevant to Nati, so the AI budget is spent on real candidates.
 BROAD_LOCAL_CHANNELS = {
-    "ethiojobs", "etcareersjobs", "arifjobs", "afriwork", "afriworket",
-    "hahujobs", "geezjobs", "jobsinethiopia", "maroset", "marosetplatform",
+    "ethiojobsofficial", "etcareersjobs", "arifjobs", "freelance_ethio",
+    "afriworkamharic", "hahujobs", "geezjobs_ethiopia", "maroset",
+    "marosetplatform",
 }
 
 
@@ -234,10 +254,19 @@ BODY_BLOCKED_KEYWORDS = [
     "only open to citizens of the united states",
     "must be a us citizen",
     "must be a u.s. citizen",
-    # Gender exclusion (Nati is male)
+    # Gender exclusion (Nati is male; tutoring must be Male or Male/Female)
     "female applicants only",
     "female candidates only",
+    "female only",
+    "females only",
+    "for females only",
+    "gender: female",
+    "sex: female",
     "women only",
+    "ሴት ብቻ",
+    "ሴቶች ብቻ",
+    "ጾታ: ሴት",
+    "ጾታ፡ ሴት",
     # Strict anti-AI / AI-detector / keystroke-tracking traps
     "do not use ai",
     "do not use ai assistance",
@@ -278,7 +307,7 @@ STUDENT_EVAL_PROMPT = """
 You are MeritRadar AI, a broad-coverage, ZERO-OUT-OF-POCKET opportunity scout for Natnael Feyera (Nati):
 - Citizenship & Location: Male Ethiopian citizen living in Addis Ababa, Ethiopia.
 - Financial Constraint (CRITICAL): Nati has $0 budget for applications, visas, flights, relocation, housing, or partial tuition. He MUST NOT pay money out of pocket.
-- Education: 2nd-year undergraduate at Addis Ababa Science and Technology University (AASTU), 3.98/4.00 CGPA. He has completed 1 full year of study.
+- Education: 2nd-year Biotechnology undergraduate student at AASTU (3.98 CGPA). His field is Biotechnology — never describe him as a Computer Science student. He has completed 1 full year of study.
 - Status: Independent solo undergraduate student. No registered company, no startup revenue, no completed Bachelor's degree yet.
 - Skills & Projects: Flutter, Dart, Python, REST APIs, GitHub Actions, MeritRadar AI, private tutoring (Mathematics, Science, English), Amharic/English translation and audio transcription, Red Cross and charity-club leadership.
 
@@ -287,7 +316,7 @@ Today's date (UTC): {today}
 COVERAGE — search broadly, do not restrict by field of study. Use exactly one of these 4 categories:
 1. "Scholarship": fully funded scholarships and fellowships in ANY field (leadership, science, tech, social impact, humanities, health, business, etc.), zero application fee, open to Ethiopians. Undergraduate level is preferred, but approve any programme Nati is actually eligible for (including mixed-level programmes with an undergraduate track, summer schools, exchanges, and youth summits that cover all costs).
 2. "Volunteer": trustworthy volunteer programmes done remotely/online from Ethiopia, or in person with travel, housing, and living costs fully covered.
-3. "Tutoring": private/home tutoring or online tutoring jobs in Addis Ababa (Mathematics, Science, English, or all subjects), including postings from public Telegram channels and Ethiopian job sites.
+3. "Tutoring": private/home tutoring or online tutoring jobs in Addis Ababa (Mathematics, Science, English, or all subjects), including postings from public Telegram channels and Ethiopian job sites. GENDER RULE: keep only tutoring posts that are Male, Male/Female, or do not restrict gender; reject every "Female only" / "ሴት ብቻ" tutoring post.
 4. "Remote": remote freelance, internship, part-time, or junior roles — Flutter/Dart, software, Amharic-English translation, audio transcription, data annotation, online tutoring platforms, hackathons, and other remote work open from Ethiopia.
 
 HARD REJECT ({{"keep": false, "reason": "..."}}) ONLY IF ANY OF THESE APPLY:
@@ -295,7 +324,7 @@ HARD REJECT ({{"keep": false, "reason": "..."}}) ONLY IF ANY OF THESE APPLY:
 2. ETHIOPIA EXCLUDED: Ethiopia / Ethiopian citizens are not eligible, the role requires living in another specific country, or it is female-only.
 3. EXPIRED: the exact deadline is earlier than {today}.
 4. STRICT ANTI-AI BAN: explicitly forbids AI writing/editing/translation assistance, screens answers with AI detectors, records typing/keystrokes, or is SPAR (sparai.org) / MATS (matsprogram.org).
-5. SCAM OR NOT A REAL OPPORTUNITY: asks for payment to apply or get hired, a pure news article, a video, or a generic guide/listicle with no single direct opportunity.
+5. SCAM OR NOT A REAL OPPORTUNITY: asks for payment to apply or get hired, a pure news article, a video, a generic guide/listicle, or a generic channel announcement ("Join channel" / "Subscribe") with no direct application link or contact and no single concrete opportunity.
 6. CLEARLY INELIGIBLE FOR NATI: strictly requires a completed degree, Master's/PhD-only with no undergraduate track, a legally registered company/revenue, or many years of full-time experience. When eligibility is unclear, keep it and score it lower instead of rejecting.
 
 APPROVE ({{"keep": true}}) when the cost to Nati is $0 and he can realistically apply from Ethiopia (or, for tutoring, in Addis Ababa / online).
@@ -319,7 +348,7 @@ RETURN STRICT JSON ONLY:
   "deadline": "YYYY-MM-DD if an exact date is known, otherwise 'Rolling'",
   "eligibility": "1 short English sentence on eligibility",
   "next_step": "1 short concrete English action step",
-  "proposal": "2-3 short, plain, human-sounding English sentences Nati can send when applying directly by email/form. Leave empty for formal scholarship portals."
+  "proposal": "2-3 short, plain, human-sounding English sentences Nati can send when applying directly by email/form. Always describe him exactly as a \"2nd-year Biotechnology undergraduate student at AASTU (3.98 CGPA)\" — never as a Computer Science student. Leave empty for formal scholarship portals."
 }}
 
 OPPORTUNITY DATA:
@@ -540,6 +569,7 @@ def load_state() -> dict:
         "removed_channels": [],
         "last_update_id": 0,
         "reminded": {},
+        "telegram_alerts": {"date": "", "count": 0},
     }
     if not os.path.exists(SEEN_FILE):
         return default
@@ -573,11 +603,18 @@ def load_state() -> dict:
         saved_ch = _as_str_list(data.get("channels") or data.get("telegram_channels"))
         merged, seen_low = [], set()
         for ch in DEFAULT_TG_CHANNELS + saved_ch:
-            low = ch.lstrip("@").strip().lower()
+            clean = ch.lstrip("@").strip()
+            low = clean.lower()
+            if low in DEAD_TG_CHANNELS:
+                continue
+            clean = RENAMED_TG_CHANNELS.get(low, clean)
+            low = clean.lower()
             if low and low not in seen_low:
                 seen_low.add(low)
-                merged.append(ch.lstrip("@").strip())
-        removed_low = {r.lower() for r in removed}
+                merged.append(clean)
+        removed_low = {
+            RENAMED_TG_CHANNELS.get(r.lower(), r).lower() for r in removed
+        }
         default["channels"] = [c for c in merged if c.lower() not in removed_low]
         try:
             default["last_update_id"] = int(data.get("last_update_id") or 0)
@@ -585,6 +622,15 @@ def load_state() -> dict:
             default["last_update_id"] = 0
         reminded = data.get("reminded")
         default["reminded"] = reminded if isinstance(reminded, dict) else {}
+        alerts = data.get("telegram_alerts")
+        if isinstance(alerts, dict):
+            try:
+                default["telegram_alerts"] = {
+                    "date": str(alerts.get("date") or ""),
+                    "count": int(alerts.get("count") or 0),
+                }
+            except (TypeError, ValueError):
+                pass
     except Exception as e:
         print(f"[WARN] Unexpected state shape in {SEEN_FILE}: {e}")
     return default
@@ -693,7 +739,33 @@ def passes_title_prefilter(title: str, url: str = "") -> bool:
     return not any(bad in low_title for bad in TITLE_BLOCKED_KEYWORDS)
 
 
+def is_generic_channel_ad(title: str, body_text: str) -> bool:
+    """Generic 'Join channel' announcements with no way to apply."""
+    text = f"{title} {body_text}".lower()
+    join_phrases = (
+        "join channel", "join our channel", "join our telegram",
+        "join us on telegram", "subscribe to our channel",
+        "subscribe our channel", "follow our channel",
+        "ቻናሉን ይቀላቀሉ", "ቻናላችንን ይቀላቀሉ",
+    )
+    if not any(ph in text for ph in join_phrases):
+        return False
+    apply_signals = (
+        "apply", "application", "deadline", "register", "registration",
+        "send your cv", "send cv", "resume", "contact", "@gmail",
+        "forms.gle", "google.com/forms", "ማመልከት", "ይደውሉ", "ስልክ",
+    )
+    if any(sig in text for sig in apply_signals):
+        return False
+    if re.search(r"(\+251|09\d{8}|07\d{8})", text):
+        return False
+    return True
+
+
 def passes_body_prefilter(title: str, body_text: str) -> bool:
+    if is_generic_channel_ad(title, body_text):
+        print(f"  [BLOCKED generic channel ad] {title[:70]}")
+        return False
     low_body = str(body_text or "").lower()
     if any(dom in low_body for dom in BLOCKED_DOMAINS):
         return False
@@ -702,7 +774,7 @@ def passes_body_prefilter(title: str, body_text: str) -> bool:
 
 def is_relevant_local_post(text: str) -> bool:
     low = str(text or "").lower()
-    if any(b in low for b in ("female applicants only", "female only", "women only")):
+    if any(b in low for b in ("female applicants only", "female only", "females only", "women only", "ሴት ብቻ", "ሴቶች ብቻ")):
         return False
     return any(term in low for term in RELEVANCE_TERMS)
 
@@ -1086,6 +1158,47 @@ def build_gcal_link(title: str, deadline: str, apply_url: str) -> str:
         "details": f"MeritRadar AI Application Link: {apply_url}",
     })
     return f"https://calendar.google.com/calendar/render?{params}"
+
+
+PROFILE_PHRASE = "2nd-year Biotechnology undergraduate student at AASTU (3.98 CGPA)"
+
+
+def fix_profile_text(text: str) -> str:
+    """Drafts must never call Nati a Computer Science student."""
+    if not text:
+        return text
+    patterns = [
+        r"2nd[- ]year computer science (?:undergraduate )?student(?: at AASTU)?(?: \(3\.98(?:/4\.00)? CGPA\))?",
+        r"second[- ]year computer science (?:undergraduate )?student(?: at AASTU)?",
+        r"undergraduate computer science student(?: at AASTU)?",
+        r"computer science undergraduate student(?: at AASTU)?",
+        r"2nd[- ]year software (?:engineering )?student(?: at AASTU)?",
+        r"software engineering student at AASTU",
+    ]
+    out = text
+    for pat in patterns:
+        out = re.sub(pat, PROFILE_PHRASE, out, flags=re.I)
+    return out
+
+
+def telegram_priority(opp: dict) -> float:
+    """Tutoring, software and Amharic transcription jobs go to Telegram
+    first; scholarships/volunteer still rank by score for remaining slots."""
+    score = float(opp.get("score") or 0)
+    cat = str(opp.get("category") or "")
+    text = f"{opp.get('title', '')} {opp.get('eligibility', '')}".lower()
+    if cat == "Tutoring":
+        return score + 15
+    if cat == "Remote" and any(
+        k in text
+        for k in (
+            "flutter", "dart", "python", "software", "mobile", "web",
+            "developer", "transcri", "annotation", "translation",
+            "translator", "amharic", "audio",
+        )
+    ):
+        return score + 15
+    return score
 
 
 def send_opportunity_card(opp: dict) -> None:
@@ -1536,6 +1649,7 @@ def main() -> None:
     state = load_state()
     sent_count = 0
     ai_calls = 0
+    new_opportunities = []
 
     try:
         try:
@@ -1574,9 +1688,9 @@ def main() -> None:
         }
 
         for item in candidates:
-            if sent_count >= MAX_NEW_ALERTS_PER_RUN or ai_calls >= MAX_AI_CALLS_PER_RUN:
+            if ai_calls >= MAX_AI_CALLS_PER_RUN:
                 print(
-                    f"[INFO] Run cap reached (sent={sent_count}, ai_calls={ai_calls}); "
+                    f"[INFO] AI call cap reached (ai_calls={ai_calls}); "
                     "remaining candidates will be checked on the next run."
                 )
                 break
@@ -1664,7 +1778,7 @@ def main() -> None:
                     or "Open to applicants from Ethiopia.",
                     "next_step": clean_amharic_text(result.get("next_step"))
                     or "Open the link and review the requirements.",
-                    "proposal": clean_amharic_text(result.get("proposal")),
+                    "proposal": fix_profile_text(clean_amharic_text(result.get("proposal"))),
                     "added_at": datetime.datetime.now(
                         datetime.timezone.utc
                     ).strftime("%Y-%m-%d"),
@@ -1675,15 +1789,45 @@ def main() -> None:
                     continue
 
                 state["opportunities"].append(opp)
+                new_opportunities.append(opp)
                 if norm_final:
                     seen_titles.add(norm_final)
-                send_opportunity_card(opp)
-                sent_count += 1
-                print(f"  [SENT ✅ {score}/100 {opp['category']}] {opp['title']}")
-                time.sleep(1.5)
+                print(f"  [STORED ✅ {score}/100 {opp['category']}] {opp['title']}")
+                time.sleep(1.0)
             except Exception as e:
                 print(f"[WARN] Candidate processing error, continuing: {e}")
                 continue
+        # Telegram: only the most suitable few, never more than the daily
+        # cap. Everything else stays on the dashboard (index.html).
+        try:
+            today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+            alerts = state.get("telegram_alerts") or {"date": "", "count": 0}
+            if alerts.get("date") != today:
+                alerts = {"date": today, "count": 0}
+            remaining_today = max(
+                0, MAX_TELEGRAM_ALERTS_PER_DAY - int(alerts.get("count") or 0)
+            )
+            allowance = min(MAX_NEW_ALERTS_PER_RUN, remaining_today)
+            ranked = sorted(
+                new_opportunities,
+                key=lambda o: (
+                    -telegram_priority(o),
+                    str(o.get("deadline") or "9999-12-31"),
+                ),
+            )
+            for opp in ranked[:allowance]:
+                send_opportunity_card(opp)
+                sent_count += 1
+                time.sleep(1.5)
+            alerts["count"] = int(alerts.get("count") or 0) + sent_count
+            state["telegram_alerts"] = alerts
+            print(
+                f"📨 Telegram alerts sent: {sent_count} "
+                f"(today total {alerts['count']}/{MAX_TELEGRAM_ALERTS_PER_DAY}); "
+                f"{len(new_opportunities)} new opportunities stored on dashboard."
+            )
+        except Exception as e:
+            print(f"[WARN] Telegram alert step failed, continuing: {e}")
     except Exception as e:
         print(f"[ERROR] Unexpected error in main loop: {e}")
     finally:
