@@ -2,7 +2,7 @@ name: MeritRadar AI Autonomous Scout
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "0 6,16 * * *"
   workflow_dispatch:
 
 concurrency:
