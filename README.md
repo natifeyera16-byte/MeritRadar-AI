@@ -3,17 +3,15 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-24 18:21 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `81` (Scholarship: 28 · Volunteer: 24 · Tutoring: 13 · Remote: 16)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-25 07:03 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `81` (Scholarship: 29 · Volunteer: 23 · Tutoring: 13 · Remote: 16)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
 ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ እና AI በጥብቅ የሚከለክሉ ዕድሎች በራስ-ሰር ይወገዳሉ።
 
-## Scholarship — ስኮላርሺፕ (28)
+## Scholarship — ስኮላርሺፕ (29)
 
-- **[UNESCO Chair on Health, Race and Human Rights Student Fellowship 2027](https://opportunitiesforyouth.org/2026/12/22/unesco-chair-on-health-race-and-human-rights-student-fellowship-2027-international-research-fellowship-for-undergraduate-graduate-and-professional-students/)** — 100% Free Remote Fellowship (0 Cost) | የመዝጊያ ቀን፦ 2026-12-24 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 95/100
-  - ይህ የዩኔስኮ የምርምር fellowship ከቤት ውጭ ሆኖ በኦንላይን የሚሰራ እና ምንም ወጪ የማይጠይቅ እድል ነው።
 - **[6 Weeks Summer Internship 2027 in Japan (UTRIP)](https://t.me/opcorners/7349)** — 100% Fully Funded (Airfare, Accommodation, Meals, Stipend) | የመዝጊያ ቀን፦ 2026-12-25 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
 - **[European Youth Assembly 2027 in the Netherlands](https://t.me/opcorners/7359)** — 100% Fully Funded (Airfare, Meals, Accommodation, Visa Support) | የመዝጊያ ቀን፦ 2026-12-25 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በኔዘርላንድስ የሚዘጋጅ ሙሉ በሙሉ የኮስት ሽፋን ያለው የአውሮፓ ወጣቶች ጉባኤ ነው። የትኬት፣ የቪዛ፣ የመኖሪያ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል።
@@ -29,6 +27,10 @@
   - ይህ የሁለት ወር የበጋ የኢንተርንሺፕ መርሃ ግብር የአየር ትኬት፣ ወርሃዊ አበል እና ነጻ መኖሪያ ቤትን ጨምሮ ሙሉ በሙሉ የሚሸፈን ሲሆን ምንም ወጪ አይጠይቅም።
 - **[ACEP Next Generation Resource Governance Leaders Program Cohort 12](https://www.opportunitiesforafricans.com/the-africa-centre-for-energy-policy-acep-next-generation-resource-governance-leaders-program-cohort-12/)** — 100% Fully Funded (Flights, Housing, Stipend) | የመዝጊያ ቀን፦ 2027-01-18 | ምንጭ፦ Opportunities For Africans | ነጥብ፦ 90/100
   - ይህ ሙሉ በሙሉ በነጻ (በረራ እና መኖሪያን ጨምሮ) አክራ ውስጥ የሚዘጋጅ የስልጠና እና የኢንተርንሺፕ ፕሮግራም ሲሆን ለናቲ ምንም ወጪ አያስወጣም።
+- **[Global Investigative Journalism Conference 2027 (Fully Funded)](https://t.me/opcorners/7345)** — 100% Fully Funded (Return Airfare, Accommodation, Meals, Airport Transfer) | የመዝጊያ ቀን፦ 2027-01-21 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 95/100
+  - ይህ በኔዘርላንድስ የሚካሄድ ሙሉ በሙሉ በገንዘብ የተደገፈ አለም አቀፍ የኮንፈረንስ እድል ሲሆን የጉዞ, የመኖሪያ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል, ምንም የመመዝገቢያ ክፍያ የለውም.
+- **[BlueDot Impact Deep Field Fellowship 2027](https://opportunitydesk.org/2026/12/25/bluedot-impact-deep-field-fellowship-2027/)** — 100% Fully Funded (Flights, Housing, Food, Visa, $10,000 Stipend) | የመዝጊያ ቀን፦ 2027-01-24 | ምንጭ፦ Opportunity Desk | ነጥብ፦ 98/100
+  - ይህ በሳን ፍራንሲስኮ የሚደረግ ሙሉ በሙሉ የሚሸፈን የትምህርት እና የምርምር ዕድል ሲሆን የትራንስፖርት፣ የመኖሪያ እና የ10,000 ዶላር አበልን ጨምሮ ሙሉ በሙሉ በነጻ ይሰጣል።
 - **[Youth Empowerment Fellowship Türkiye 2027](https://opportunitiescorners.com/yef-turkiye-2027/)** — 100% Fully Funded (Flights, Housing, Meals) | የመዝጊያ ቀን፦ 2027-02-07 | ምንጭ፦ Opportunities Corners | ነጥብ፦ 98/100
   - ይህ ሙሉ በሙሉ በስፖንሰር የተሸፈነ የአራት ቀናት ስብሰባ በኢስታንቡል, ቱርክ የሚካሄድ ሲሆን የጉዞ, የመኝታ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል.
 - **[8-Day HLF International Forum 2027 in Germany](https://t.me/opcorners/7343)** — 100% Fully Funded (Airfare, Meals, Accommodation, Visa, Stipend, Insurance) | የመዝጊያ ቀን፦ 2027-02-11 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 95/100
@@ -68,10 +70,8 @@
 - **[Global Youth Biodiversity Network](https://openopportunities.org/opportunities/global-youth-biodiversity-network/)** — 100% Free / Fully Covered Network Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ የአካባቢ ጥበቃ እና ሉዓላዊ ወጣቶች ንቅናቄ ሲሆን ምንም አይነት ወጪ ሳይጠይቅ በአለም አቀፍ ደረጃ በጎ ፈቃደኛ በመሆን እንዲሳተፉ ያስችላል።
 
-## Volunteer — የበጎ ፈቃድ (24)
+## Volunteer — የበጎ ፈቃድ (23)
 
-- **[MESOB Center Customer Service Volunteer Opportunity](https://t.me/etcareersjobs/3717)** — Free Local Volunteer Opportunity (0 Cost) | የመዝጊያ ቀን፦ 2026-12-24 | ምንጭ፦ Telegram @etcareersjobs | ነጥብ፦ 85/100
-  - የMESOB ሴንተር በአዲስ አበባ ለሚገኙ ወጣቶች ያዘጋጀው የፈቃደኝነት የሥራ ዕድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
 - **[International Volunteer Fellowship Azerbaijan 2027](https://t.me/opcorners/7351)** — 100% Fully Funded (Airfare, Accommodation, Meals) | የመዝጊያ ቀን፦ 2027-03-01 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 95/100
   - ይህ የፈቃደኝነት ፕሮግራም የአውሮፕላን ትኬት፣ መኖሪያ እና ምግብ ሙሉ በሙሉ የሚሸፍን ሲሆን፣ ምንም ወጪ አይጠይቅም።
 - **[African Union Youth Volunteer Corps (AU-YVC)](https://news.google.com/rss/articles/CBMigAJBVV95cUxOMVhub3p4azRGSGMtOEJvTE04Q19hUnZhMUlvdEJtbVdCcklTMFBzUFlMRnJwa3pvTmU3ZDNoSGtkbFFqdE52TVY0cjVCLVRCQ1lRUHBtNmFVQVJFNjkzel9NTVJRdlJIVU04eHFNdUJwSno1enFBMzlILWRoUVZjNXV2UE8wXzdEQlRTS2xELUJNdlZnOHVLanVtMjFyVEk2TER2bzBZWHlLVGJ0WGgyNEd5SnRtbEphc3J1SFZxeThEZjN3YXNzaDNWUzFVNWlWb1YyS3JYTGtaWWVxRUxHMUdVVjVQeW1aUzduUmVhUjlveUFLQzJDb2dpUXFnVWx3?oc=5)** — 100% Fully Funded (Flights, Housing, Insurance, Stipend) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Scholarship) | ነጥብ፦ 95/100
