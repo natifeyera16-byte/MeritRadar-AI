@@ -3,8 +3,8 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-26 06:54 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `89` (Scholarship: 27 · Volunteer: 25 · Tutoring: 15 · Remote: 22)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-26 16:37 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `92` (Scholarship: 27 · Volunteer: 26 · Tutoring: 16 · Remote: 23)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
@@ -67,7 +67,7 @@
 - **[Global Youth Biodiversity Network](https://openopportunities.org/opportunities/global-youth-biodiversity-network/)** — 100% Free / Fully Covered Network Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ የአካባቢ ጥበቃ እና ሉዓላዊ ወጣቶች ንቅናቄ ሲሆን ምንም አይነት ወጪ ሳይጠይቅ በአለም አቀፍ ደረጃ በጎ ፈቃደኛ በመሆን እንዲሳተፉ ያስችላል።
 
-## Volunteer — የበጎ ፈቃድ (25)
+## Volunteer — የበጎ ፈቃድ (26)
 
 - **[International Volunteer Fellowship Azerbaijan 2027](https://t.me/opcorners/7351)** — 100% Fully Funded (Airfare, Accommodation, Meals) | የመዝጊያ ቀን፦ 2027-03-01 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 95/100
   - ይህ የፈቃደኝነት ፕሮግራም የአውሮፕላን ትኬት፣ መኖሪያ እና ምግብ ሙሉ በሙሉ የሚሸፍን ሲሆን፣ ምንም ወጪ አይጠይቅም።
@@ -109,6 +109,8 @@
   - ይህ የኦንላይን በጎ ፈቃድ እድል ሙሉ በሙሉ ከኢትዮጵያ በነጻ ሊሰራ የሚችል ሲሆን ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[AEIP Citizen Advisory Committee Membership](https://openopportunities.org/opportunities/aeip-citizen-advisory-committee-membership/)** — 100% Free / Online Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ ከፈረንሳይ እና አፍሪካ ህብረት ጋር የተያያዘ የክህሎት ማጎልበቻ የበጎ ፈድ እድል ሲሆን ከኢትዮጵያ ሆነው በኦንላይን በመሳተፍ ምንም ዓይነት ወጪ አይጠይቅም።
+- **[Digital Marketing and Strategy (Volunteer) at RoyalHacks](https://dk.linkedin.com/jobs/view/digital-marketing-and-strategy-volunteer-at-royalhacks-4496047010)** — 100% Free Remote Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
+  - ይህ የዲጂታል ማርኬቲንግ እና ስትራቴጂ የበጎ ፈድ ስራ ሙሉ በሙሉ በኦንላይን የሚከናወን ሲሆን, ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[Online community moderator at VAST_BC](https://ca.linkedin.com/jobs/view/volunteer-opportunity-online-community-moderator-at-vast-bc-4455627570)** — 100% Free Remote Volunteer | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ ከኢትዮጵያ ሆኖ በኦንላይን መስራት የሚቻል የበጎ ፈቃድ የስራ እድል ሲሆን ምንም አይነት ወጪ አይጠይቅም።
 - **[Reddit Community Volunteer at The Motherless Mothers](https://www.linkedin.com/jobs/view/reddit-community-volunteer-at-the-motherless-mothers-4442820154)** — 100% Free Remote Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
@@ -120,12 +122,14 @@
 - **[Volunteer Mentor at Beyond](https://et.linkedin.com/jobs/view/volunteer-mentor-at-beyond-4506342624)** — 100% Free / Online Volunteer | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በባዮንድ ድርጅት ውስጥ የሚሰጥ የበጎ ፈቃድ አማካሪ (Mentor) ስራ ሲሆን፣ ሙሉ በሙሉ በኦንላይን የሚከናወንና ምንም ዓይነት ወጪ የማይጠይቅ ዕድል ነው።
 
-## Tutoring — የማስጠናት ስራ (15)
+## Tutoring — የማስጠናት ስራ (16)
 
 - **[Home-to-Home Tutor at Fidel Tutorial](https://t.me/hahujobs/166376)** — Paid Tutoring (0 Cost to apply) | የመዝጊያ ቀን፦ 2026-12-29 | ምንጭ፦ Telegram @hahujobs | ነጥብ፦ 92/100
   - ይህ የቤት ውስጥ ቱቶሪንግ ስራ ሙሉ በሙሉ በነጻ የምናመለክትበት እና ዜሮ ወጪ የሚጠይቅ ነው። በሂሳብ እና ሳይንስ ያለዎትን እውቀት በመጠቀም ተጨማሪ ገቢ ማግኘት ይችላሉ።
 - **[Online Tutor at Fidel Tutorial](https://t.me/hahujobs/166377)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2026-12-29 | ምንጭ፦ Telegram @hahujobs | ነጥብ፦ 92/100
   - ይህ የኦንላይን አስተማሪነት የሥራ ዕድል በቤት ሆኖ ለማስተማር የሚያስችል ሲሆን ምንም ዓይነት ወጪ አይጠይቅም።
+- **[Part-Time Academic Tutor](https://t.me/freelance_ethio/110057)** — Paid Hourly (0 Cost to apply) | የመዝጊያ ቀን፦ 2027-01-09 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 90/100
+  - ይህ በ Addis Ababa ውስጥ ለሚገኙ ከ1ኛ እስከ 12ኛ ክፍል ተማሪዎች የሚሰጥ የክፍል ጊዜ የማስተማር ስራ ሲሆን፣ ምንም ወጪ የማይጠይቅ እና ሙሉ በሙሉ በነጻ የምታመለክቱት ነው።
 - **[Abi Tutor Home to Home Tutors](https://t.me/arifjobs/1881)** — Paid Hourly (0 Cost to Apply) | የመዝጊያ ቀን፦ 2027-01-22 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 92/100
   - አቢ ቱተር ለአዲስ አበባ ዩንቨርሲቲ ተማሪዎች የቤት ውስጥ የማስተማር ስራ ዕድል አቅርቧል። ይህ ስራ ሙሉ በሙሉ ነፃ ሲሆን ተጨማሪ ገቢ ለማግኘት ያስችለዋል።
 - **[Afriwork (Freelance Ethiopia) - Private Tutoring Openings](https://news.google.com/rss/articles/CBMiVEFVX3lxTFB4QzZPc0x3ZV9vQWZnc3oxLWx1aHM0NmFFMmt1U3FWUGZjV3RjREd1QW9uWEprcGQwMWVEOWNqZG83OXJXNkVUWVVRelU4MEpick1VUQ?oc=5)** — Paid Tutoring (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Tutoring) | ነጥብ፦ 90/100
@@ -153,7 +157,7 @@
 - **[Tutor at Allegiance Global](https://et.linkedin.com/jobs/view/tutor-at-allegiance-global-4505144648)** — Paid Tutor Job (0 Cost to Apply) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በኣዲስ አበባ የሚገኝ የቱቶሪንግ የስራ እድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
 
-## Remote — የርቀት ስራ (22)
+## Remote — የርቀት ስራ (23)
 
 - **[3 Months RC Trust Internship 2027 in Germany](https://t.me/opcorners/7360)** — 100% Fully Funded (Airfare, Accommodation, Living Expenses) | የመዝጊያ ቀን፦ 2026-12-31 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በጀርመን ሀገር የሚዘጋጅ የሶስት ወር ሙሉ የገንዘብ ድጋፍ ያለው የኢንተርንሺፕ ፕሮግራም ሲሆን፣ የጉዞ፣ የመኖሪያ እና የኑሮ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ማመልከቻው ሙሉ በሙሉ ነፃ ነው።
@@ -165,6 +169,8 @@
   - ይህ በስዊዘርላንድ የሚዘጋጅ ሙሉ በሙሉ የፈንድ ድጋፍ የሚደረግለት የኢንተርንሺፕ እድል ሲሆን የትራንስፖርት፣ የመኖሪያ እና ወርሃዊ አበል ክፍያዎችን ሙሉ በሙሉ ይሸፍናል።
 - **[Sales Representative (Tele-Mart App)](https://t.me/freelance_ethio/109998)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-08 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 85/100
   - ይህ የቴሌ-ማርት አፕሊኬሽን የሽያጭ ተወካይ የስራ እድል ሙሉ በሙሉ ከቤት ሆነው የሚሰሩበት እና ምንም አይነት ወጪ የማይጠይቅ ክፍያ ያለው ስራ ነው።
+- **[AI Engineer (Contractual) at New Tech Trading PLC](https://t.me/freelance_ethio/110050)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-09 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 90/100
+  - ይህ ከኢትዮጵያ ሆነው በሩቅ (Remote) የሚሠሩት የAI ኢንጂነር የሥራ ዕድል ሲሆን፣ ክፍያው በወር የሚከፈልና ምንም ወጪ የማይጠይቅ ነው።
 - **[UWC Building a Sustainable Future Online Course Facilitator](https://t.me/arifjobs/1842)** — Paid 100% Remote (0 Cost) with €200 Compensation | የመዝጊያ ቀን፦ 2027-01-15 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 95/100
   - የዩናይትድ ዎርልድ ኮሌጅስ (UWC) የመስመር ላይ ኮርስ ፋሲሊቴተር በመሆን €200 ማካካሻ ማግኘት የሚችሉበት ሙሉ በሙሉ በኦንላይን የሚሰጥ ስራ ነው። ምንም ወጪ አይጠይቅም።
 - **[Hospital Partnerships Alliance Global Innovation Challenge 2027](https://opportunitydesk.org/2026/12/25/hospital-partnerships-alliance-global-innovation-challenge-2027/)** — Free to apply, seed funding for winning projects | የመዝጊያ ቀን፦ 2027-01-17 | ምንጭ፦ Opportunity Desk | ነጥብ፦ 90/100
