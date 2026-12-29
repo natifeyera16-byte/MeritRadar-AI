@@ -3,14 +3,14 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-29 00:41 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `122` (Scholarship: 34 · Volunteer: 34 · Tutoring: 17 · Remote: 37)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-29 14:58 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `123` (Scholarship: 35 · Volunteer: 34 · Tutoring: 17 · Remote: 37)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
 ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ እና AI በጥብቅ የሚከለክሉ ዕድሎች በራስ-ሰር ይወገዳሉ።
 
-## Scholarship — ስኮላርሺፕ (34)
+## Scholarship — ስኮላርሺፕ (35)
 
 - **[19th APNG Camp 2027 in Malaysia (Fully Funded)](https://opportunitiescorners.com/19th-apng-camp-2027-in-malaysia/)** — 100% Fully Funded (Flights, Housing, Meals, Registration) | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Opportunities Corners | ነጥብ፦ 98/100
   - ይህ በሌላው ዓለም በወጣቶች መካከል የሚዘጋጅ ሙሉ በሙሉ በነጻ የሚሸፈን የአጭር ጊዜ የቴክኖሎጂ ካምፕ ሲሆን የጉዞ፣ የመኝታ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል።
@@ -54,6 +54,8 @@
   - ይህ የወጣት መሪዎች fellowship ሙሉ በሙሉ ወጪውን የሚሸፈን ሲሆን ወደ ኒውዮርክ በመጓዝ በህብረተሰብ ልማት ላይ እንዲሳተፉ ያስችላል። ምንም ዓይነት የገንዘብ ወጪ አይጠይቅም።
 - **[3-Day APNG Camp 2027 in Malaysia](https://t.me/opcorners/7350)** — 100% Fully Funded (Airfare, Accommodation, Meals, Local Transport, No Application Fee) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 95/100
   - ይህ ሙሉ በሙሉ በነጻ የሚሸፈን የባህር ማዶ መርሃ ግብር ሲሆን የትራንስፖርት፣ መኝታ እና የምግብ ወጪዎችን ይሸፍናል፤ ምንም ክፍያ የለውም።
+- **[5-Day HIV Science Geneva 2027 Conference in Switzerland](https://t.me/opcorners/7366)** — 100% Fully Funded (Airfare, Stipend, Meals, Accommodation, No Application Fee) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 95/100
+  - ይህ የስዊዘርላንድ ጉባኤ ሙሉ በሙሉ በስኮላርሺፕ የሚሸፈን ሲሆን የጉዞ፣ የመኝታ እና የዕለት ወጪዎችን ያካትታል፤ ምንም የክፍያ ወጪ የለውም።
 - **[6-Day Japan Spring Culture Camp 2027](https://t.me/opcorners/7364)** — 100% Fully Funded (Airfare, Meals, Accommodation, Visa Fees, Local Transport) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 95/100
   - ይህ ሙሉ በሙሉ በነጻ የጉዞ፣ የመኝታ እና የምግብ ወጪዎችን የሚሸፈን የጃፓን የባህል ካምፕ እድል ነው። ምንም ክፍያ አይጠይቅም።
 - **[Aspire Leaders Program 2026 (Cohort 4)](https://news.google.com/rss/articles/CBMiygFBVV95cUxOWUI3bnJVMU9BTXNZYzItVlliX2lZSUdKcHdSN3k5VFpVSVVERm8xOEdqbFdQa2ozaXFwaUM2Y1FpcWU2NEJEY3JhQy0tVExDZmxCZjZURjNoQ0lXUWhvTzlXZkhXZTViRzFMV29qYVRvaFZ1VTdTLWVxUDJ5eFVHeGM5TWc2RlR1d3dhc210ZnJMeV83Y3h4RjctZlY0dDYtNWQ3WWhSSlhiN3RjUE5QNXJYQlMyREZMNTNiM1pCOGxDRkFRZncyaEpB?oc=5)** — 100% Fully Funded (Zero Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Scholarship) | ነጥብ፦ 95/100
