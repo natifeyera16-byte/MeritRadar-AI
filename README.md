@@ -3,8 +3,8 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-28 16:10 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `115` (Scholarship: 34 · Volunteer: 33 · Tutoring: 17 · Remote: 31)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-29 00:41 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `122` (Scholarship: 34 · Volunteer: 34 · Tutoring: 17 · Remote: 37)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
@@ -81,7 +81,7 @@
 - **[Global Youth Biodiversity Network](https://openopportunities.org/opportunities/global-youth-biodiversity-network/)** — 100% Free / Fully Covered Network Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ የአካባቢ ጥበቃ እና ሉዓላዊ ወጣቶች ንቅናቄ ሲሆን ምንም አይነት ወጪ ሳይጠይቅ በአለም አቀፍ ደረጃ በጎ ፈቃደኛ በመሆን እንዲሳተፉ ያስችላል።
 
-## Volunteer — የበጎ ፈቃድ (33)
+## Volunteer — የበጎ ፈቃድ (34)
 
 - **[National Volunteer – Peacebuilding & DRR Advisor](https://t.me/geezjobs_ethiopia/26827)** — 100% Fully Funded (Volunteering with Local Support/Allowance) | የመዝጊያ ቀን፦ 2027-01-11 | ምንጭ፦ Telegram @geezjobs_ethiopia | ነጥብ፦ 85/100
   - ይህ በቪኤስኦ (VSO) ድርጅት በአዲስ አበባ የሚዘጋጅ ብሄራዊ የበጎ አድራጎት የስራ እድል ሲሆን ወጪው ሙሉ በሙሉ የተሸፈነ ነው።
@@ -107,6 +107,8 @@
   - ይህ የኢንተርኔት ፕሮግራም ክፍት ምንጭ (Open Source) አርቴፊሻል ኢንተለጀንስ ቴክኖሎጂዎችን እንድታስተዋውቅ እድል ይሰጥሃል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[African Creative Leadership Programme 2027](https://news.google.com/rss/articles/CBMidEFVX3lxTE1BeFRIMlhyYnV0ZDJKM1pNTFRxRUk0N3c2QnY2WjlpcEV3bVFlQUY0Skw2aUZmSnB0MkNiY3RjMGc5OWotSThFVEZyQ1VzS3dGU3pfZEpGM1JxYV9adGM1NHkyX1BlUFRQcXJPQzNoTUx6cjVZ?oc=5)** — 100% Fully Funded (Online, Zero Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 90/100
   - ይህ ሙሉ በሙሉ በነጻ በመስመር ላይ የሚሰጥ የአፍሪካ የፈጠራ መሪዎች ስልጠና ፕሮግራም ሲሆን ምንም አይነት ክፍያ አያስከፍልም።
+- **[Create Digital Content for UN Women Kazakhstan's Advocacy Work](https://news.google.com/rss/articles/CBMiX0FVX3lxTE9saWJzMzJ2a1NuUkZxVmVzM0d6M0UyNjRRd0RlUnZoVXVqZ2Y4OXVEUjMyMGhyLVlUSDdYUVRzOVFycW1RQUNuYS1QYmk1eHppbEN5UkpwZlZubldRbWhv?oc=5)** — 100% Fully Funded (Remote Volunteer, 0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 90/100
+  - ይህ ከዩናይትድ ኬንያ እና ካዛክስታን የሴቶች ድርጅት ጋር በርቀት የሚሰራ የበጎ አድራጎት ስራ ሲሆን ሙሉ በሙሉ በነጻ እና ያንዳች ወጪ ከኢትዮጵያ ሆነው መስራት የሚችሉት ዕድል ነው።
 - **[Digital Platform and Engagement Associate - United Nations Volunteers](https://news.google.com/rss/articles/CBMiX0FVX3lxTE9seGVTQXotcjgwOHJpRnp3bEdzWUwyWFlYQWdfaHhicjZlSVUxeDkyT3ZlVktQT3gzZ2toWF9ZN3U3M2N2SldTVEdkbTlHaXdaQk9GNS1jdDV2QzVpMVhB?oc=5)** — 100% Fully Funded Remote Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 90/100
   - ይህ የተባበሩት መንግስታት የጎንዮሽ የ ፕሮግራም ሲሆን ሙሉ በሙሉ በነጻ በመስመር ላይ የሚሰራ እና ከክፍያ ነጻ የሆነ እድል ነው።
 - **[Digital Volunteer: Website & Resource Directory at The Motherless Mothers](https://in.linkedin.com/jobs/view/digital-volunteer-website-resource-directory-at-the-motherless-mothers-4442804218)** — 100% Free Remote Volunteer | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 90/100
@@ -187,16 +189,26 @@
 - **[Tutor at Allegiance Global](https://et.linkedin.com/jobs/view/tutor-at-allegiance-global-4505144648)** — Paid Tutor Job (0 Cost to Apply) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በኣዲስ አበባ የሚገኝ የቱቶሪንግ የስራ እድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
 
-## Remote — የርቀት ስራ (31)
+## Remote — የርቀት ስራ (37)
 
 - **[3 Months RC Trust Internship 2027 in Germany](https://t.me/opcorners/7360)** — 100% Fully Funded (Airfare, Accommodation, Living Expenses) | የመዝጊያ ቀን፦ 2026-12-31 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በጀርመን ሀገር የሚዘጋጅ የሶስት ወር ሙሉ የገንዘብ ድጋፍ ያለው የኢንተርንሺፕ ፕሮግራም ሲሆን፣ የጉዞ፣ የመኖሪያ እና የኑሮ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ማመልከቻው ሙሉ በሙሉ ነፃ ነው።
 - **[HENNGE Global Internship 2027 in Japan](https://t.me/opcorners/7353)** — 100% Fully Funded (Airfare, Stipend, Accommodation, Visa, Meals, Insurance) | የመዝጊያ ቀን፦ 2026-12-31 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በጃፓን የሚካሄድ የ6 ሳምንታት ሙሉ በሙሉ የተሸፈነ ዓለም አቀፍ የኢንተርንሺፕ ፕሮግራም ሲሆን የትራንስፖርት፣ የመኖሪያ እና የዕለት ተዕለት ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ምንም ዓይነት የመመዝገቢያ ክፍያ የለውም።
+- **[Entry-Level Sales Representative at Seri Skill Center Trading PLC](https://t.me/afriworkamharic/64113)** — Paid Remote / On-site (0 Cost) | የመዝጊያ ቀን፦ 2026-12-31 | ምንጭ፦ Telegram @afriworkamharic | ነጥብ፦ 85/100
+  - ይህ የስራ እድል ዲጂታል አገልግሎት ኩባንያ ውስጥ የመግቢያ ደረጃ የሽያጭ ሰራተኛ ለመሆን የሚያስችል ሲሆን ምንም አይነት የቅድመ ክፍያ ወጪ አይጠይቅም።
 - **[English Teacher at BeteSeb Academy](https://t.me/freelance_ethio/110026)** — Paid On-site Job (0 Cost) | የመዝጊያ ቀን፦ 2027-01-02 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 85/100
   - በቤተሰብ አካዳሚ ለሚሰጠው የእንግሊዝኛ አስተማሪነት የሙሉ ጊዜ የስራ እድል ሲሆን፣ ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[WIPO Internship 2027](https://t.me/opcorners/7357)** — 100% Fully Funded (Airfare, Housing, Stipend, Transport) | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በስዊዘርላንድ የሚዘጋጅ ሙሉ በሙሉ የፈንድ ድጋፍ የሚደረግለት የኢንተርንሺፕ እድል ሲሆን የትራንስፖርት፣ የመኖሪያ እና ወርሃዊ አበል ክፍያዎችን ሙሉ በሙሉ ይሸፍናል።
+- **[Assistant Teacher at MAG School](https://www.ethiojobs.net/job/7uMDnptTz3-assistant-teacher)** — Paid Position (0 Cost) | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Ethiojobs | ነጥብ፦ 85/100
+  - ማግ ትምህርት ቤት በአዲስ አበባ ክፍት የረዳት አስተማሪ የስራ መደብ አውጥቷል። አዲስ ተመራቂዎች ማመልከት የሚችሉ ሲሆን ምንም ዓይነት የገንዘብ ወጪ አይጠይቅም።
+- **[Outdoor Sales Representative at SimpleBook Software](https://t.me/arifjobs/1930)** — Paid (10,000 ETB per month, 0 Cost to apply) | የመዝጊያ ቀን፦ 2027-01-05 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 75/100
+  - ሲምፕል ቡክ ሶፍትዌር የውጪ ሽያጭ ተወካዮችን በግማሽ ሪሞት (ሀይብሪድ) መልመድ ጀምሯል። ይህ ስራ በወር 10,000 ብር የሚከፍል ሲሆን ምንም ዓይነት ወጪ አይጠይቅም።
+- **[Digital Marketing Manager at Medanit](https://t.me/afriworkamharic/64111)** — Paid Monthly (0 Cost to apply) | የመዝጊያ ቀን፦ 2027-01-06 | ምንጭ፦ Telegram @afriworkamharic | ነጥብ፦ 85/100
+  - ይህ በሜዳኒት የተዘጋጀ የዲጂታል ማርኬቲንግ ማናጀር የሙሉ ጊዜ የስራ እድል ሲሆን ሙሉ በሙሉ በነጻ ማመልከት ይቻላል።
+- **[TikTok Host / Model](https://t.me/arifjobs/1928)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-07 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 85/100
+  - ይህ በሬሞት የሚሰራ የቲክቶክ አስተናጋጅ ክፍት ስራ ቦታ ሲሆን ዜሮ ወጪ የሚጠይቅ እና ለናቲ የሚመጥን ነው።
 - **[Sales Representative (Tele-Mart App)](https://t.me/freelance_ethio/109998)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-08 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 85/100
   - ይህ የቴሌ-ማርት አፕሊኬሽን የሽያጭ ተወካይ የስራ እድል ሙሉ በሙሉ ከቤት ሆነው የሚሰሩበት እና ምንም አይነት ወጪ የማይጠይቅ ክፍያ ያለው ስራ ነው።
 - **[AI Engineer (Contractual) at New Tech Trading PLC](https://t.me/freelance_ethio/110050)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-09 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 90/100
@@ -245,6 +257,8 @@
   - በአሜሪካ ሮቼስተር ዩኒቨርሲቲ ለዓለም አቀፍ የዲግሪ ተማሪዎች የተዘጋጀ ሙሉ ነፃ የክረምት ምርምር ፕሮግራም ነው።
 - **[Flutter Developer at HiroJet](https://in.linkedin.com/jobs/view/flutter-developer-at-hirojet-4503605917)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ሂሮጄት የተባለ ኩባንያ የፍላትተር ዴቨሎፐር የርቀት ስራ ክፍት የስራ መደብ አውጥቷል። ይህ ስራ ሙሉ በሙሉ በኢንተርኔት የሚሰራ እና ምንም አይነት ወጪ የማይጠይቅ ነው።
+- **[OECD Paid Internship Programme](https://opportunitiesforyouth.org/2026/12/28/oecd-internship-programme-2021/)** — Paid Intern / Remote Modality Available (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 85/100
+  - ይህ የኢኮኖሚ ትብብርና ልማት ድርጅት (OECD) የክፍያ ዕድል ያለው የኢንተርንሺፕ መርሃ ግብር ሲሆን፣ በመስመር ላይም ሆነ በአካል መስራት የሚያስችል እና ምንም ወጪ የማይጠይቅ ነው።
 - **[Remote Office Assistant at Coalition Technologies](https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Remotive | ነጥብ፦ 85/100
   - ይህ በዓለም አቀፍ ደረጃ የሚሰራ የርቀት ስራ ሲሆን ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆነው ማመልከት ይችላሉ። ምንም ዓይነት የገንዘብ ወጪ አይጠይቅም።
 - **[Software Engineer at Matsku](https://t.me/josad_software/5931)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Telegram @josad_software | ነጥብ፦ 85/100
