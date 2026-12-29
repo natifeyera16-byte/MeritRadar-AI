@@ -3,8 +3,8 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-29 14:58 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `123` (Scholarship: 35 · Volunteer: 34 · Tutoring: 17 · Remote: 37)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-29 22:11 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `125` (Scholarship: 35 · Volunteer: 36 · Tutoring: 17 · Remote: 37)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
@@ -83,7 +83,7 @@
 - **[Global Youth Biodiversity Network](https://openopportunities.org/opportunities/global-youth-biodiversity-network/)** — 100% Free / Fully Covered Network Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ የአካባቢ ጥበቃ እና ሉዓላዊ ወጣቶች ንቅናቄ ሲሆን ምንም አይነት ወጪ ሳይጠይቅ በአለም አቀፍ ደረጃ በጎ ፈቃደኛ በመሆን እንዲሳተፉ ያስችላል።
 
-## Volunteer — የበጎ ፈቃድ (34)
+## Volunteer — የበጎ ፈቃድ (36)
 
 - **[National Volunteer – Peacebuilding & DRR Advisor](https://t.me/geezjobs_ethiopia/26827)** — 100% Fully Funded (Volunteering with Local Support/Allowance) | የመዝጊያ ቀን፦ 2027-01-11 | ምንጭ፦ Telegram @geezjobs_ethiopia | ነጥብ፦ 85/100
   - ይህ በቪኤስኦ (VSO) ድርጅት በአዲስ አበባ የሚዘጋጅ ብሄራዊ የበጎ አድራጎት የስራ እድል ሲሆን ወጪው ሙሉ በሙሉ የተሸፈነ ነው።
@@ -93,6 +93,10 @@
   - ይህ የአፍሪካ ህብረት የበጎ ፈቃድ ፕሮግራም ሙሉ ወጪውን በመሸፈን ወጣቶችን አባል የሚያደርግ ሲሆን ምንም ዓይነት ክፍያ አያስከፍልም።
 - **[CIVICUS Weltwärts Volunteer Programme in Germany](https://news.google.com/rss/articles/CBMic0FVX3lxTE8yUzY1U1JMOU83R0Y3dXFnTk51VzlJNGM0X2k4X1ZWenhoR1hjajg5Und5dVhIR0tCV1M3TS1VWmpKUHFELV9US2IxVzdULTVUNWk4TS0xZE13WGNrdG5BODF4T0xkbUd4eG5vYzg1NWlOUU0?oc=5)** — 100% Fully Funded (Flights, Housing, Insurance, and Living Allowance) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 95/100
   - ይህ በጀርመን የሚካሄድ የ12 ወር ሙሉ የፈቃደኝነት ፕሮግራም ሲሆን የበረራ፣ የመኖሪያ እና የኑሮ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ለአመልካቾች ሙሉ በሙሉ ነፃ ነው።
+- **[McKinsey’s Forward Learning Program for Young African Professionals](https://news.google.com/rss/articles/CBMiiAFBVV95cUxQLW5ibFB1MTZFY3ZoVUtiRm9ZRkNEM00xUWx4eTlOdjhKMmdTNGpXSUYtSlY2R3NycWxLU21uZDc3a3ZBOExFTHAtMnkzZzNSNEtTMVg1aHE5TnQ1S0lBaS1tQ1F1UmZlUmY4Z0RfOWtqbTM0eDlERF83NXg4QlBJdS1aN2l2SmEt?oc=5)** — 100% Free (Zero Out-Of-Pocket) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 95/100
+  - ይህ ፕሮግራም ለአፍሪካ ወጣቶች የሚሰጥ ሙሉ በሙሉ ነፃ የሆነ የአቅም ማጎልመሻ ስልጠና ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
+- **[Project Support Volunteer (SME Development and Community Engagement) - United Nations Volunteers](https://news.google.com/rss/articles/CBMiX0FVX3lxTFBLTUtfdXJud3Z0RTlzOUpVems2WlZ5LVQ4RWVHUDlhbkJzdTh5Y05GdGRxdFJjeDNvN2xNX2FYUW5NcnZpUXhialVQOHlpWWxheGVDb0tTYzlpOEg3bzhr?oc=5)** — 100% Fully Funded / UN Volunteer Support | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 95/100
+  - ይህ የተባበሩት መንግስታት ድርጅት የበጎ ፈድ ስራ ሲሆን ከክፍያ ነፃ እና ሙሉ በሙሉ በኢትዮጵያ የሚከናወን ነው።
 - **[weltwärts Volunteer Programme 2026](https://news.google.com/rss/articles/CBMib0FVX3lxTFBrYjFKNDVXSmQxRXVxZzJjTjZKZ21mamluOXhoRnZCLUVyNUkzUXRvMGJiOUx1cnVqWmpnd2JHUmJJYU5KcHo0RXhMM3RuN2NXWFk2Q0MwVmEyWVJ2aUZzWmtLTnFLRG1IMHpDdmhMOA?oc=5)** — 100% Fully Funded (Flights, Housing, Insurance, Stipend) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 95/100
   - ይህ ወደ ጀርመን ሄዶ በበጎ ፈቃድ ለማገልገል የሚረዳ ሙሉ በሙሉ የሚሸፈን ፕሮግራም ሲሆን፣ ምንም ወጪ አይጠይቅም።
 - **[ENGin Online Conversation Partner](https://nz.linkedin.com/jobs/view/support-ukraine-as-an-online-conversation-partner-at-engin-4421859310)** — 100% Free / Remote Volunteer | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 92/100
