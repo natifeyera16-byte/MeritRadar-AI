@@ -3,14 +3,14 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-30 14:12 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `133` (Scholarship: 38 · Volunteer: 36 · Tutoring: 15 · Remote: 44)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-30 22:03 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `137` (Scholarship: 39 · Volunteer: 38 · Tutoring: 15 · Remote: 45)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
 ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ እና AI በጥብቅ የሚከለክሉ ዕድሎች በራስ-ሰር ይወገዳሉ።
 
-## Scholarship — ስኮላርሺፕ (38)
+## Scholarship — ስኮላርሺፕ (39)
 
 - **[Young Economic Forum 2027 in Dubai](https://t.me/opcorners/7367)** — 100% Fully Funded (Airfare, Meals, Accommodation, UAE Visa Support) | የመዝጊያ ቀን፦ 2026-12-31 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በዱባይ የሚዘጋጅ አጭር መድረክ ሲሆን የበረራ፣ የመኝታ እና የቪዛ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
@@ -40,6 +40,8 @@
   - ይህ በቤልጅየም ሙሉ የትምህርት እድል የሚሰጥ ፕሮግራም ሲሆን የምግብ ዝግጅት፣ ጤና እና ሌሎች ዘርፎችን ያካትታል፤ ምንም ወጪ አይጠይቅም።
 - **[Global Peace Summit London 2027](https://opportunitiescorners.com/global-peace-summit-london-2027/)** — 100% Fully Funded (Airfare, Accommodation, Meals, Summit Fee) | የመዝጊያ ቀን፦ 2027-02-20 | ምንጭ፦ Opportunities Corners | ነጥብ፦ 95/100
   - ይህ በለንደን የሚካሄድ ሙሉ በሙሉ የተሸፈነ የአለም አቀፍ ሰላም ጉባኤ ሲሆን የጉዞ፣ የመኝታ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
+- **[Kissinger Summer Academy 2027 – Nuclear Weapons and Grand Strategy](https://opportunitydesk.org/2026/12/30/kissinger-summer-academy-2027/)** — 100% Fully Funded (Travel, Lodging, Meals, Tuition) | የመዝጊያ ቀን፦ 2027-02-21 | ምንጭ፦ Opportunity Desk | ነጥብ፦ 90/100
+  - ይህ ፕሮግራም በኒውክሌር ስትራቴጂ እና ዓለም አቀፍ ፖለቲካ ዙሪያ የሚዘጋጅ ሙሉ በሙሉ በነጻ የሚሸፈን የበጋ አካዳሚ ነው። የትምህርት፣ የጉዞ እና የመኖሪያ ወጪዎችን ጨምሮ ምንም አይነት ክፍያ አይጠይቅም።
 - **[UNIQLO Global Management Program](https://t.me/youthopportunitieshub/558)** — 100% Fully Funded (Flights, Hotel, Visa, Insurance, Meals) | የመዝጊያ ቀን፦ 2027-02-28 | ምንጭ፦ Telegram @youthopportunitieshub | ነጥብ፦ 98/100
   - ይህ በቶኪዮ, ጃፓን የሚካሄድ የ6 ቀናት ዓለም አቀፍ የንግድ መሪዎች ፕሮግራም ሲሆን የትኬት, የመኖሪያ, የቪዛ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል.
 - **[UNIQLO Global Management Program 2027 in Japan](https://opportunitiesforyouth.org/2026/12/23/uniqlo-global-management-program-2027-in-japan-fully-funded-six-day-leadership-programme-for-undergraduate-and-postgraduate-students-worldwide/)** — 100% Fully Funded (Tuition, Flights, Housing, Stipend) | የመዝጊያ ቀን፦ 2027-02-28 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 95/100
@@ -89,7 +91,7 @@
 - **[Global Youth Biodiversity Network](https://openopportunities.org/opportunities/global-youth-biodiversity-network/)** — 100% Free / Fully Covered Network Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ የአካባቢ ጥበቃ እና ሉዓላዊ ወጣቶች ንቅናቄ ሲሆን ምንም አይነት ወጪ ሳይጠይቅ በአለም አቀፍ ደረጃ በጎ ፈቃደኛ በመሆን እንዲሳተፉ ያስችላል።
 
-## Volunteer — የበጎ ፈቃድ (36)
+## Volunteer — የበጎ ፈቃድ (38)
 
 - **[National Volunteer – Peacebuilding & DRR Advisor](https://t.me/geezjobs_ethiopia/26827)** — 100% Fully Funded (Volunteering with Local Support/Allowance) | የመዝጊያ ቀን፦ 2027-01-11 | ምንጭ፦ Telegram @geezjobs_ethiopia | ነጥብ፦ 85/100
   - ይህ በቪኤስኦ (VSO) ድርጅት በአዲስ አበባ የሚዘጋጅ ብሄራዊ የበጎ አድራጎት የስራ እድል ሲሆን ወጪው ሙሉ በሙሉ የተሸፈነ ነው።
@@ -105,6 +107,8 @@
   - ይህ የተባበሩት መንግስታት ድርጅት የበጎ ፈድ ስራ ሲሆን ከክፍያ ነፃ እና ሙሉ በሙሉ በኢትዮጵያ የሚከናወን ነው።
 - **[weltwärts Volunteer Programme 2026](https://news.google.com/rss/articles/CBMib0FVX3lxTFBrYjFKNDVXSmQxRXVxZzJjTjZKZ21mamluOXhoRnZCLUVyNUkzUXRvMGJiOUx1cnVqWmpnd2JHUmJJYU5KcHo0RXhMM3RuN2NXWFk2Q0MwVmEyWVJ2aUZzWmtLTnFLRG1IMHpDdmhMOA?oc=5)** — 100% Fully Funded (Flights, Housing, Insurance, Stipend) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 95/100
   - ይህ ወደ ጀርመን ሄዶ በበጎ ፈቃድ ለማገልገል የሚረዳ ሙሉ በሙሉ የሚሸፈን ፕሮግራም ሲሆን፣ ምንም ወጪ አይጠይቅም።
+- **[Emergency Coordination, Preparedness and Reporting Specialist - United Nations Volunteers](https://news.google.com/rss/articles/CBMiX0FVX3lxTFBVbVo5eW8xVTdpTkpuTmZpOFcxeTVJRDRESHcybnBhUlRrSzQzNk9zbVdxTnBsWnNKYjZGSmxBa1BZZ2pHbGlPMVh4Nk4xTmR0T2hyYlpXVngwcDQwa2lZ?oc=5)** — 100% Fully Funded UN Volunteer Support (Living Allowance, Health, Housing) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 92/100
+  - ይህ የተባበሩት መንግስታት ድርጅት የበጎ ፈቃድ መርሃ ግብር ሲሆን ሙሉ በሙሉ በነፃ እና ያለ ምንም የገንዘብ ወጪ ማመልከት የሚችሉበት አጋጣሚ ነው።
 - **[ENGin Online Conversation Partner](https://nz.linkedin.com/jobs/view/support-ukraine-as-an-online-conversation-partner-at-engin-4421859310)** — 100% Free / Remote Volunteer | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 92/100
   - ይህ በጎ ፈቃድ ፕሮግራም ሙሉ በሙሉ በመስመር ላይ የሚሰጥ ሲሆን፣ ምንም አይነት ወጪ የማይጠይቅ እና ከዩክሬን ተማሪዎች ጋር እንግሊዝኛ በመለማመድ የሚከናወን ነው።
 - **[European Solidarity Corps Volunteering at Ängsbacka 2027](https://openopportunities.org/opportunities/european-solidarity-corps-volunteering-at-angsbacka-2027/)** — 100% Fully Funded (Travel, Housing, Food, Pocket Money, Insurance) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 92/100
@@ -143,6 +147,8 @@
   - ይህ የዩናይትድ ናቸንስ ቮለንተርስ (UNV) የክንውን እና የስርዓት ልማት እድል ሲሆን፣ ከቤት ሆነው በኦንላይ የሚሰራ እና ምንም ወጪ የማይጠይቅ ነው።
 - **[Volunteer Social Media Manager at Talkmind](https://uk.linkedin.com/jobs/view/volunteer-social-media-manager-at-talkmind-4502734953)** — 100% Free Remote Volunteer (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 90/100
   - ይህ የኦንላይን የጎንዮሽ ስራ ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆነው መስራት የሚችሉት ሲሆን፣ ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
+- **[WASH, social media and Digital Media Associate - United Nations Volunteers](https://news.google.com/rss/articles/CBMiX0FVX3lxTE1oem9famY1UHM1SUk1S0ZTXzFKUGc5UU1WVmlSMXAtQUJqeHFqa0FVUWlwbVFuOGhncS1hV3NwWjh0UnhWcHdpeHZVWUUwYTZIUjdERWNpMzJsWUhSRF9B?oc=5)** — 100% Fully Funded / Free Online Volunteer | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 90/100
+  - ይህ የተባበሩት መንግስታት ድርጅት የበጎ ፈቃድ መርሃ ግብር ሲሆን ሙሉ በሙሉ በነጻ ከየትኛውም ቦታ ሆኖ በኦንላይን መስራት የሚቻልበት ዕድል ነው። ስ ማንም የገንዘብ ወጪ አይጠይቅም።
 - **[WEBSITE/SOCIAL MEDIA VOLUNTEER at Volunteer Success](https://ca.linkedin.com/jobs/view/website-social-media-volunteer-at-volunteer-success-4497366486)** — 100% Free Remote Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 90/100
   - ይህ የኦንላይን በጎ ፈቃድ እድል ሙሉ በሙሉ ከኢትዮጵያ በነጻ ሊሰራ የሚችል ሲሆን ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[AEIP Citizen Advisory Committee Membership](https://openopportunities.org/opportunities/aeip-citizen-advisory-committee-membership/)** — 100% Free / Online Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
@@ -197,7 +203,7 @@
 - **[Tutor at Allegiance Global](https://et.linkedin.com/jobs/view/tutor-at-allegiance-global-4505144648)** — Paid Tutor Job (0 Cost to Apply) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በኣዲስ አበባ የሚገኝ የቱቶሪንግ የስራ እድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
 
-## Remote — የርቀት ስራ (44)
+## Remote — የርቀት ስራ (45)
 
 - **[3 Months RC Trust Internship 2027 in Germany](https://t.me/opcorners/7360)** — 100% Fully Funded (Airfare, Accommodation, Living Expenses) | የመዝጊያ ቀን፦ 2026-12-31 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በጀርመን ሀገር የሚዘጋጅ የሶስት ወር ሙሉ የገንዘብ ድጋፍ ያለው የኢንተርንሺፕ ፕሮግራም ሲሆን፣ የጉዞ፣ የመኖሪያ እና የኑሮ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ማመልከቻው ሙሉ በሙሉ ነፃ ነው።
@@ -269,6 +275,8 @@
   - ይህ ከክፍያ ነጻ የሆነ የመስመር ላይ የምርምር ስልጠና እና የኢንተርንሺፕ መርሃ ግብር ለተማሪዎች የተዘጋጀ ሲሆን ምንም አይነት ወጪ አይጠይቅም።
 - **[Internship in High Value Donor Team at World Food Programme - Rome, Italy](https://openopportunities.org/opportunities/internship-in-high-value-donor-team-at-world-food-programme-rome-italy/)** — Paid Stipend (Up to US$1,000 per month) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 92/100
   - የዓለም የምግብ መርሃ ግብር (WFP) በሮም፣ ጣሊያን ከፍ ያለ ግርዶሽ ለጋሾች ቡድን የርቀት እና የድብልቅ (Hybrid) የኢንተርንሺፕ እድል አውጥቷል።
+- **[NPR AI Research, Ethics and Readiness Internship 2026–2027](https://news.google.com/rss/articles/CBMidEFVX3lxTE5YZGpzNTNpVmhPSWo2Z1BaSTd1ZnNWSXpvNl9tOUhjSURuQ1BKU09INlVSM0t0SlJKVjZMNTNVdk1DV204bTNCb3ZiNVkyTjVJTjJQUndhdG04MFRCNG5lckF2aXF0ZW9aSGtFUEZnNUlLVlRn?oc=5)** — Paid Remote Internship (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Remote) | ነጥብ፦ 92/100
+  - ይህ የርቀት እና ሙሉ ክፍያ ያለው የኢንተርንሺፕ እድል ሲሆን፣ ምንም አይነት ወጪ የማይጠይቅ እና ከኢትዮጵያ ሆኖ መስራት የሚቻል ነው።
 - **[Software Engineer Intern at Schoolisa](https://t.me/josad_software/5944)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Telegram @josad_software | ነጥብ፦ 92/100
   - ይህ በኢትዮጵያ ኤድቴክ ቴክኖሎጂ ጅምር ላይ የሚሰራ የሶፍትዌር ኢንጂነሪንግ የኢንተርንሺፕ እድል ሲሆን ሙሉ በሙሉ በነጻ የሚሰራ እና ምንም ወጪ የማይጠይቅ ነው።
 - **[Global Health Action (GHA) Internships 2027](https://news.google.com/rss/articles/CBMicEFVX3lxTE8yZmpsWXJNMnBTSnRxU1N3MEJ3ZmtPb2l5YXp2ODVWdUFXdkVxamM0RmdBbXUwQUNYZFJIN2xlWW1NdF9xVEk5aEZCNnBQbVlfSEVhdThqSzBEVGFyRFBqN1hNNHp2dXRpdDhwaEZPWTU?oc=5)** — 100% Fully Funded (Paid Remote / 0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Remote) | ነጥብ፦ 90/100
