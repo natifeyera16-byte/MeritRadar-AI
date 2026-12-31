@@ -73,8 +73,9 @@ SEEN_FILE = os.environ.get("SEEN_FILE", "seen.json")
 # Telegram alerts are capped so the bot never floods Nati: at most 3 per
 # run and 5 per day (the scout runs twice a day). The dashboard still
 # stores and shows every valid opportunity.
-MAX_NEW_ALERTS_PER_RUN = _env_int("MAX_NEW_ALERTS_PER_RUN", 3)
-MAX_TELEGRAM_ALERTS_PER_DAY = _env_int("MAX_TELEGRAM_ALERTS_PER_DAY", 5)
+# Hard caps: even if the workflow env says more, never flood Telegram.
+MAX_NEW_ALERTS_PER_RUN = min(_env_int("MAX_NEW_ALERTS_PER_RUN", 3), 3)
+MAX_TELEGRAM_ALERTS_PER_DAY = min(_env_int("MAX_TELEGRAM_ALERTS_PER_DAY", 5), 5)
 MAX_AI_CALLS_PER_RUN = _env_int("MAX_AI_CALLS_PER_RUN", 250)
 MIN_SCORE = _env_int("MIN_SCORE", 60)
 TG_POSTS_PER_CHANNEL = _env_int("TG_POSTS_PER_CHANNEL", 30)
@@ -1523,11 +1524,16 @@ def send_deadline_reminders(state: dict) -> None:
 
 
 
+SUMMARY_VERSION = "2026-12-31-bachelor-only"
+
+
 def send_run_summary(state: dict, new_count: int, sent_count: int) -> None:
     """One clean Telegram summary so Nati can see the improvement:
-    Bachelor-only, personalised, de-duplicated. Sent on manual runs
-    (SEND_RUN_SUMMARY=1) so scheduled runs never spam him."""
-    if not TELEGRAM_CHAT_ID or os.environ.get("SEND_RUN_SUMMARY", "") != "1":
+    Bachelor-only, personalised, de-duplicated. Sent once per summary
+    version (first run after an update), never on every scheduled run."""
+    if not TELEGRAM_CHAT_ID:
+        return
+    if state.get("summary_sent_version") == SUMMARY_VERSION:
         return
     try:
         opps = visible_opportunities(state)
@@ -1554,6 +1560,7 @@ def send_run_summary(state: dict, new_count: int, sent_count: int) -> None:
                 "url": "https://natifeyera16-byte.github.io/MeritRadar-AI/",
             }]]},
         })
+        state["summary_sent_version"] = SUMMARY_VERSION
         print("📨 Run summary sent to Telegram.")
     except Exception as e:
         print(f"[WARN] Run summary failed: {e}")
@@ -2000,6 +2007,10 @@ def main() -> None:
                 print(f"🧹 Removed {removed} stored Master's/PhD items.")
         except Exception as e:
             print(f"[WARN] Postgraduate prune failed: {e}")
+        try:
+            send_run_summary(state, len(new_opportunities), sent_count)
+        except Exception as e:
+            print(f"[WARN] Run summary step failed: {e}")
         for name, fn in (
             ("save_state", save_state),
             ("generate_dashboard", generate_dashboard),
@@ -2009,11 +2020,6 @@ def main() -> None:
                 fn(state)
             except Exception as e:
                 print(f"[ERROR] {name} failed: {e}")
-
-    try:
-        send_run_summary(state, len(new_opportunities), sent_count)
-    except Exception as e:
-        print(f"[WARN] Run summary step failed: {e}")
 
     print(
         f"✅ Scan complete. AI calls: {ai_calls} | "
