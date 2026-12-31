@@ -3,14 +3,14 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-30 22:03 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `137` (Scholarship: 39 · Volunteer: 38 · Tutoring: 15 · Remote: 45)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-31 11:29 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `137` (Scholarship: 34 · Volunteer: 39 · Tutoring: 15 · Remote: 49)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
-ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ እና AI በጥብቅ የሚከለክሉ ዕድሎች በራስ-ሰር ይወገዳሉ።
+ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ፣ AI በጥብቅ የሚከለክሉ እና የማስተርስ/የዶክትሬት (Master's/PhD) ዕድሎች በራስ-ሰር ይወገዳሉ፤ ስኮላርሺፖች ለ Bachelor/undergraduate ብቻ ናቸው።
 
-## Scholarship — ስኮላርሺፕ (39)
+## Scholarship — ስኮላርሺፕ (34)
 
 - **[Young Economic Forum 2027 in Dubai](https://t.me/opcorners/7367)** — 100% Fully Funded (Airfare, Meals, Accommodation, UAE Visa Support) | የመዝጊያ ቀን፦ 2026-12-31 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በዱባይ የሚዘጋጅ አጭር መድረክ ሲሆን የበረራ፣ የመኝታ እና የቪዛ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
@@ -32,24 +32,12 @@
   - ይህ በኔዘርላንድስ የሚካሄድ ሙሉ በሙሉ በገንዘብ የተደገፈ አለም አቀፍ የኮንፈረንስ እድል ሲሆን የጉዞ, የመኖሪያ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል, ምንም የመመዝገቢያ ክፍያ የለውም.
 - **[BlueDot Impact Deep Field Fellowship 2027](https://opportunitydesk.org/2026/12/25/bluedot-impact-deep-field-fellowship-2027/)** — 100% Fully Funded (Flights, Housing, Food, Visa, $10,000 Stipend) | የመዝጊያ ቀን፦ 2027-01-24 | ምንጭ፦ Opportunity Desk | ነጥብ፦ 98/100
   - ይህ በሳን ፍራንሲስኮ የሚደረግ ሙሉ በሙሉ የሚሸፈን የትምህርት እና የምርምር ዕድል ሲሆን የትራንስፖርት፣ የመኖሪያ እና የ10,000 ዶላር አበልን ጨምሮ ሙሉ በሙሉ በነጻ ይሰጣል።
-- **[Youth Empowerment Fellowship Türkiye 2027](https://opportunitiescorners.com/yef-turkiye-2027/)** — 100% Fully Funded (Flights, Housing, Meals) | የመዝጊያ ቀን፦ 2027-02-07 | ምንጭ፦ Opportunities Corners | ነጥብ፦ 98/100
-  - ይህ ሙሉ በሙሉ በስፖንሰር የተሸፈነ የአራት ቀናት ስብሰባ በኢስታንቡል, ቱርክ የሚካሄድ ሲሆን የጉዞ, የመኝታ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል.
-- **[8-Day HLF International Forum 2027 in Germany](https://t.me/opcorners/7343)** — 100% Fully Funded (Airfare, Meals, Accommodation, Visa, Stipend, Insurance) | የመዝጊያ ቀን፦ 2027-02-11 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 95/100
-  - ይህ በጀርመን ሀገር የሚካሄድ ሙሉ በሙሉ የተሸፈነ ዓለም አቀፍ መድረክ ሲሆን የጉዞ፣ መኖሪያ እና ሌሎች ወጪዎችን ሙሉ በሙሉ ይሸፍናል።
 - **[ARES International Training Scholarships 2027–2028](https://news.google.com/rss/articles/CBMicEFVX3lxTE9TMnBqYkhWLWFkTGNneEswcEJwekVFcEFNTTI2MlVUcC1JcThhSEZWTExQQkFEdE1SYUhnczNndkp3ODl1LUV6bjJlUV9XaTF2QmdScGxpN1c4UURMZ3lod0NoQ1BKZkxpTF8wel9IQUc?oc=5)** — 100% Fully Funded (Tuition, Flights, Housing, Stipend) | የመዝጊያ ቀን፦ 2027-02-15 | ምንጭ፦ Web Search (Scholarship) | ነጥብ፦ 90/100
   - ይህ በቤልጅየም ሙሉ የትምህርት እድል የሚሰጥ ፕሮግራም ሲሆን የምግብ ዝግጅት፣ ጤና እና ሌሎች ዘርፎችን ያካትታል፤ ምንም ወጪ አይጠይቅም።
 - **[Global Peace Summit London 2027](https://opportunitiescorners.com/global-peace-summit-london-2027/)** — 100% Fully Funded (Airfare, Accommodation, Meals, Summit Fee) | የመዝጊያ ቀን፦ 2027-02-20 | ምንጭ፦ Opportunities Corners | ነጥብ፦ 95/100
   - ይህ በለንደን የሚካሄድ ሙሉ በሙሉ የተሸፈነ የአለም አቀፍ ሰላም ጉባኤ ሲሆን የጉዞ፣ የመኝታ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[Kissinger Summer Academy 2027 – Nuclear Weapons and Grand Strategy](https://opportunitydesk.org/2026/12/30/kissinger-summer-academy-2027/)** — 100% Fully Funded (Travel, Lodging, Meals, Tuition) | የመዝጊያ ቀን፦ 2027-02-21 | ምንጭ፦ Opportunity Desk | ነጥብ፦ 90/100
   - ይህ ፕሮግራም በኒውክሌር ስትራቴጂ እና ዓለም አቀፍ ፖለቲካ ዙሪያ የሚዘጋጅ ሙሉ በሙሉ በነጻ የሚሸፈን የበጋ አካዳሚ ነው። የትምህርት፣ የጉዞ እና የመኖሪያ ወጪዎችን ጨምሮ ምንም አይነት ክፍያ አይጠይቅም።
-- **[UNIQLO Global Management Program](https://t.me/youthopportunitieshub/558)** — 100% Fully Funded (Flights, Hotel, Visa, Insurance, Meals) | የመዝጊያ ቀን፦ 2027-02-28 | ምንጭ፦ Telegram @youthopportunitieshub | ነጥብ፦ 98/100
-  - ይህ በቶኪዮ, ጃፓን የሚካሄድ የ6 ቀናት ዓለም አቀፍ የንግድ መሪዎች ፕሮግራም ሲሆን የትኬት, የመኖሪያ, የቪዛ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል.
-- **[UNIQLO Global Management Program 2027 in Japan](https://opportunitiesforyouth.org/2026/12/23/uniqlo-global-management-program-2027-in-japan-fully-funded-six-day-leadership-programme-for-undergraduate-and-postgraduate-students-worldwide/)** — 100% Fully Funded (Tuition, Flights, Housing, Stipend) | የመዝጊያ ቀን፦ 2027-02-28 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 95/100
-  - ይህ በቶኪዮ፣ ጃፓን የሚካሄድ ሙሉ በሙሉ በገንዘብ የተደገፈ የአመራር መርሃ ግብር ሲሆን የትራንስፖርት፣ የመኖሪያ እና ሌሎች ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
-- **[St Andrews Blue Carbon Summer Course 2027 in Scotland](https://opportunitiescorners.com/st-andrews-blue-carbon-summer-course-2027/)** — 100% Fully Funded (Tuition, Flights, Housing, Stipend) | የመዝጊያ ቀን፦ 2027-03-01 | ምንጭ፦ Opportunities Corners | ነጥብ፦ 95/100
-  - ይህ በስኮትላንድ ዩኒቨርሲቲ ኦፍ ሴንት ንድስ የሚዘጋጅ ሙሉ በሙሉ የገንዘብ ድጋፍ የሚደረግለት የበጋ የትምህርት ፕሮግራም ነው። ምንም አይነት የመመዝገቢያ ክፍያ የሌለው ሲሆን የትራንስፖርት፣ የመኝታ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል።
-- **[FuSEP Summer Research Program 2027 in China](https://opportunitiescorners.com/fusep-summer-research-program-2027/)** — 100% Fully Funded (Tuition, Travel Allowance, Accommodation, Medical Insurance) | የመዝጊያ ቀን፦ 2027-03-20 | ምንጭ፦ Opportunities Corners | ነጥብ፦ 98/100
-  - ይህ በቻይና የሚካሄድ ሙሉ በሙሉ በነጻ የሚሸፈን የበጋ የምርምር መርሃ ግብር ሲሆን የትምህርት ክፍያ፣ የጉዞ ወጪ፣ መኖሪያ ቤት እና የህክምና ዋስትናን ያካትታል።
 - **[Kissinger Summer Academy 2027](https://opportunitiesforyouth.org/2026/12/30/kissinger-summer-academy-2027-in-england-fully-funded-one-week-international-programme-on-nuclear-weapons-global-security-and-grand-strategy-at-johns-hopkins-university/)** — 100% Fully Funded (Tuition, International Flights, Accommodation, Meals) | የመዝጊያ ቀን፦ 2027-04-15 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 95/100
   - ይህ በኢንግላንድ የሚካሄድ ሙሉ በሙሉ በነጻ የሚሸፈን የአንድ ሳምንት ዓለም አቀፍ መርሃ ግብር ሲሆን የትራንስፖርት፣ የመኝታ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል።
 - **[Ashinaga Africa Initiative](https://news.google.com/rss/articles/CBMicEFVX3lxTE05MV9HNkQxa3VySkM5TGVCdFZxRHNIZGVFTGk1MV9FeWVKTF9jZmFiUThfVS1EYmhncndjNEE4S3lNdmMtMXhYU1hZWTQzcTJvRklCQkJjN2VQSEVtNW8yV2cyeV85U1BjS1Y2dURQbUc?oc=5)** — 100% Fully Funded (Tuition, Flights, Housing, Stipend) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Scholarship) | ነጥብ፦ 98/100
@@ -58,6 +46,8 @@
   - ይህ የማስተር ካርድ ፋውንዴሽን የሙሉ ትምህርት ዕድል (Undergraduate) ክፍያ የሌለውና ሙሉ ወጪዎችን የሚሸፈን ነው። ለአዲስ አበባ ሳይንስና ቴክኖሎጂ ዩኒቨርሲቲ ተማሪዎች ክፍት ነው።
 - **[MCW Global’s Young Leaders Fellowship 2027](https://news.google.com/rss/articles/CBMikAFBVV95cUxQaURVT1A5VUdvM3dhM2o0WGJ6TGtPZkt0TDdnY2RoVDFOTVRCTWFoaEhCNndNV0VoQ1A2bndoTHhvMEdDM1E1MUpMd3lrMUJuUG5mWjh1bXNVV2RJTFVMMDJ6Q293OW9OcVFPT3FzQ3J4R04zRElUcDlaOExsMWZYREpUX3l1Sm4tc3VNYUtkSDg?oc=5)** — 100% Fully Funded (Tuition, Flights, Housing, Stipend) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Scholarship) | ነጥብ፦ 98/100
   - ይህ የወጣት መሪዎች fellowship ሙሉ በሙሉ ወጪውን የሚሸፈን ሲሆን ወደ ኒውዮርክ በመጓዝ በህብረተሰብ ልማት ላይ እንዲሳተፉ ያስችላል። ምንም ዓይነት የገንዘብ ወጪ አይጠይቅም።
+- **[The AfricaCDC Youth Pre-Conference 2026](https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNkJIMTBCZ3NEZGJOTGpieTJYeERGa3NmMzRob1dEbTcyaWJmdGNkVlY1ZloyaGhjbDJKakhuVEtsNC1NQ3Bial9GMlN0Sm93bmhncTFib1NqSWhJMW92WXd3aEhuMHl4cVFQcUc5RFZJUEc5Zm0ydHlGelBHSHlGSWdPN2xfZXc0?oc=5)** — 100% Fully Funded (Travel, Housing, Living Costs Covered) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Scholarship) | ነጥብ፦ 98/100
+  - ይህ ለአፍሪካ ወጣቶች የተዘጋጀ ሙሉ በሙሉ በነጻ የሚሸፈን ጉባኤ ሲሆን ምንም ዓይነት ወጪ አይጠይቅም።
 - **[3-Day APNG Camp 2027 in Malaysia](https://t.me/opcorners/7350)** — 100% Fully Funded (Airfare, Accommodation, Meals, Local Transport, No Application Fee) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 95/100
   - ይህ ሙሉ በሙሉ በነጻ የሚሸፈን የባህር ማዶ መርሃ ግብር ሲሆን የትራንስፖርት፣ መኝታ እና የምግብ ወጪዎችን ይሸፍናል፤ ምንም ክፍያ የለውም።
 - **[4-Weeks St Andrews Global Fellowship 2027, UK](https://t.me/opcorners/7368)** — 100% Fully Funded (Airfare, Stipend, Accommodation, Insurance, Meals) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 95/100
@@ -91,8 +81,10 @@
 - **[Global Youth Biodiversity Network](https://openopportunities.org/opportunities/global-youth-biodiversity-network/)** — 100% Free / Fully Covered Network Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ የአካባቢ ጥበቃ እና ሉዓላዊ ወጣቶች ንቅናቄ ሲሆን ምንም አይነት ወጪ ሳይጠይቅ በአለም አቀፍ ደረጃ በጎ ፈቃደኛ በመሆን እንዲሳተፉ ያስችላል።
 
-## Volunteer — የበጎ ፈቃድ (38)
+## Volunteer — የበጎ ፈቃድ (39)
 
+- **[EmpowerED Youth Advisory Group 2027](https://opportunitiesforyouth.org/2026/12/30/empowered-youth-advisory-group-2027-apply-for-a-e150-monthly-stipend-to-shape-global-comprehensive-sexuality-education/)** — Paid Remote (€150 Monthly Stipend, 0 Cost) | የመዝጊያ ቀን፦ 2027-01-05 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 95/100
+  - ይህ የዩኤንኤፍፒኤ እና የCHOICE for Youth ፕሮግራም ሲሆን ወጣት መሪዎችን በመጋበዝ የ12 ወር ኦንላይን ስራ በወር 150 ዩሮ አበል ይሰጣል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[National Volunteer – Peacebuilding & DRR Advisor](https://t.me/geezjobs_ethiopia/26827)** — 100% Fully Funded (Volunteering with Local Support/Allowance) | የመዝጊያ ቀን፦ 2027-01-11 | ምንጭ፦ Telegram @geezjobs_ethiopia | ነጥብ፦ 85/100
   - ይህ በቪኤስኦ (VSO) ድርጅት በአዲስ አበባ የሚዘጋጅ ብሄራዊ የበጎ አድራጎት የስራ እድል ሲሆን ወጪው ሙሉ በሙሉ የተሸፈነ ነው።
 - **[International Volunteer Fellowship Azerbaijan 2027](https://t.me/opcorners/7351)** — 100% Fully Funded (Airfare, Accommodation, Meals) | የመዝጊያ ቀን፦ 2027-03-01 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 95/100
@@ -203,7 +195,7 @@
 - **[Tutor at Allegiance Global](https://et.linkedin.com/jobs/view/tutor-at-allegiance-global-4505144648)** — Paid Tutor Job (0 Cost to Apply) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በኣዲስ አበባ የሚገኝ የቱቶሪንግ የስራ እድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
 
-## Remote — የርቀት ስራ (45)
+## Remote — የርቀት ስራ (49)
 
 - **[3 Months RC Trust Internship 2027 in Germany](https://t.me/opcorners/7360)** — 100% Fully Funded (Airfare, Accommodation, Living Expenses) | የመዝጊያ ቀን፦ 2026-12-31 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በጀርመን ሀገር የሚዘጋጅ የሶስት ወር ሙሉ የገንዘብ ድጋፍ ያለው የኢንተርንሺፕ ፕሮግራም ሲሆን፣ የጉዞ፣ የመኖሪያ እና የኑሮ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ማመልከቻው ሙሉ በሙሉ ነፃ ነው።
@@ -217,18 +209,24 @@
   - ይህ ከቤት ሆነው የሚሰሩበት የቪዲዮ ኤዲቲንግ ስራ ሲሆን፣ በወር 5,000 ብር ይከፍላል። ምንም ዓይነት የክፍያ ወጪ የለውም።
 - **[WIPO Internship 2027](https://t.me/opcorners/7357)** — 100% Fully Funded (Airfare, Housing, Stipend, Transport) | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በስዊዘርላንድ የሚዘጋጅ ሙሉ በሙሉ የፈንድ ድጋፍ የሚደረግለት የኢንተርንሺፕ እድል ሲሆን የትራንስፖርት፣ የመኖሪያ እና ወርሃዊ አበል ክፍያዎችን ሙሉ በሙሉ ይሸፍናል።
+- **[AI for Good Humanitarian Challenge 2027](https://opportunitiesforyouth.org/2026/12/31/ai-for-good-humanitarian-challenge-2027-apply-for-advanced-ai-gpu-computing-cloud-credits-and-technical-support-to-develop-humanitarian-solutions/)** — Free Application & Technical Support Resources Provided | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 90/100
+  - ይህ የቴክኖሎጂ ውድድር ሰብአዊ ችግሮችን ለመፍታት አርቴፊሻል ኢንተለጀንስ እና የደመና ኮምፒውቲንግ ግብዓቶችን ይሰጣል። ማመልከቻው ሙሉ በሙሉ ነፃ ነው።
 - **[Assistant Teacher at MAG School](https://www.ethiojobs.net/job/7uMDnptTz3-assistant-teacher)** — Paid Position (0 Cost) | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Ethiojobs | ነጥብ፦ 85/100
   - ማግ ትምህርት ቤት በአዲስ አበባ ክፍት የረዳት አስተማሪ የስራ መደብ አውጥቷል። አዲስ ተመራቂዎች ማመልከት የሚችሉ ሲሆን ምንም ዓይነት የገንዘብ ወጪ አይጠይቅም።
 - **[Junior Call Operator at Sante Medical Center](https://t.me/afriworkamharic/64264)** — Paid Local Job (0 Cost) | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Telegram @afriworkamharic | ነጥብ፦ 85/100
   - ይህ የስራ እድል በሳንቴ ሜዲካል ሴንተር የሚሰጥ የጥሪ ማዕከል ሰራተኛ (Call Operator) ዝግጅት ሲሆን፣ ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[Outdoor Sales Representative at SimpleBook Software](https://t.me/arifjobs/1930)** — Paid (10,000 ETB per month, 0 Cost to apply) | የመዝጊያ ቀን፦ 2027-01-05 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 75/100
   - ሲምፕል ቡክ ሶፍትዌር የውጪ ሽያጭ ተወካዮችን በግማሽ ሪሞት (ሀይብሪድ) መልመድ ጀምሯል። ይህ ስራ በወር 10,000 ብር የሚከፍል ሲሆን ምንም ዓይነት ወጪ አይጠይቅም።
+- **[AI Website Developer](https://t.me/freelance_ethio/110401)** — Paid Fixed Compensation (0 Cost) | የመዝጊያ ቀን፦ 2027-01-06 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 85/100
+  - ይህ በድብልቅ ወይም በሩቅ ሆነው የሚሰሩ የድረ-ገጽ ልማት የስራ ዕድል ሲሆን ምንም ወጪ የማይጠይቅ እና ሙሉ በሙሉ በነጻ ማመልከት የሚችሉት ነው።
 - **[Digital Marketing Manager at Medanit](https://t.me/afriworkamharic/64111)** — Paid Monthly (0 Cost to apply) | የመዝጊያ ቀን፦ 2027-01-06 | ምንጭ፦ Telegram @afriworkamharic | ነጥብ፦ 85/100
   - ይህ በሜዳኒት የተዘጋጀ የዲጂታል ማርኬቲንግ ማናጀር የሙሉ ጊዜ የስራ እድል ሲሆን ሙሉ በሙሉ በነጻ ማመልከት ይቻላል።
 - **[Marketing and Sales Internship-to-Hire Program - Henosis Sacco](https://t.me/freelance_ethio/110329)** — Paid Internship with Monthly Salary | የመዝጊያ ቀን፦ 2027-01-06 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 85/100
   - ይህ በባህር ሐመስ ቁጠባ እና ብድር ኃ/የተ/የህብረት ስራ ማህበር የተዘጋጀ የግብይት እና ሽያጭ የኢንተርንሺፕ ፕሮግራም ሲሆን ሙሉ በሙሉ በክፍያ የሚሰራ እና ምንም ወጪ የማይጠይቅ ነው።
 - **[TikTok Host / Model](https://t.me/arifjobs/1928)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-07 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 85/100
   - ይህ በሬሞት የሚሰራ የቲክቶክ አስተናጋጅ ክፍት ስራ ቦታ ሲሆን ዜሮ ወጪ የሚጠይቅ እና ለናቲ የሚመጥን ነው።
+- **[Call Center, Help Desk Officer - National Election Board of Ethiopia (NEBE)](https://t.me/arifjobs/1974)** — Paid Position (0 Cost to Apply) | የመዝጊያ ቀን፦ 2027-01-08 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 85/100
+  - ይህ የብሔራዊ ምርጫ ቦርድ የጥሪ ማዕከል እና የዕርዳታ ዴስክ ሰራተኛ የስራ እድል ሲሆን፣ ሙሉ በሙሉ ያለምንም ክፍያ ማመልከት ይቻላል።
 - **[Sales Representative (Tele-Mart App)](https://t.me/freelance_ethio/109998)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-08 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 85/100
   - ይህ የቴሌ-ማርት አፕሊኬሽን የሽያጭ ተወካይ የስራ እድል ሙሉ በሙሉ ከቤት ሆነው የሚሰሩበት እና ምንም አይነት ወጪ የማይጠይቅ ክፍያ ያለው ስራ ነው።
 - **[AI Engineer (Contractual) at New Tech Trading PLC](https://t.me/freelance_ethio/110050)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-09 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 90/100
@@ -249,6 +247,8 @@
   - ይህ በቤት ውስጥ ሆነው በወር 10,000 ብር እየተከፈሉ አጫጭር የቲክቶክ ቪዲዮዎችን ለማስተካከል የሚረዳ የርቀት የስራ እድል ሲሆን, ምንም ወጪ አይጠይቅም.
 - **[Sports Researcher & Data Analyst](https://t.me/afriworkamharic/64259)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-27 | ምንጭ፦ Telegram @afriworkamharic | ነጥብ፦ 85/100
   - ይህ የስራ እድል ከቤት ሆነው የሚሰሩበት የትርፍ ጊዜ የስራ እድል ሲሆን፣ ከክፍያ ነፃ እና ምንም ወጪ የማይጠይቅ ነው።
+- **[Amharic News Reader (Voice Over Artist)](https://t.me/freelance_ethio/110399)** — Paid Remote (15,000 ETB Monthly, 0 Cost) | የመዝጊያ ቀን፦ 2027-01-28 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 92/100
+  - ይህ ከቤት ሆነው በአማርኛ ዜናዎችን በማንበብ ወርሃዊ ክፍያ የሚያገኙበት የርቀት የሥራ ዕድል ነው። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[Junior Podcast & Social Media Assistant at bwabplatfrom](https://t.me/ethiojobsofficial/19402)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-30 | ምንጭ፦ Telegram @ethiojobsofficial | ነጥብ፦ 85/100
   - ይህ የርቀት የስራ እድል ሙሉ በሙሉ ከቤት ሆነው የሚሰሩበት እና ምንም አይነት ወጪ የማይጠይቅ የጁኒየር ረዳት ስራ ነው።
 - **[Mindrift - Remote Video Recording for AI Training](https://t.me/etcareersjobs/3756)** — Paid Remote ($5 per accepted hour of video, 0 Cost) | የመዝጊያ ቀን፦ 2027-01-31 | ምንጭ፦ Telegram @etcareersjobs | ነጥብ፦ 90/100
