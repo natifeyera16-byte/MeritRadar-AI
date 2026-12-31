@@ -15,8 +15,13 @@ Design rules:
   level (or clearly open to undergraduate students).
 - Personalised to Nati only: no passport yet, no TOEFL/IELTS/Duolingo/
   SAT/ACT (medium-of-instruction letter instead), Addis Ababa tutoring
-  near Addisu Gebeya / 4 Kilo / 6 Kilo or online, remote Flutter/Dart/
-  Python/software and Amharic-English translation/transcription work.
+  near Addisu Gebeya / 4 Kilo / 6 Kilo or online, Math/Physics/Chemistry
+  tutoring (KG-11), Amharic/English voice and writing, voice-over / news
+  reading, translation/transcription, and Junior / Intern / Entry-level
+  Web Development or AI-assisted Website Development (HTML, CSS, JS,
+  GitHub, AI tools) with no upfront payment. Flutter / mobile-app roles,
+  Senior/Mid-level roles and roles requiring 2+ years of experience are
+  excluded; drafts must never claim skills Nati does not have.
   De-duplication (canonical URL + normalised title in seen.json) keeps
   the same listing from repeating, so MeritRadar stays different from
   the Mon/Wed/Fri scout reports.
@@ -163,6 +168,7 @@ def build_search_queries() -> list:
         ("Scholarship", f'international fellowship youth leadership fully funded travel stipend Africa {years}'),
         ("Scholarship", f'fully funded summer school OR exchange programme undergraduate Africa flights accommodation {years}'),
         ("Scholarship", f'Mastercard Foundation OR Stipendium Hungaricum OR MEXT OR "fully funded" bachelor scholarship Ethiopia {years}'),
+        ("Scholarship", f'fully funded undergraduate youth conference Africa flights accommodation no application fee {years}'),
         # Volunteer — remote from Ethiopia or costs covered
         ("Volunteer", f'(site:unv.org OR "UN Volunteers" OR UNICEF OR "online volunteer") remote volunteer {years}'),
         ("Volunteer", f'remote volunteer opportunity Africa youth online programme {years}'),
@@ -176,10 +182,10 @@ def build_search_queries() -> list:
         # Remote freelance / internships / tech
         ("Remote", '"Amharic" (transcription OR translator OR "data annotation" OR "voice recording" OR "AI trainer") remote'),
         ("Remote", '("audio transcription" OR "speech to text") remote freelance Ethiopia OR Africa OR worldwide'),
-        ("Remote", 'site:linkedin.com/jobs ("Flutter" OR "Mobile Developer") (intern OR junior) remote'),
-        ("Remote", 'Flutter OR Dart developer remote internship junior worldwide'),
-        ("Remote", 'software developer intern remote Africa OR worldwide student'),
-        ("Remote", 'site:ethiojobs.net (intern OR junior OR remote OR Flutter OR translator OR transcription OR tutor)'),
+        ("Remote", '("voice over" OR voiceover OR "news reader" OR "news reading" OR narrator) Amharic OR English remote freelance'),
+        ("Remote", 'site:linkedin.com/jobs ("Junior Web Developer" OR "Web Development Intern" OR "Entry Level Web Developer") remote'),
+        ("Remote", '("junior web developer" OR "web development intern" OR "entry level web developer" OR "AI website builder") remote HTML CSS JavaScript'),
+        ("Remote", 'site:ethiojobs.net (intern OR junior OR remote OR "web developer" OR translator OR transcription OR tutor OR "voice over")'),
         ("Remote", f'student hackathon online free prize {years}'),
     ]
 
@@ -198,13 +204,14 @@ RSS_FEEDS = [
 
 # ==================== LINKEDIN GUEST SEARCH QUERIES ====================
 LINKEDIN_QUERIES = [
-    ("Remote", "Flutter intern", "Worldwide", True),
-    ("Remote", "Flutter developer", "Worldwide", True),
-    ("Remote", "Mobile developer intern", "Worldwide", True),
-    ("Remote", "Software developer intern", "Worldwide", True),
+    ("Remote", "Junior web developer", "Worldwide", True),
+    ("Remote", "Web development intern", "Worldwide", True),
+    ("Remote", "Entry level web developer", "Worldwide", True),
+    ("Remote", "AI website builder", "Worldwide", True),
     ("Remote", "Amharic transcription", "Worldwide", False),
     ("Remote", "Amharic translator", "Worldwide", True),
-    ("Remote", "Flutter developer", "Ethiopia", False),
+    ("Remote", "Amharic voice over", "Worldwide", True),
+    ("Remote", "News reader", "Ethiopia", False),
     ("Tutoring", "Online tutor Mathematics", "Worldwide", True),
     ("Tutoring", "Tutor", "Addis Ababa, Ethiopia", False),
     ("Volunteer", "Online volunteer", "Worldwide", True),
@@ -242,6 +249,12 @@ TITLE_BLOCKED_KEYWORDS = [
     "self funded",
     "partially funded",
     "partial scholarship",
+    # Gender exclusion in title (female-only tutoring never reaches Nati)
+    "female only", "females only", "female applicants only",
+    "female candidates only", "women only", "ሴት ብቻ", "ሴቶች ብቻ",
+    # Flutter/mobile/senior titles (also regex-filtered)
+    "flutter", "mobile app developer", "senior developer",
+    "senior web developer", "mid-level", "mid level",
 ]
 
 BODY_BLOCKED_KEYWORDS = [
@@ -258,6 +271,8 @@ BODY_BLOCKED_KEYWORDS = [
     "application fee of $",
     "application fee: $",
     "iapwe",
+    "upfront payment", "upfront fee", "pay upfront", "payment upfront",
+    "training fee required", "equipment fee", "starter kit fee",
     # Ethiopia / citizenship exclusion
     "ethiopia is not eligible",
     "ethiopian citizens are not eligible",
@@ -304,7 +319,9 @@ BODY_BLOCKED_KEYWORDS = [
 
 RELEVANCE_TERMS = [
     "intern", "internship", "junior", "entry", "student", "part-time",
-    "part time", "remote", "freelance", "flutter", "dart", "mobile",
+    "part time", "remote", "freelance", "entry level", "entry-level",
+    "html", "css", "javascript", "website", "web developer", "web development",
+    "voice over", "voiceover", "news reader", "news reading", "narrator",
     "python", "software", "developer", "programmer", "web", "tech",
     "data", "transcrib", "transcription", "translat", "amharic", "audio",
     "voice", "annotation", "label", "tutor", "teaching", "teacher",
@@ -321,16 +338,16 @@ You are MeritRadar AI, a broad-coverage, ZERO-OUT-OF-POCKET opportunity scout fo
 - Education: 2nd-year Biotechnology undergraduate student at AASTU (3.98 CGPA). His field is Biotechnology — never describe him as a Computer Science student. He has completed 1 full year of study.
 - Status: Independent solo undergraduate student. No registered company, no startup revenue, no completed Bachelor's degree yet.
 - Documents: NO passport yet (application in progress) and NO TOEFL/IELTS/Duolingo/SAT/ACT. He has an English medium-of-instruction letter. Reject anything requiring those tests or a passport number to apply.
-- Tutoring fit: Mathematics, Physics, Chemistry, Biology and English, Grades 1-12, near Addisu Gebeya, 4 Kilo, 6 Kilo and central Addis Ababa, or online including Ethiopian diaspora families. Reject tutoring far outside those areas unless it is online.
-- Skills & Projects: Flutter, Dart, Python, REST APIs, GitHub Actions, MeritRadar AI, private tutoring (Mathematics, Science, English), Amharic/English translation and audio transcription, Red Cross and charity-club leadership.
+- Tutoring fit: Math/Physics/Chemistry Tutor (KG-11), near Addisu Gebeya, 4 Kilo, 6 Kilo and central Addis Ababa, or online/remote including Ethiopian diaspora families. Reject tutoring far outside those areas unless it is online.
+- Skills & Projects: Amharic/English voice and writing, voice-over/news reading, Amharic/English translation and transcription, and a fast learner in Junior Web / AI-assisted Website Development (HTML, CSS, JS, GitHub, AI tools). MeritRadar AI is his project. NEVER claim Flutter, Dart, mobile-app development, senior experience, or any other skill he does not have.
 
 Today's date (UTC): {today}
 
 COVERAGE — search broadly, do not restrict by field of study. Use exactly one of these 4 categories:
-1. "Scholarship": fully funded scholarships and fellowships in ANY field (leadership, science, tech, social impact, humanities, health, business, etc.), zero application fee, open to Ethiopians. BACHELOR / UNDERGRADUATE LEVEL ONLY: Nati is a 2nd-year undergraduate with no completed degree. Approve only programmes clearly open to undergraduate/Bachelor students (including summer schools, exchanges, and youth summits that cover all costs). NEVER approve a Master's, MSc, MA, MBA, MPhil, PhD, doctorate, doctoral, postdoc, postgraduate or graduate-school programme, even if it is fully funded.
+1. "Scholarship": 100% fully funded Bachelor/undergraduate scholarships, fellowships and conferences in ANY field (leadership, science, tech, social impact, humanities, health, business, etc.), zero application fee, open to Ethiopians. BACHELOR / UNDERGRADUATE LEVEL ONLY: Nati is a 2nd-year undergraduate with no completed degree. Approve only programmes clearly open to undergraduate/Bachelor students (including summer schools, exchanges, and youth summits that cover all costs). NEVER approve a Master's, MSc, MA, MBA, MPhil, PhD, doctorate, doctoral, postdoc, postgraduate or graduate-school programme, even if it is fully funded.
 2. "Volunteer": trustworthy volunteer programmes done remotely/online from Ethiopia, or in person with travel, housing, and living costs fully covered.
-3. "Tutoring": private/home tutoring or online tutoring jobs in Addis Ababa (Mathematics, Science, English, or all subjects), including postings from public Telegram channels and Ethiopian job sites. GENDER RULE: keep only tutoring posts that are Male, Male/Female, or do not restrict gender; reject every "Female only" / "ሴት ብቻ" tutoring post.
-4. "Remote": remote freelance, internship, part-time, or junior roles — Flutter/Dart, software, Amharic-English translation, audio transcription, data annotation, online tutoring platforms, hackathons, and other remote work open from Ethiopia.
+3. "Tutoring": private/home tutoring in Addis Ababa or remote/online tutoring (Math, Physics, Chemistry, KG-11), including postings from public Telegram channels and Ethiopian job sites. GENDER RULE: keep only tutoring posts that are Male, Male/Female, or do not restrict gender; reject every "Female only" / "ሴት ብቻ" tutoring post.
+4. "Remote": remote freelance, internship, part-time, junior or entry-level roles only — Junior Web Development, AI Website Builder / AI-assisted website development (HTML, CSS, JS, GitHub, AI tools), voice-over/news reading, Amharic-English translation, transcription, data annotation, and other remote work open from Ethiopia with no upfront payment.
 
 HARD REJECT ({{"keep": false, "reason": "..."}}) ONLY IF ANY OF THESE APPLY:
 1. OUT-OF-POCKET COST: any application/programme/delegate fee, or an abroad programme where Nati must pay his own flight, visa, housing, or living costs; partial scholarships that leave major costs unpaid; pay-to-join platforms (e.g., IAPWE).
@@ -340,7 +357,10 @@ HARD REJECT ({{"keep": false, "reason": "..."}}) ONLY IF ANY OF THESE APPLY:
 5. SCAM OR NOT A REAL OPPORTUNITY: asks for payment to apply or get hired, a pure news article, a video, a generic guide/listicle, or a generic channel announcement ("Join channel" / "Subscribe") with no direct application link or contact and no single concrete opportunity.
 6. WRONG STUDY LEVEL (HARD REJECT, no exceptions): Master's / MSc / MA / MBA / MPhil / PhD / doctorate / doctoral / postdoc / postgraduate / graduate-school programmes, anything that requires a completed Bachelor's degree, and scholarships whose level is not clearly undergraduate/Bachelor/student. "Mastercard Foundation" and "masterclass" are NOT Master's programmes.
 7. DOCUMENTS NATI DOES NOT HAVE (HARD REJECT): requires TOEFL, IELTS, Duolingo English Test, SAT or ACT scores (he only has a medium-of-instruction letter), or requires a passport number at application stage (his passport is not issued yet).
-8. CLEARLY INELIGIBLE FOR NATI: a legally registered company/revenue, or many years of full-time experience. For non-scholarship items with unclear eligibility, keep and score lower; for scholarships, unclear level means reject.
+8. CLEARLY INELIGIBLE FOR NATI: a legally registered company/revenue, Senior or Mid-level roles, or any role requiring 2 or more years of experience.
+9. WRONG TECH ROLE (HARD REJECT): Flutter, Dart, mobile-app, Android/iOS or React Native developer roles. Nati does not claim those skills.
+10. UPFRONT PAYMENT (HARD REJECT): any job asking Nati to pay upfront for training, equipment, a starter kit, registration or access before earning.
+For non-scholarship items with unclear eligibility, keep and score lower; for scholarships, unclear level means reject.
 
 APPROVE ({{"keep": true}}) when the cost to Nati is $0 and he can realistically apply from Ethiopia (or, for tutoring, in Addis Ababa / online).
 
@@ -363,7 +383,7 @@ RETURN STRICT JSON ONLY:
   "deadline": "YYYY-MM-DD if an exact date is known, otherwise 'Rolling'",
   "eligibility": "1 short English sentence on eligibility",
   "next_step": "1 short concrete English action step",
-  "proposal": "2-3 short, plain, human-sounding English sentences Nati can send when applying directly by email/form. Always describe him exactly as a \"2nd-year Biotechnology undergraduate student at AASTU (3.98 CGPA)\" — never as a Computer Science student. Leave empty for formal scholarship portals."
+  "proposal": "2-3 short, plain, human-sounding English sentences Nati can send when applying directly by email/form. Always describe him exactly as a \"2nd-year Biotechnology undergraduate student at AASTU (3.98 CGPA)\" — never as a Computer Science student. Only mention real skills: Math/Physics/Chemistry tutoring (KG-11), Amharic/English voice and writing, translation/transcription, or fast learning in Junior Web / AI-assisted Website Development (HTML, CSS, JS, GitHub, AI tools) when relevant. Never mention Flutter or skills he does not have. Leave empty for formal scholarship portals."
 }}
 
 OPPORTUNITY DATA:
@@ -554,6 +574,100 @@ def requires_missing_documents(text: str = "") -> bool:
     return bool(_TEST_REQUIRED_RE.search(low) or _PASSPORT_REQUIRED_RE.search(low))
 
 
+
+# ==================== ROLE / EXPERIENCE / EXPIRY FILTERS ====================
+# Nati (31 Dec 2026): no Flutter/mobile-app roles, no Senior/Mid-level,
+# nothing requiring 2+ years of experience, no expired programmes.
+_EXCLUDED_ROLE_RE = re.compile(
+    r"\bflutter\b|\bdart\s+(developer|development|programmer|engineer)\b"
+    r"|\bmobile\s+(app\s+)?(developer|development|engineer|programmer)\b"
+    r"|\b(android|ios)\s+(app\s+)?(developer|development|engineer)\b"
+    r"|\breact\s+native\b|\bsenior\b|\bmid[- ]level\b|\bmidlevel\b"
+    r"|\b(lead|principal|staff)\s+(web\s+|software\s+)?(developer|engineer)\b",
+    re.I,
+)
+_EXP_YEARS_RE = re.compile(
+    r"(\d+)\s*\+?\s*(?:-|\u2013|to)?\s*\d*\s*(?:years?|yrs?)\b[^.]{0,40}\bexperience\b"
+    r"|\bexperience\b[^.]{0,30}(\d+)\s*\+?\s*(?:years?|yrs?)\b"
+    r"|\b(two|three|four|five|six|seven|eight|nine|ten)\s*\+?\s*(?:years?|yrs?)\b[^.]{0,40}\bexperience\b",
+    re.I,
+)
+_UPFRONT_RE = re.compile(
+    r"upfront\s+(payment|fee|deposit)|pay\s+upfront|payment\s+upfront"
+    r"|(training|equipment|starter kit|registration)\s+fee\s+(required|must)",
+    re.I,
+)
+_MONTHS = {m: i + 1 for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july",
+     "august", "september", "october", "november", "december"])}
+_DATE_CTX_RE = re.compile(
+    r"(deadline|apply by|applications? clos\w*|closing date|event date|"
+    r"conference date|held on|takes place|starts? on|date\s*:)",
+    re.I,
+)
+
+
+def _explicit_dates(text: str) -> list:
+    dates = []
+    low = str(text or "").lower()
+    for d, mon, y in re.findall(
+            r"\b(\d{1,2})(?:st|nd|rd|th)?\s+"
+            r"(january|february|march|april|may|june|july|august|september|"
+            r"october|november|december)\s+(\d{4})\b", low):
+        try:
+            dates.append(datetime.date(int(y), _MONTHS[mon], int(d)))
+        except ValueError:
+            pass
+    for mon, d, y in re.findall(
+            r"\b(january|february|march|april|may|june|july|august|"
+            r"september|october|november|december)\s+(\d{1,2})"
+            r"(?:st|nd|rd|th)?,?\s+(\d{4})\b", low):
+        try:
+            dates.append(datetime.date(int(y), _MONTHS[mon], int(d)))
+        except ValueError:
+            pass
+    for y, m, d in re.findall(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b", low):
+        try:
+            dates.append(datetime.date(int(y), int(m), int(d)))
+        except ValueError:
+            pass
+    return dates
+
+
+def has_expired_explicit_date(title: str = "", body: str = "") -> bool:
+    """True when a deadline/event date written in the text has passed
+    (e.g. an expired 2026 conference). Plain publication dates without
+    deadline/event context do not block an item."""
+    text = f"{title} {body}"
+    if not _DATE_CTX_RE.search(text):
+        return False
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    return any(d < today for d in _explicit_dates(text))
+
+
+def is_excluded_role(title: str = "", body: str = "") -> bool:
+    """Flutter/mobile-app, Senior/Mid-level, 2+ years experience, or
+    upfront-payment roles must never reach Nati."""
+    text = f"{title} {body}"
+    if _EXCLUDED_ROLE_RE.search(str(title or "")):
+        return True
+    # In the body, only block clear role/experience requirements so a
+    # passing mention (e.g. a company page) does not kill a good item.
+    if re.search(r"\b(flutter|mobile app)\b[^.]{0,50}"
+                 r"(developer|development|experience|required|skills?)",
+                 str(body or ""), re.I):
+        return True
+    if _UPFRONT_RE.search(text):
+        return True
+    for m in _EXP_YEARS_RE.finditer(text):
+        num = m.group(1) or m.group(2)
+        if num and int(num) >= 2:
+            return True
+        if m.group(3):  # two/three/... years of experience
+            return True
+    return False
+
+
 def is_blocked_opportunity(opp: dict) -> bool:
     """True for stored items that must never be shown: anti-AI programmes,
     Global UGRAD (Ethiopia ineligible this cycle), fee traps, expired,
@@ -580,7 +694,17 @@ def is_blocked_opportunity(opp: dict) -> bool:
         f"{opp.get('eligibility', '')} {opp.get('amharic_summary', '')}"
     ):
         return True
+    if is_excluded_role(
+        title,
+        f"{opp.get('level', '')} {opp.get('eligibility', '')} "
+        f"{opp.get('amharic_summary', '')}",
+    ):
+        return True
     if is_expired(opp.get("deadline")):
+        return True
+    if has_expired_explicit_date(
+        title, f"{opp.get('eligibility', '')} {opp.get('amharic_summary', '')}"
+    ):
         return True
     return False
 
@@ -606,6 +730,7 @@ def sanitize_opportunity(opp) -> dict | None:
     for field in ("amharic_summary", "amharic_advice", "level", "funding",
                   "eligibility", "next_step", "proposal"):
         cleaned[field] = clean_amharic_text(opp.get(field))
+    cleaned["proposal"] = fix_profile_text(cleaned.get("proposal") or "")
     cleaned["added_at"] = str(opp.get("added_at") or "")
     return cleaned
 
@@ -835,6 +960,12 @@ def passes_title_prefilter(title: str, url: str = "") -> bool:
     if is_postgraduate_only(title):
         print(f"  [BLOCKED Master's/PhD level] {str(title)[:70]}")
         return False
+    if is_excluded_role(title):
+        print(f"  [BLOCKED Flutter/mobile/senior role] {str(title)[:70]}")
+        return False
+    if has_expired_explicit_date(title):
+        print(f"  [BLOCKED expired date] {str(title)[:70]}")
+        return False
     return not any(bad in low_title for bad in TITLE_BLOCKED_KEYWORDS)
 
 
@@ -873,6 +1004,12 @@ def passes_body_prefilter(title: str, body_text: str) -> bool:
         return False
     if requires_missing_documents(body_text):
         print(f"  [BLOCKED needs test/passport Nati lacks] {str(title)[:70]}")
+        return False
+    if is_excluded_role(title, body_text):
+        print(f"  [BLOCKED Flutter/mobile/senior/2+yr/upfront] {str(title)[:70]}")
+        return False
+    if has_expired_explicit_date(title, body_text):
+        print(f"  [BLOCKED expired date] {str(title)[:70]}")
         return False
     return not any(bad in low_body for bad in BODY_BLOCKED_KEYWORDS)
 
@@ -1078,7 +1215,8 @@ def fetch_linkedin_jobs() -> list:
 def fetch_remotive() -> list:
     items, seen_local = [], set()
     endpoints = [
-        "https://remotive.com/api/remote-jobs?search=flutter&limit=20",
+        "https://remotive.com/api/remote-jobs?search=junior%20web%20developer&limit=20",
+        "https://remotive.com/api/remote-jobs?search=voice%20over&limit=20",
         "https://remotive.com/api/remote-jobs?search=intern&limit=30",
         "https://remotive.com/api/remote-jobs?search=transcription&limit=20",
         "https://remotive.com/api/remote-jobs?search=translator&limit=20",
@@ -1269,7 +1407,8 @@ PROFILE_PHRASE = "2nd-year Biotechnology undergraduate student at AASTU (3.98 CG
 
 
 def fix_profile_text(text: str) -> str:
-    """Drafts must never call Nati a Computer Science student."""
+    """Drafts must never call Nati a Computer Science student or claim
+    skills he does not have (no Flutter/Dart/mobile-app claims)."""
     if not text:
         return text
     patterns = [
@@ -1283,12 +1422,19 @@ def fix_profile_text(text: str) -> str:
     out = text
     for pat in patterns:
         out = re.sub(pat, PROFILE_PHRASE, out, flags=re.I)
-    return out
+    # Remove false-skill claims sentence by sentence.
+    kept = []
+    for sent in re.split(r"(?<=[.!?])\s+", out):
+        if re.search(r"\b(flutter|dart|mobile app|android app|ios app)\b",
+                     sent, re.I):
+            continue
+        kept.append(sent)
+    return " ".join(kept).strip()
 
 
 def telegram_priority(opp: dict) -> float:
-    """Tutoring, software and Amharic transcription jobs go to Telegram
-    first; scholarships/volunteer still rank by score for remaining slots."""
+    """Tutoring, voice/translation/transcription and junior web jobs go
+    to Telegram first; scholarships rank by score for remaining slots."""
     score = float(opp.get("score") or 0)
     cat = str(opp.get("category") or "")
     text = f"{opp.get('title', '')} {opp.get('eligibility', '')}".lower()
@@ -1297,8 +1443,8 @@ def telegram_priority(opp: dict) -> float:
         if any(k in text for k in ("addisu gebeya", "4 kilo", "6 kilo",
                                     "kazanchis", "mexico", "online", "diaspora")):
             bonus += 8
-        if any(k in text for k in ("mathematics", "maths", "physics",
-                                    "chemistry", "biology", "english")):
+        if any(k in text for k in ("mathematics", "maths", "math", "physics",
+                                    "chemistry")):
             bonus += 5
         return score + bonus
     if cat == "Scholarship" and any(
@@ -1308,9 +1454,11 @@ def telegram_priority(opp: dict) -> float:
     if cat == "Remote" and any(
         k in text
         for k in (
-            "flutter", "dart", "python", "software", "mobile", "web",
-            "developer", "transcri", "annotation", "translation",
-            "translator", "amharic", "audio",
+            "voice over", "voiceover", "news reader", "news reading",
+            "narrator", "transcri", "translation", "translator", "amharic",
+            "audio", "junior web", "web developer", "web development",
+            "website builder", "ai website", "html", "css", "javascript",
+            "entry level", "entry-level", "intern",
         )
     ):
         return score + 15
@@ -1524,7 +1672,7 @@ def send_deadline_reminders(state: dict) -> None:
 
 
 
-SUMMARY_VERSION = "2026-12-31-bachelor-only"
+SUMMARY_VERSION = "2026-12-31-profile-junior-web-voice"
 
 
 def send_run_summary(state: dict, new_count: int, sent_count: int) -> None:
@@ -1545,7 +1693,10 @@ def send_run_summary(state: dict, new_count: int, sent_count: int) -> None:
             "ስኮላርሺፖች ለ Bachelor/undergraduate ብቻ ናቸው።\n"
             "👤 ለአንተ ብቻ የሚሆኑት ይመጣሉ፦ passport እና TOEFL/IELTS/Duolingo/SAT/ACT "
             "የሚጠይቁ ተወግደዋል፣ medium-of-instruction letter የሚቀበሉ ብቻ ቀርተዋል።\n"
-            "🔁 ተመሳሳይ ዕድል ደግሞ አይደገምም፤ ከሰኞ/ረቡዕ/አርብ scout ሪፖርት የተለየ ነው።\n\n"
+            "🔁 ተመሳሳይ ዕድል ደግሞ አይደገምም፤ ከሰኞ/ረቡዕ/አርብ scout ሪፖርት የተለየ ነው።\n"
+            "💻 Flutter/mobile app እና Senior/Mid-level (2+ ዓመት ልምድ) ሥራዎች "
+            "አይመጡም፤ Junior/Intern Web፣ AI Website Builder፣ voice-over/"
+            "news reading፣ translation/transcription እና tutoring ይመጣሉ።\n\n"
             f"📊 <b>አሁን dashboard ላይ፦ {len(opps)} ዕድሎች</b>\n"
             f"🎓 Scholarship፦ {counts['Scholarship']} · 🤝 Volunteer፦ {counts['Volunteer']}\n"
             f"📚 Tutoring፦ {counts['Tutoring']} · 💻 Remote፦ {counts['Remote']}\n"
@@ -1640,7 +1791,7 @@ def generate_dashboard(state: dict) -> None:
       <div class="stat"><div class="val" style="font-size:1rem">{now_utc}</div><div class="lbl">የመጨረሻ ፍተሻ<br/>Last scan</div></div>
     </div>
     <div class="toolbar">
-      <input id="q" class="search" type="search" placeholder="ፈልግ — scholarship, Flutter, tutoring, volunteer…" aria-label="Search opportunities" />
+      <input id="q" class="search" type="search" placeholder="ፈልግ — scholarship, tutoring, voice over, junior web…" aria-label="Search opportunities" />
       <select id="sort" class="sort" aria-label="Sort opportunities">
         <option value="deadline">በመዝጊያ ቀን አድርድር</option>
         <option value="score">በነጥብ አድርድር</option>
@@ -1657,7 +1808,7 @@ def generate_dashboard(state: dict) -> None:
     </div>
     <p class="showing" id="showing"></p>
     <div id="list" class="grid"></div>
-    <footer>የሚፈተሹ ምንጮች፦ የTelegram ቻናሎች ({html.escape(channels)})፣ EthioScholarship፣ Open Opportunities፣ Ethiojobs፣ ETcareers፣ Afriwork፣ HahuJobs፣ LinkedIn፣ Remotive፣ የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች። ጊዜያቸው ያለፈባቸው፣ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ እና የማስተርስ/የዶክትሬት ዕድሎች በራስ-ሰር ይወገዳሉ፤ ስኮላርሺፖች ለ Bachelor/undergraduate ብቻ ናቸው።</footer>
+    <footer>የሚፈተሹ ምንጮች፦ የTelegram ቻናሎች ({html.escape(channels)})፣ EthioScholarship፣ Open Opportunities፣ Ethiojobs፣ ETcareers፣ Afriwork፣ HahuJobs፣ LinkedIn፣ Remotive፣ የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች። ጊዜያቸው ያለፈባቸው፣ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ፣ የማስተርስ/የዶክትሬት፣ የ Flutter/mobile app እና Senior/Mid-level (2+ ዓመት ልምድ) ዕድሎች በራስ-ሰር ይወገዳሉ፤ ስኮላርሺፖች ለ Bachelor/undergraduate ብቻ ናቸው።</footer>
   </div>
   <script>
     const DATA = {safe_json};
@@ -1785,7 +1936,8 @@ def generate_readme(state: dict) -> None:
         "- **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, "
         "Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች\n\n"
         "ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ፣ AI በጥብቅ "
-        "የሚከለክሉ እና የማስተርስ/የዶክትሬት (Master's/PhD) ዕድሎች በራስ-ሰር ይወገዳሉ፤ "
+        "የሚከለክሉ፣ የማስተርስ/የዶክትሬት (Master's/PhD)፣ የ Flutter/mobile app እና "
+        "Senior/Mid-level (2+ ዓመት ልምድ) ዕድሎች በራስ-ሰር ይወገዳሉ፤ "
         "ስኮላርሺፖች ለ Bachelor/undergraduate ብቻ ናቸው።\n\n"
         + "\n\n".join(sections)
         + "\n"
@@ -1997,16 +2149,14 @@ def main() -> None:
             before = len(state.get("opportunities") or [])
             state["opportunities"] = [
                 o for o in (state.get("opportunities") or [])
-                if not (isinstance(o, dict) and is_postgraduate_only(
-                    str(o.get("title") or ""), str(o.get("level") or ""),
-                    str(o.get("eligibility") or ""),
-                    str(o.get("amharic_summary") or "")))
+                if not (isinstance(o, dict) and is_blocked_opportunity(o))
             ]
             removed = before - len(state["opportunities"])
             if removed:
-                print(f"🧹 Removed {removed} stored Master's/PhD items.")
+                print(f"🧹 Removed {removed} stored blocked items "
+                      "(Master's/PhD, Flutter/mobile, senior, expired).")
         except Exception as e:
-            print(f"[WARN] Postgraduate prune failed: {e}")
+            print(f"[WARN] Blocked-item prune failed: {e}")
         try:
             send_run_summary(state, len(new_opportunities), sent_count)
         except Exception as e:
