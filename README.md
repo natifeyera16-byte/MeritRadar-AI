@@ -3,8 +3,8 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-31 11:49 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `141` (Scholarship: 35 · Volunteer: 39 · Tutoring: 15 · Remote: 52)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-31 14:14 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `142` (Scholarship: 35 · Volunteer: 39 · Tutoring: 15 · Remote: 53)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
@@ -197,7 +197,7 @@
 - **[Tutor at Allegiance Global](https://et.linkedin.com/jobs/view/tutor-at-allegiance-global-4505144648)** — Paid Tutor Job (0 Cost to Apply) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በኣዲስ አበባ የሚገኝ የቱቶሪንግ የስራ እድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
 
-## Remote — የርቀት ስራ (52)
+## Remote — የርቀት ስራ (53)
 
 - **[3 Months RC Trust Internship 2027 in Germany](https://t.me/opcorners/7360)** — 100% Fully Funded (Airfare, Accommodation, Living Expenses) | የመዝጊያ ቀን፦ 2026-12-31 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በጀርመን ሀገር የሚዘጋጅ የሶስት ወር ሙሉ የገንዘብ ድጋፍ ያለው የኢንተርንሺፕ ፕሮግራም ሲሆን፣ የጉዞ፣ የመኖሪያ እና የኑሮ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ማመልከቻው ሙሉ በሙሉ ነፃ ነው።
@@ -289,6 +289,8 @@
   - ይህ የርቀት የስራ እድል በአማርኛ የድምፅ ትራንስክሪፕሽን እና ሴግሜንቴሽን ላይ እንድንሰራ የሚያስችለን ሲሆን ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆኖ ማመልከት ይቻላል።
 - **[University of Rochester International Student Summer Research Program](https://opportunitiescorners.com/university-of-rochester-summer-program-2027/)** — Fully Funded | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Opportunities Corners | ነጥብ፦ 90/100
   - በአሜሪካ ሮቼስተር ዩኒቨርሲቲ ለዓለም አቀፍ የዲግሪ ተማሪዎች የተዘጋጀ ሙሉ ነፃ የክረምት ምርምር ፕሮግራም ነው።
+- **[Free Customer Experience Career Readiness Training](https://t.me/arifjobs/1981)** — 100% Free Training (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 85/100
+  - ይህ የደንበኞች አገልግሎት ስልጠና ሙሉ በሙሉ ነፃ በመስመር ላይ የሚሰጥ እና ምንም ክፍያ የማይጠይቅ ፕሮግራም ነው።
 - **[Full Stack Web Development Internship Program at Woovl](https://www.linkedin.com/jobs/view/full-stack-web-development-internship-program-at-woovl-one-stop-solution-4448957071)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ የሪሞት ድረ-ገጽ ልማት ኢንተርንሺፕ ፕሮግራም ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆነው ለመስራት የሚያስችል ሲሆን ምንም ዓይነት ወጪ አይጠይቅም።
 - **[Junior Web Developer & Digital Tracking Assistant (Shopify & Analytics)](https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd1FzSG01WndLczc1eXBmbjdzR1R3LTk4QjFlOXdzS1FjdEROX0lCd1dvWk9nd3dVSHM0WXpNQmtEQU1PQTJ0cklhczVwWkZudXU0RDVxdmd6dTJpSnZHOXNkYUNLNGVhY2hHdVhwYThrOFdsLXJoTjFJVzJBdE9uVHlGdndUZGtDWnBDeW5CdkJmYTBNVVliWEVVRlBDZWFhWEtlSGJDLVJtaVBkTnVxUWE4RFRuTFRnWkZDQ2lLbUg?oc=5)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Remote) | ነጥብ፦ 85/100
