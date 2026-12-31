@@ -3,14 +3,14 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-31 11:29 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `137` (Scholarship: 34 · Volunteer: 39 · Tutoring: 15 · Remote: 49)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-31 11:49 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `141` (Scholarship: 35 · Volunteer: 39 · Tutoring: 15 · Remote: 52)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
-ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ፣ AI በጥብቅ የሚከለክሉ እና የማስተርስ/የዶክትሬት (Master's/PhD) ዕድሎች በራስ-ሰር ይወገዳሉ፤ ስኮላርሺፖች ለ Bachelor/undergraduate ብቻ ናቸው።
+ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ፣ AI በጥብቅ የሚከለክሉ፣ የማስተርስ/የዶክትሬት (Master's/PhD)፣ የ Flutter/mobile app እና Senior/Mid-level (2+ ዓመት ልምድ) ዕድሎች በራስ-ሰር ይወገዳሉ፤ ስኮላርሺፖች ለ Bachelor/undergraduate ብቻ ናቸው።
 
-## Scholarship — ስኮላርሺፕ (34)
+## Scholarship — ስኮላርሺፕ (35)
 
 - **[Young Economic Forum 2027 in Dubai](https://t.me/opcorners/7367)** — 100% Fully Funded (Airfare, Meals, Accommodation, UAE Visa Support) | የመዝጊያ ቀን፦ 2026-12-31 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በዱባይ የሚዘጋጅ አጭር መድረክ ሲሆን የበረራ፣ የመኝታ እና የቪዛ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
@@ -64,6 +64,8 @@
   - ይህ የርቀት (Remote) የክረምት እና የአየር ንብረት ለውጥ fellowship 100% ነፃ ሲሆን በቤትዎ ሆኖ በመሥራት 1,000 ዶላር Stipend እንድያገኙ ያስችሎታል። ምንም ዓይነት የትራንስፖርት ወይም የvisa ወጪ አያስፈልገውም።
 - **[Debrecen Full-Time Undergraduate Scholarships for Ethiopians](https://news.google.com/rss/articles/CBMicEFVX3lxTE1vQlkyVGVPOFh0cWE5MC1YQWllanZ4WTNwLVpGSUdscjM3SFdiNmZaWTRYd1ZGajhUN1NLTjZlT2NNaE1fVGlBUW9hU2tJZ0VQNU1wQVl1NDU3LThRdDVvdXBuQy1yTnREWmkyS3otSmw?oc=5)** — Fully Funded | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Bachelor's / Common App) | ነጥብ፦ 95/100
   - በሀንጋሪ ዴብሬሰን ዩኒቨርሲቲ ለኢትዮጵያውያን የዲግሪ ተማሪዎች የሚሰጥ ሙሉ ስኮላርሺፕ ነው።
+- **[Mastercard Foundation Scholars Program 2026 at Pan-Atlantic University](https://news.google.com/rss/articles/CBMipgFBVV95cUxNblN3Q2doMDFDSHlZSkp4Zk1tbGVaME9WblVMbXhMaTlzUV9oQXhlY09fQ0hsNjRmSmRxQkNmblBnNjBYdzFXQW5TWDZ3dEY3SXdoa0Fsa2g2WnhOc1hUTkFnNlJNT3pVR3dpb05tMUhTWTZjU0Fsd18yb3JXOXJTSlRuSkEyTXBuNV9QOWJMWXRNUnFQQUhrdHE5ZHlTdjd1cDZRcnh3?oc=5)** — 100% Fully Funded (Tuition, Flights, Housing, Stipend) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Scholarship) | ነጥብ፦ 95/100
+  - ይህ ሙሉ በሙሉ በነጻ የትምህርት፣ የመኖሪያ እና የጉዞ ወጪዎችን የሚሸፍን የነፃ ትምህርት ዕድል ነው። ምንም ክፍያ አይጠይቅም።
 - **[Stipendium Hungaricum Scholarship at University of Debrecen](https://openopportunities.org/opportunities/stipendium-hungaricum-scholarship-at-university-of-debrecen/)** — Fully Funded | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 95/100
   - የሃንጋሪ መንግስት የትምህርት ዕድል ሲሆን ሙሉ የትምህርት ክፍያ፣ ወርሃዊ አበል እና የመኖሪያ ቤት ድጋፍን ያካትታል።
 - **[The Sir Cyril Taylor Young African Leaders Fellowship Program 2027](https://news.google.com/rss/articles/CBMirAFBVV95cUxNRFkxdVpENzlxQThKOHgyekRvQ1liQ0lBWjdGekhPdGI3TmVvMm1sM2VjWlhfMF92a0lFSGRHUGpaT2ZVODZKZUpCWmZYd0tGcTRELVNjV1RSX2dQbWIwYXlNelQ5RUlsbjJWVEowemVFbnM1Vy1CaWdONmdGRHM0VnhHR3VvUGs5bkd5NEs2TnRGNS1WQnRoUGJTNk9ib012SklRbGJXM0c3SjZj?oc=5)** — 100% Fully Funded (Flights, Housing, Assembly Pass, and Living Costs) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Scholarship) | ነጥብ፦ 95/100
@@ -195,7 +197,7 @@
 - **[Tutor at Allegiance Global](https://et.linkedin.com/jobs/view/tutor-at-allegiance-global-4505144648)** — Paid Tutor Job (0 Cost to Apply) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በኣዲስ አበባ የሚገኝ የቱቶሪንግ የስራ እድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
 
-## Remote — የርቀት ስራ (49)
+## Remote — የርቀት ስራ (52)
 
 - **[3 Months RC Trust Internship 2027 in Germany](https://t.me/opcorners/7360)** — 100% Fully Funded (Airfare, Accommodation, Living Expenses) | የመዝጊያ ቀን፦ 2026-12-31 | ምንጭ፦ Telegram @opcorners | ነጥብ፦ 98/100
   - ይህ በጀርመን ሀገር የሚዘጋጅ የሶስት ወር ሙሉ የገንዘብ ድጋፍ ያለው የኢንተርንሺፕ ፕሮግራም ሲሆን፣ የጉዞ፣ የመኖሪያ እና የኑሮ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ማመልከቻው ሙሉ በሙሉ ነፃ ነው።
@@ -281,12 +283,18 @@
   - ይህ በኢትዮጵያ ኤድቴክ ቴክኖሎጂ ጅምር ላይ የሚሰራ የሶፍትዌር ኢንጂነሪንግ የኢንተርንሺፕ እድል ሲሆን ሙሉ በሙሉ በነጻ የሚሰራ እና ምንም ወጪ የማይጠይቅ ነው።
 - **[Global Health Action (GHA) Internships 2027](https://news.google.com/rss/articles/CBMicEFVX3lxTE8yZmpsWXJNMnBTSnRxU1N3MEJ3ZmtPb2l5YXp2ODVWdUFXdkVxamM0RmdBbXUwQUNYZFJIN2xlWW1NdF9xVEk5aEZCNnBQbVlfSEVhdThqSzBEVGFyRFBqN1hNNHp2dXRpdDhwaEZPWTU?oc=5)** — 100% Fully Funded (Paid Remote / 0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Remote) | ነጥብ፦ 90/100
   - ይህ ከክፍያ ነጻ እና ሙሉ በሙሉ በኦንላይን የሚሰጥ የዓለም አቀፍ ጤና የኢንተርንሺፕ እድል ነው። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
+- **[News Reporter / News Anchor at Tikvah Ethiopia](https://et.linkedin.com/jobs/view/news-reporter-news-anchor-4505717816)** — Paid Role (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 90/100
+  - ቲክቫ ኢትዮጵያ የዜና አንባቢ/አቅራቢ ክፍት የሥራ መደብ አውጥቷል። ይህ ሥራ ያለ ምንም የገንዘብ ወጪ ሙሉ በሙሉ በነጻ ማመልከት የሚቻልበት ዕድል ነው።
 - **[Terac Remote Amharic Audio Transcription & Segmentation](https://t.me/arifjobs/1906)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 90/100
   - ይህ የርቀት የስራ እድል በአማርኛ የድምፅ ትራንስክሪፕሽን እና ሴግሜንቴሽን ላይ እንድንሰራ የሚያስችለን ሲሆን ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆኖ ማመልከት ይቻላል።
 - **[University of Rochester International Student Summer Research Program](https://opportunitiescorners.com/university-of-rochester-summer-program-2027/)** — Fully Funded | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Opportunities Corners | ነጥብ፦ 90/100
   - በአሜሪካ ሮቼስተር ዩኒቨርሲቲ ለዓለም አቀፍ የዲግሪ ተማሪዎች የተዘጋጀ ሙሉ ነፃ የክረምት ምርምር ፕሮግራም ነው።
-- **[Flutter Developer at HiroJet](https://in.linkedin.com/jobs/view/flutter-developer-at-hirojet-4503605917)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
-  - ሂሮጄት የተባለ ኩባንያ የፍላትተር ዴቨሎፐር የርቀት ስራ ክፍት የስራ መደብ አውጥቷል። ይህ ስራ ሙሉ በሙሉ በኢንተርኔት የሚሰራ እና ምንም አይነት ወጪ የማይጠይቅ ነው።
+- **[Full Stack Web Development Internship Program at Woovl](https://www.linkedin.com/jobs/view/full-stack-web-development-internship-program-at-woovl-one-stop-solution-4448957071)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
+  - ይህ የሪሞት ድረ-ገጽ ልማት ኢንተርንሺፕ ፕሮግራም ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆነው ለመስራት የሚያስችል ሲሆን ምንም ዓይነት ወጪ አይጠይቅም።
+- **[Junior Web Developer & Digital Tracking Assistant (Shopify & Analytics)](https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd1FzSG01WndLczc1eXBmbjdzR1R3LTk4QjFlOXdzS1FjdEROX0lCd1dvWk9nd3dVSHM0WXpNQmtEQU1PQTJ0cklhczVwWkZudXU0RDVxdmd6dTJpSnZHOXNkYUNLNGVhY2hHdVhwYThrOFdsLXJoTjFJVzJBdE9uVHlGdndUZGtDWnBDeW5CdkJmYTBNVVliWEVVRlBDZWFhWEtlSGJDLVJtaVBkTnVxUWE4RFRuTFRnWkZDQ2lLbUg?oc=5)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Remote) | ነጥብ፦ 85/100
+  - ይህ የርቀት የስራ እድል ዜሮ ወጪ የሚጠይቅ እና በጁኒየር ድር ልማት ችሎታዎ መስራት የሚችሉበት ስራ ነው።
+- **[Odoo Web Development Intern – International Remote Internship](https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdUlrakN5dkJaRlNmUlB2bVlxYlFHSEtZMFZyallhUTNqdzVtTFQ4RjVUek50MzRKZl9uRHpiN1puc1plV19LZU5uQzlDNW5RSDFSREJ3X1htM0FtS3VKRndYZFRiRVNnNEtDVmxnN3llRnVSaVNCNzdkT01EVV80bnpVZTdjeVZ4M05NVnd4M2VQV3BwakdWU0luMlNLVE1YdGNocjA5cWFzNnVIcTFCcmdKazJqY0FzT1JzTGpxaHdrODNSWGcySlI2NFdMQTJiVlVySVhUZzhlS2c?oc=5)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Remote) | ነጥብ፦ 85/100
+  - ይህ የሪሞት ኢንተርንሺፕ እድል ሙሉ በሙሉ ከወጪ ነፃ ሲሆን ለጁኒየር ዌብ ዴቨሎፕመንት ክህሎትዎ ጥሩ የስራ ልምድ ይሰጣል።
 - **[OECD Paid Internship Programme](https://opportunitiesforyouth.org/2026/12/28/oecd-internship-programme-2021/)** — Paid Intern / Remote Modality Available (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 85/100
   - ይህ የኢኮኖሚ ትብብርና ልማት ድርጅት (OECD) የክፍያ ዕድል ያለው የኢንተርንሺፕ መርሃ ግብር ሲሆን፣ በመስመር ላይም ሆነ በአካል መስራት የሚያስችል እና ምንም ወጪ የማይጠይቅ ነው።
 - **[Remote Office Assistant at Coalition Technologies](https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Remotive | ነጥብ፦ 85/100
