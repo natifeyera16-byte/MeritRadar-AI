@@ -3,8 +3,8 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-31 14:14 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `142` (Scholarship: 35 · Volunteer: 39 · Tutoring: 15 · Remote: 53)
+- **የመጨረሻ ፍተሻ (Last scan):** `2026-12-31 21:49 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `143` (Scholarship: 35 · Volunteer: 40 · Tutoring: 15 · Remote: 53)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
@@ -83,7 +83,7 @@
 - **[Global Youth Biodiversity Network](https://openopportunities.org/opportunities/global-youth-biodiversity-network/)** — 100% Free / Fully Covered Network Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ የአካባቢ ጥበቃ እና ሉዓላዊ ወጣቶች ንቅናቄ ሲሆን ምንም አይነት ወጪ ሳይጠይቅ በአለም አቀፍ ደረጃ በጎ ፈቃደኛ በመሆን እንዲሳተፉ ያስችላል።
 
-## Volunteer — የበጎ ፈቃድ (39)
+## Volunteer — የበጎ ፈቃድ (40)
 
 - **[EmpowerED Youth Advisory Group 2027](https://opportunitiesforyouth.org/2026/12/30/empowered-youth-advisory-group-2027-apply-for-a-e150-monthly-stipend-to-shape-global-comprehensive-sexuality-education/)** — Paid Remote (€150 Monthly Stipend, 0 Cost) | የመዝጊያ ቀን፦ 2027-01-05 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 95/100
   - ይህ የዩኤንኤፍፒኤ እና የCHOICE for Youth ፕሮግራም ሲሆን ወጣት መሪዎችን በመጋበዝ የ12 ወር ኦንላይን ስራ በወር 150 ዩሮ አበል ይሰጣል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
@@ -135,6 +135,8 @@
   - ይህ የተባበሩት መንግስታት የበጎ ፈቃድ ፕሮግራም ሲሆን ሙሉ በሙሉ በኦንላይን የሚከናወን እና ምንም አይነት ወጪ የማይጠይቅ የህግ እና አስተዳደራዊ ድጋፍ ስራ ነው።
 - **[Research Volunteer at The Research Circle](https://au.linkedin.com/jobs/view/research-volunteer-at-the-research-circle-4503386520)** — 100% Free Remote Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 90/100
   - ይህ ከኢትዮጵያ ሆኖ በኦንላይን መስራት የሚቻል የምርምር ሰኞች (volunteer) እድል ሲሆን፣ ምንም ወጪ አይጠይቅም።
+- **[Support design of reports, communication and visibility material - United Nations Volunteers](https://news.google.com/rss/articles/CBMiX0FVX3lxTE0zRGV0QlEzVlBvQXJCTUVZRVR5RTUtZU01T0NSV1ZMTjNiZGFUMzdBTzI3cGYyYkllX3p5b0s5VjhaZTBKb2xwS2pRUGl1TFMxVVdLa3VfREE2dHBjYUVj?oc=5)** — 100% Free Remote Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 90/100
+  - ይህ የዩናይትድ ናቸንስ ቮለንተርስ የኦንላይን የበጎ ፈድ ስራ ሲሆን ሙሉ በሙሉ ከቤት ሆነው የሚሰሩበት እና ምንም ወጪ የማይጠይቅ ነፃ እድል ነው።
 - **[UN Online Volunteering - United Nations Volunteers](https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LQnpfV1JxNlgyMUpweFZJSFdTZEsyVk9KVXlCWXNUdzY4MTJwN0JkSFBSRm5lT1Z4ME9zMUZqUUNOZDM3bzNfQjRoTlNRRlJ0d01rQ3Rn?oc=5)** — 100% Free Remote Volunteering (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Grant / Summit) | ነጥብ፦ 90/100
   - ይህ የUN የመስመር ላይ የበጎ ፈቃድ መርሃ ግብር ከኢትዮጵያ ሆነው በነጻ የሚሰሩበት እና ምንም ወጪ የማይጠይቅ እድል ነው።
 - **[Volunteer Management, Recruitment and Institutional Systems Development - UNV](https://news.google.com/rss/articles/CBMiX0FVX3lxTE1xb2pzMFZxYzVRWEhXanlsaTFMTDV2MXVaeG5NempITldiZVRCNlhWZ3lnemlveDNXaGlVRmh1R1M4Y3RZQURqVnpQckNja1Y3ak1wQjdkZjdzZ3Yya0hR?oc=5)** — 100% Free Remote / UN Volunteer Opportunity | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Grant / Summit) | ነጥብ፦ 90/100
