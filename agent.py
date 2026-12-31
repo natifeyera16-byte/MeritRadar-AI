@@ -9,7 +9,17 @@ Design rules:
   volunteer programmes, Addis Ababa tutoring jobs, and remote freelance /
   internship / tech jobs.
 - Only hard filters: expired, application fee / out-of-pocket cost,
-  Ethiopia excluded, strict anti-AI bans (incl. SPAR / MATS), and scams.
+  Ethiopia excluded, strict anti-AI bans (incl. SPAR / MATS), scams, and
+  Master's / Doctorate (PhD) / postgraduate-only programmes. Nati is a
+  2nd-year undergraduate, so scholarships must be Bachelor/undergraduate
+  level (or clearly open to undergraduate students).
+- Personalised to Nati only: no passport yet, no TOEFL/IELTS/Duolingo/
+  SAT/ACT (medium-of-instruction letter instead), Addis Ababa tutoring
+  near Addisu Gebeya / 4 Kilo / 6 Kilo or online, remote Flutter/Dart/
+  Python/software and Amharic-English translation/transcription work.
+  De-duplication (canonical URL + normalised title in seen.json) keeps
+  the same listing from repeating, so MeritRadar stays different from
+  the Mon/Wed/Fri scout reports.
 - One failing source, channel, page, or item must never stop the whole run:
   every collector and every candidate is wrapped in its own try/except, and
   main() always tries to save state + regenerate dashboard/README at the end.
@@ -146,8 +156,8 @@ def build_search_queries() -> list:
     years = f"{year} OR {year + 1}"
     return [
         # Scholarships & fellowships — all fields, fully funded, zero fee
-        ("Scholarship", f'fully funded scholarship Ethiopia OR Africa undergraduate "no application fee" {years}'),
-        ("Scholarship", f'site:scholarship.et "fully funded" scholarship {years}'),
+        ("Scholarship", f'fully funded bachelor undergraduate scholarship Ethiopia OR Africa -master -phd -postgraduate "no application fee" {years}'),
+        ("Scholarship", f'site:scholarship.et "fully funded" bachelor undergraduate scholarship {years}'),
         ("Scholarship", f'site:openopportunities.org scholarship OR fellowship "fully funded" {years}'),
         ("Scholarship", f'international fellowship youth leadership fully funded travel stipend Africa {years}'),
         ("Scholarship", f'fully funded summer school OR exchange programme undergraduate Africa flights accommodation {years}'),
@@ -309,12 +319,14 @@ You are MeritRadar AI, a broad-coverage, ZERO-OUT-OF-POCKET opportunity scout fo
 - Financial Constraint (CRITICAL): Nati has $0 budget for applications, visas, flights, relocation, housing, or partial tuition. He MUST NOT pay money out of pocket.
 - Education: 2nd-year Biotechnology undergraduate student at AASTU (3.98 CGPA). His field is Biotechnology — never describe him as a Computer Science student. He has completed 1 full year of study.
 - Status: Independent solo undergraduate student. No registered company, no startup revenue, no completed Bachelor's degree yet.
+- Documents: NO passport yet (application in progress) and NO TOEFL/IELTS/Duolingo/SAT/ACT. He has an English medium-of-instruction letter. Reject anything requiring those tests or a passport number to apply.
+- Tutoring fit: Mathematics, Physics, Chemistry, Biology and English, Grades 1-12, near Addisu Gebeya, 4 Kilo, 6 Kilo and central Addis Ababa, or online including Ethiopian diaspora families. Reject tutoring far outside those areas unless it is online.
 - Skills & Projects: Flutter, Dart, Python, REST APIs, GitHub Actions, MeritRadar AI, private tutoring (Mathematics, Science, English), Amharic/English translation and audio transcription, Red Cross and charity-club leadership.
 
 Today's date (UTC): {today}
 
 COVERAGE — search broadly, do not restrict by field of study. Use exactly one of these 4 categories:
-1. "Scholarship": fully funded scholarships and fellowships in ANY field (leadership, science, tech, social impact, humanities, health, business, etc.), zero application fee, open to Ethiopians. Undergraduate level is preferred, but approve any programme Nati is actually eligible for (including mixed-level programmes with an undergraduate track, summer schools, exchanges, and youth summits that cover all costs).
+1. "Scholarship": fully funded scholarships and fellowships in ANY field (leadership, science, tech, social impact, humanities, health, business, etc.), zero application fee, open to Ethiopians. BACHELOR / UNDERGRADUATE LEVEL ONLY: Nati is a 2nd-year undergraduate with no completed degree. Approve only programmes clearly open to undergraduate/Bachelor students (including summer schools, exchanges, and youth summits that cover all costs). NEVER approve a Master's, MSc, MA, MBA, MPhil, PhD, doctorate, doctoral, postdoc, postgraduate or graduate-school programme, even if it is fully funded.
 2. "Volunteer": trustworthy volunteer programmes done remotely/online from Ethiopia, or in person with travel, housing, and living costs fully covered.
 3. "Tutoring": private/home tutoring or online tutoring jobs in Addis Ababa (Mathematics, Science, English, or all subjects), including postings from public Telegram channels and Ethiopian job sites. GENDER RULE: keep only tutoring posts that are Male, Male/Female, or do not restrict gender; reject every "Female only" / "ሴት ብቻ" tutoring post.
 4. "Remote": remote freelance, internship, part-time, or junior roles — Flutter/Dart, software, Amharic-English translation, audio transcription, data annotation, online tutoring platforms, hackathons, and other remote work open from Ethiopia.
@@ -325,7 +337,9 @@ HARD REJECT ({{"keep": false, "reason": "..."}}) ONLY IF ANY OF THESE APPLY:
 3. EXPIRED: the exact deadline is earlier than {today}.
 4. STRICT ANTI-AI BAN: explicitly forbids AI writing/editing/translation assistance, screens answers with AI detectors, records typing/keystrokes, or is SPAR (sparai.org) / MATS (matsprogram.org).
 5. SCAM OR NOT A REAL OPPORTUNITY: asks for payment to apply or get hired, a pure news article, a video, a generic guide/listicle, or a generic channel announcement ("Join channel" / "Subscribe") with no direct application link or contact and no single concrete opportunity.
-6. CLEARLY INELIGIBLE FOR NATI: strictly requires a completed degree, Master's/PhD-only with no undergraduate track, a legally registered company/revenue, or many years of full-time experience. When eligibility is unclear, keep it and score it lower instead of rejecting.
+6. WRONG STUDY LEVEL (HARD REJECT, no exceptions): Master's / MSc / MA / MBA / MPhil / PhD / doctorate / doctoral / postdoc / postgraduate / graduate-school programmes, anything that requires a completed Bachelor's degree, and scholarships whose level is not clearly undergraduate/Bachelor/student. "Mastercard Foundation" and "masterclass" are NOT Master's programmes.
+7. DOCUMENTS NATI DOES NOT HAVE (HARD REJECT): requires TOEFL, IELTS, Duolingo English Test, SAT or ACT scores (he only has a medium-of-instruction letter), or requires a passport number at application stage (his passport is not issued yet).
+8. CLEARLY INELIGIBLE FOR NATI: a legally registered company/revenue, or many years of full-time experience. For non-scholarship items with unclear eligibility, keep and score lower; for scholarships, unclear level means reject.
 
 APPROVE ({{"keep": true}}) when the cost to Nati is $0 and he can realistically apply from Ethiopia (or, for tutoring, in Addis Ababa / online).
 
@@ -468,9 +482,81 @@ def guess_category(title: str = "", content: str = "", old_category: str = "") -
     return base
 
 
+
+# ==================== STUDY-LEVEL FILTER (BACHELOR ONLY) ====================
+# Nati is a 2nd-year undergraduate. Master's / Doctorate items must never
+# reach the dashboard or Telegram. "Mastercard Foundation" (a Bachelor
+# scholarship) and "masterclass" are deliberately NOT matched.
+_POSTGRAD_PATTERNS = [
+    r"\bmaster'?s\b", r"\bmasters\b(?!\s+foundation)",
+    r"\bmaster\s+(degree|programme|program|studies|student|scholarship)\b",
+    r"\bm\.?sc\.?\b", r"\bmba\b", r"\bmphil\b", r"\bmres\b",
+    r"\bm\.?a\.?\s+(degree|programme|program|scholarship|in)\b",
+    r"\bph\.?d\.?\b", r"\bdphil\b", r"\bdoctorate\b", r"\bdoctoral\b",
+    r"\bpost-?doctoral\b", r"\bpostdoc\b", r"\bpost-?graduate\b",
+    r"\bgraduate\s+(school|programme|program|studies|scholarship|student|degree|level)\b",
+    r"\bfor\s+graduates\s+only\b",
+    r"ማስተርስ", r"ዶክትሬት", r"ፒኤችዲ",
+]
+_POSTGRAD_RE = re.compile("|".join(_POSTGRAD_PATTERNS), re.I)
+_UNDERGRAD_RE = re.compile(
+    r"\b(undergraduate|bachelor'?s|bachelors|first[- ]degree|"
+    r"b\.?sc\.?|b\.?a\.?\s+(degree|programme|program))\b", re.I)
+_REQUIRES_DEGREE_RE = re.compile(
+    r"(must|required to|applicants? (must|should)|candidates? (must|should))"
+    r"[^.]{0,60}(hold|have|completed|obtained|earned|possess)"
+    r"[^.]{0,40}(bachelor|first degree|university degree)"
+    r"|bachelor'?s degree (is )?required"
+    r"|completed (a |their |his |her )?bachelor"
+    r"|degree holders? only", re.I)
+_TEST_REQUIRED_RE = re.compile(
+    r"(toefl|ielts|duolingo|sat|act)[^.]{0,50}(required|must|minimum|score of)"
+    r"|(required|must)[^.]{0,50}(toefl|ielts|duolingo)"
+    r"|valid (toefl|ielts) (score|certificate) (is )?required", re.I)
+_PASSPORT_REQUIRED_RE = re.compile(
+    r"passport (number|copy|scan)[^.]{0,40}(required|must|mandatory)"
+    r"|(must|required to)[^.]{0,40}(have|hold|upload|provide)[^.]{0,30}passport", re.I)
+
+
+def _level_text(*parts) -> str:
+    text = " ".join(str(x or "") for x in parts).lower()
+    text = text.replace("mastercard", " ").replace("masterclass", " ")
+    # "undergraduate" must never trigger the "graduate" patterns.
+    text = text.replace("undergraduate", " bachelorlevel ")
+    text = text.replace("under-graduate", " bachelorlevel ")
+    return text
+
+
+def is_postgraduate_only(title: str = "", level: str = "",
+                         eligibility: str = "", summary: str = "") -> bool:
+    """True when an item is Master's/Doctorate/postgraduate level, or
+    requires a completed Bachelor's degree. Mixed Bachelor+Master items
+    that clearly include an undergraduate track are kept."""
+    title_level = _level_text(title, level)
+    if _POSTGRAD_RE.search(title_level):
+        # Keep only if the title/level itself clearly includes Bachelor.
+        return not _UNDERGRAD_RE.search(title_level)
+    body = _level_text(eligibility, summary)
+    if _REQUIRES_DEGREE_RE.search(body):
+        return True
+    if _POSTGRAD_RE.search(body) and not _UNDERGRAD_RE.search(body):
+        return True
+    return False
+
+
+def requires_missing_documents(text: str = "") -> bool:
+    """True when applying requires English tests Nati has not taken, or a
+    passport he does not have yet."""
+    low = str(text or "").lower()
+    if "medium of instruction" in low or "medium-of-instruction" in low:
+        return False
+    return bool(_TEST_REQUIRED_RE.search(low) or _PASSPORT_REQUIRED_RE.search(low))
+
+
 def is_blocked_opportunity(opp: dict) -> bool:
     """True for stored items that must never be shown: anti-AI programmes,
-    Global UGRAD (Ethiopia ineligible this cycle), fee traps, expired."""
+    Global UGRAD (Ethiopia ineligible this cycle), fee traps, expired,
+    and every Master's / Doctorate / postgraduate item."""
     title = str(opp.get("title") or "")
     url = str(opp.get("url") or "")
     haystack = " ".join(
@@ -483,6 +569,15 @@ def is_blocked_opportunity(opp: dict) -> bool:
     if any(bad in low_title for bad in TITLE_BLOCKED_KEYWORDS):
         return True
     if any(bad in haystack for bad in ("iapwe", "pay to apply", "application fee of $")):
+        return True
+    if is_postgraduate_only(
+        title, str(opp.get("level") or ""), str(opp.get("eligibility") or ""),
+        str(opp.get("amharic_summary") or ""),
+    ):
+        return True
+    if requires_missing_documents(
+        f"{opp.get('eligibility', '')} {opp.get('amharic_summary', '')}"
+    ):
         return True
     if is_expired(opp.get("deadline")):
         return True
@@ -736,6 +831,9 @@ def passes_title_prefilter(title: str, url: str = "") -> bool:
         return False
     if re.search(r"\b\d+\+?\s+(best|top|fully funded|scholarships|opportunities|college)\b", low_title):
         return False
+    if is_postgraduate_only(title):
+        print(f"  [BLOCKED Master's/PhD level] {str(title)[:70]}")
+        return False
     return not any(bad in low_title for bad in TITLE_BLOCKED_KEYWORDS)
 
 
@@ -768,6 +866,12 @@ def passes_body_prefilter(title: str, body_text: str) -> bool:
         return False
     low_body = str(body_text or "").lower()
     if any(dom in low_body for dom in BLOCKED_DOMAINS):
+        return False
+    if is_postgraduate_only(title, "", body_text):
+        print(f"  [BLOCKED Master's/PhD level] {str(title)[:70]}")
+        return False
+    if requires_missing_documents(body_text):
+        print(f"  [BLOCKED needs test/passport Nati lacks] {str(title)[:70]}")
         return False
     return not any(bad in low_body for bad in BODY_BLOCKED_KEYWORDS)
 
@@ -1188,7 +1292,18 @@ def telegram_priority(opp: dict) -> float:
     cat = str(opp.get("category") or "")
     text = f"{opp.get('title', '')} {opp.get('eligibility', '')}".lower()
     if cat == "Tutoring":
-        return score + 15
+        bonus = 15
+        if any(k in text for k in ("addisu gebeya", "4 kilo", "6 kilo",
+                                    "kazanchis", "mexico", "online", "diaspora")):
+            bonus += 8
+        if any(k in text for k in ("mathematics", "maths", "physics",
+                                    "chemistry", "biology", "english")):
+            bonus += 5
+        return score + bonus
+    if cat == "Scholarship" and any(
+        k in text for k in ("bachelor", "undergraduate")
+    ):
+        return score + 10
     if cat == "Remote" and any(
         k in text
         for k in (
@@ -1407,6 +1522,43 @@ def send_deadline_reminders(state: dict) -> None:
             print(f"[WARN] Deadline reminder error: {e}")
 
 
+
+def send_run_summary(state: dict, new_count: int, sent_count: int) -> None:
+    """One clean Telegram summary so Nati can see the improvement:
+    Bachelor-only, personalised, de-duplicated. Sent on manual runs
+    (SEND_RUN_SUMMARY=1) so scheduled runs never spam him."""
+    if not TELEGRAM_CHAT_ID or os.environ.get("SEND_RUN_SUMMARY", "") != "1":
+        return
+    try:
+        opps = visible_opportunities(state)
+        counts = {c: sum(1 for o in opps if o["category"] == c) for c in CATEGORIES}
+        msg = (
+            "✅ <b>MeritRadar AI ተሻሽሏል፣ ናቲ!</b>\n"
+            "━━━━━━━━━━━━━━━━━━━━\n\n"
+            "🎓 <b>Master's እና Doctorate (PhD) ዕድሎች ከአሁን ጀምሮ አይመጡም።</b> "
+            "ስኮላርሺፖች ለ Bachelor/undergraduate ብቻ ናቸው።\n"
+            "👤 ለአንተ ብቻ የሚሆኑት ይመጣሉ፦ passport እና TOEFL/IELTS/Duolingo/SAT/ACT "
+            "የሚጠይቁ ተወግደዋል፣ medium-of-instruction letter የሚቀበሉ ብቻ ቀርተዋል።\n"
+            "🔁 ተመሳሳይ ዕድል ደግሞ አይደገምም፤ ከሰኞ/ረቡዕ/አርብ scout ሪፖርት የተለየ ነው።\n\n"
+            f"📊 <b>አሁን dashboard ላይ፦ {len(opps)} ዕድሎች</b>\n"
+            f"🎓 Scholarship፦ {counts['Scholarship']} · 🤝 Volunteer፦ {counts['Volunteer']}\n"
+            f"📚 Tutoring፦ {counts['Tutoring']} · 💻 Remote፦ {counts['Remote']}\n"
+            f"🆕 በዚህ run አዲስ የተገኙ፦ {new_count} · 📨 Telegram የተላኩ፦ {sent_count}\n\n"
+            "👇 ሙሉ ዝርዝሩን dashboard ላይ እይ።"
+        )
+        tg_api("sendMessage", {
+            "chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+            "reply_markup": {"inline_keyboard": [[{
+                "text": "🚀 Dashboard ክፈት",
+                "url": "https://natifeyera16-byte.github.io/MeritRadar-AI/",
+            }]]},
+        })
+        print("📨 Run summary sent to Telegram.")
+    except Exception as e:
+        print(f"[WARN] Run summary failed: {e}")
+
+
 # ==================== DASHBOARD & README GENERATORS ====================
 def generate_dashboard(state: dict) -> None:
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -1498,7 +1650,7 @@ def generate_dashboard(state: dict) -> None:
     </div>
     <p class="showing" id="showing"></p>
     <div id="list" class="grid"></div>
-    <footer>የሚፈተሹ ምንጮች፦ የTelegram ቻናሎች ({html.escape(channels)})፣ EthioScholarship፣ Open Opportunities፣ Ethiojobs፣ ETcareers፣ Afriwork፣ HahuJobs፣ LinkedIn፣ Remotive፣ የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች። ጊዜያቸው ያለፈባቸው፣ ክፍያ የሚጠይቁ እና ኢትዮጵያን የማያካትቱ ዕድሎች በራስ-ሰር ይወገዳሉ።</footer>
+    <footer>የሚፈተሹ ምንጮች፦ የTelegram ቻናሎች ({html.escape(channels)})፣ EthioScholarship፣ Open Opportunities፣ Ethiojobs፣ ETcareers፣ Afriwork፣ HahuJobs፣ LinkedIn፣ Remotive፣ የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች። ጊዜያቸው ያለፈባቸው፣ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ እና የማስተርስ/የዶክትሬት ዕድሎች በራስ-ሰር ይወገዳሉ፤ ስኮላርሺፖች ለ Bachelor/undergraduate ብቻ ናቸው።</footer>
   </div>
   <script>
     const DATA = {safe_json};
@@ -1625,8 +1777,9 @@ def generate_readme(state: dict) -> None:
         f"- **የሚፈተሹ የTelegram ቻናሎች:** {channels}\n"
         "- **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, "
         "Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች\n\n"
-        "ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ እና AI በጥብቅ "
-        "የሚከለክሉ ዕድሎች በራስ-ሰር ይወገዳሉ።\n\n"
+        "ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ፣ AI በጥብቅ "
+        "የሚከለክሉ እና የማስተርስ/የዶክትሬት (Master's/PhD) ዕድሎች በራስ-ሰር ይወገዳሉ፤ "
+        "ስኮላርሺፖች ለ Bachelor/undergraduate ብቻ ናቸው።\n\n"
         + "\n\n".join(sections)
         + "\n"
     )
@@ -1833,6 +1986,20 @@ def main() -> None:
     finally:
         # Always try to persist state and refresh the dashboard/README,
         # even if a collector or the AI step failed above.
+        try:
+            before = len(state.get("opportunities") or [])
+            state["opportunities"] = [
+                o for o in (state.get("opportunities") or [])
+                if not (isinstance(o, dict) and is_postgraduate_only(
+                    str(o.get("title") or ""), str(o.get("level") or ""),
+                    str(o.get("eligibility") or ""),
+                    str(o.get("amharic_summary") or "")))
+            ]
+            removed = before - len(state["opportunities"])
+            if removed:
+                print(f"🧹 Removed {removed} stored Master's/PhD items.")
+        except Exception as e:
+            print(f"[WARN] Postgraduate prune failed: {e}")
         for name, fn in (
             ("save_state", save_state),
             ("generate_dashboard", generate_dashboard),
@@ -1842,6 +2009,11 @@ def main() -> None:
                 fn(state)
             except Exception as e:
                 print(f"[ERROR] {name} failed: {e}")
+
+    try:
+        send_run_summary(state, len(new_opportunities), sent_count)
+    except Exception as e:
+        print(f"[WARN] Run summary step failed: {e}")
 
     print(
         f"✅ Scan complete. AI calls: {ai_calls} | "
