@@ -3,8 +3,8 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2027-01-01 14:51 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `141` (Scholarship: 34 · Volunteer: 40 · Tutoring: 15 · Remote: 52)
+- **የመጨረሻ ፍተሻ (Last scan):** `2027-01-01 22:06 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `147` (Scholarship: 34 · Volunteer: 41 · Tutoring: 16 · Remote: 56)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
@@ -81,7 +81,7 @@
 - **[Global Youth Biodiversity Network](https://openopportunities.org/opportunities/global-youth-biodiversity-network/)** — 100% Free / Fully Covered Network Participation | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Open Opportunities | ነጥብ፦ 85/100
   - ይህ የአካባቢ ጥበቃ እና ሉዓላዊ ወጣቶች ንቅናቄ ሲሆን ምንም አይነት ወጪ ሳይጠይቅ በአለም አቀፍ ደረጃ በጎ ፈቃደኛ በመሆን እንዲሳተፉ ያስችላል።
 
-## Volunteer — የበጎ ፈቃድ (40)
+## Volunteer — የበጎ ፈቃድ (41)
 
 - **[EmpowerED Youth Advisory Group 2027](https://opportunitiesforyouth.org/2026/12/30/empowered-youth-advisory-group-2027-apply-for-a-e150-monthly-stipend-to-shape-global-comprehensive-sexuality-education/)** — Paid Remote (€150 Monthly Stipend, 0 Cost) | የመዝጊያ ቀን፦ 2027-01-05 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 95/100
   - ይህ የዩኤንኤፍፒኤ እና የCHOICE for Youth ፕሮግራም ሲሆን ወጣት መሪዎችን በመጋበዝ የ12 ወር ኦንላይን ስራ በወር 150 ዩሮ አበል ይሰጣል። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
@@ -95,6 +95,8 @@
   - ይህ በጀርመን የሚካሄድ የ12 ወር ሙሉ የፈቃደኝነት ፕሮግራም ሲሆን የበረራ፣ የመኖሪያ እና የኑሮ ወጪዎችን ሙሉ በሙሉ ይሸፍናል። ለአመልካቾች ሙሉ በሙሉ ነፃ ነው።
 - **[McKinsey’s Forward Learning Program for Young African Professionals](https://news.google.com/rss/articles/CBMiiAFBVV95cUxQLW5ibFB1MTZFY3ZoVUtiRm9ZRkNEM00xUWx4eTlOdjhKMmdTNGpXSUYtSlY2R3NycWxLU21uZDc3a3ZBOExFTHAtMnkzZzNSNEtTMVg1aHE5TnQ1S0lBaS1tQ1F1UmZlUmY4Z0RfOWtqbTM0eDlERF83NXg4QlBJdS1aN2l2SmEt?oc=5)** — 100% Free (Zero Out-Of-Pocket) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 95/100
   - ይህ ፕሮግራም ለአፍሪካ ወጣቶች የሚሰጥ ሙሉ በሙሉ ነፃ የሆነ የአቅም ማጎልመሻ ስልጠና ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
+- **[Pan-African Youth Leadership Academy 2027](https://news.google.com/rss/articles/CBMibkFVX3lxTFAzdVVpN2VvRGFuNTdrUXIyQWVvLUZWdk9CYUx5RHJvUzZSUGNTdFNCRmVTZjRVTFJxcm9WVDFvVl9ObXgyOWpQeGRIR0J5d3IwNUxwOEdXWm1xTEt4LXBJR1JvcUN0M3p1Q3dUSWhR?oc=5)** — 100% Fully Funded (Free Virtual Programme) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 95/100
+  - ይህ ሙሉ በሙሉ ነፃ የሆነ የፓን-አፍሪካ ወጣቶች መሪነት ቨርቹዋል ፕሮግራም ነው። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[Project Support Volunteer (SME Development and Community Engagement) - United Nations Volunteers](https://news.google.com/rss/articles/CBMiX0FVX3lxTFBLTUtfdXJud3Z0RTlzOUpVems2WlZ5LVQ4RWVHUDlhbkJzdTh5Y05GdGRxdFJjeDNvN2xNX2FYUW5NcnZpUXhialVQOHlpWWxheGVDb0tTYzlpOEg3bzhr?oc=5)** — 100% Fully Funded / UN Volunteer Support | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 95/100
   - ይህ የተባበሩት መንግስታት ድርጅት የበጎ ፈድ ስራ ሲሆን ከክፍያ ነፃ እና ሙሉ በሙሉ በኢትዮጵያ የሚከናወን ነው።
 - **[weltwärts Volunteer Programme 2026](https://news.google.com/rss/articles/CBMib0FVX3lxTFBrYjFKNDVXSmQxRXVxZzJjTjZKZ21mamluOXhoRnZCLUVyNUkzUXRvMGJiOUx1cnVqWmpnd2JHUmJJYU5KcHo0RXhMM3RuN2NXWFk2Q0MwVmEyWVJ2aUZzWmtLTnFLRG1IMHpDdmhMOA?oc=5)** — 100% Fully Funded (Flights, Housing, Insurance, Stipend) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 95/100
@@ -164,7 +166,7 @@
 - **[Volunteer: Four-Week Social Media Pilot Plan at W3ltfrieden e. V.](https://de.linkedin.com/jobs/view/volunteer-four-week-social-media-pilot-plan-at-w3ltfrieden-e-v-4504706631)** — 100% Free Remote Volunteer | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በወልትፍሪደን ድርጅት የሚሰጥ የርቀት በጎ ፈቃድ ስራ ሲሆን ሙሉ በሙሉ ያለ ምንም የገንዘብ ወጪ ከኢትዮጵያ ሆነው በኦንላይን መስራት የሚችሉት እድል ነው።
 
-## Tutoring — የማስጠናት ስራ (15)
+## Tutoring — የማስጠናት ስራ (16)
 
 - **[Part-Time Academic Tutor](https://t.me/freelance_ethio/110057)** — Paid Hourly (0 Cost to apply) | የመዝጊያ ቀን፦ 2027-01-09 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 90/100
   - ይህ በ Addis Ababa ውስጥ ለሚገኙ ከ1ኛ እስከ 12ኛ ክፍል ተማሪዎች የሚሰጥ የክፍል ጊዜ የማስተማር ስራ ሲሆን፣ ምንም ወጪ የማይጠይቅ እና ሙሉ በሙሉ በነጻ የምታመለክቱት ነው።
@@ -190,6 +192,8 @@
   - ይህ የቴሌግራም ቻናል በሂሳብ፣ ሳይንስ እና እንግሊዝኛ የቤት ውስጥ እና ኦንላይን የቱቶሪንግ ስራዎችን በነጻ ለማግኘት ያስችላል።
 - **[Online English Teacher at Iginte Tutors](https://et.linkedin.com/jobs/view/online-english-teacher-4502828008)** — Paid Remote / Home Tutoring (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በኢግናይት ቱተርስ (Iginte Tutors) አማካኝነት የሚሰጥ የመስመር ላይ የእንግሊዝኛ አስተማሪ የስራ እድል ሲሆን ሙሉ በሙሉ ያለ ምንም ክፍያ ማመልከት ይቻላል።
+- **[Online Math and Physics Tutor at My Tutor Source (MTS)](https://pk.linkedin.com/jobs/view/online-math-and-physics-tutor-at-my-tutor-source-mts-4505799664)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
+  - ይህ የኦንላይን የሂሳብ እና ፊዚክስ አስተማሪ ስራ ሲሆን ሙሉ በሙሉ በኦንላይን የሚሰራ እና ምንም አይነት ወጪ የማይጠይቅ ነፃ እድል ነው።
 - **[Remote - Online | Math SAT Tutors - Higher Grades (9-12) | For US Students at Ruvimo](https://co.linkedin.com/jobs/view/remote-online-math-sat-tutors-higher-grades-9-12-for-us-students-at-ruvimo-4501167505)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ ለዩናይትድ ስቴትስ ተማሪዎች የሂሳብ እና SAT ትምህርት በኦንላይን ለመስጠት የሚያስችል የርቀት ስራ ሲሆን ሙሉ በሙሉ ከክፍያ ነፃ ነው።
 - **[Teacher Referral Representative - Geez Tutors](https://news.google.com/rss/articles/CBMid0FVX3lxTE01ZGRkN05ud014dUs3MjhDV2tPU3hoOUFOM0lLWVpOVk5lMGJfVktJLWpwOWtDMzFfVEtLRFRqRlJDdUxXc2ZJTGlKWllWS1JVQkhNQzhRQUIxS3I3RUdncndzbkJoSVczV0lBbDFOcTNNLUJBeVNr?oc=5)** — Paid Position (0 Cost) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Tutoring) | ነጥብ፦ 85/100
@@ -197,7 +201,7 @@
 - **[Tutor at Allegiance Global](https://et.linkedin.com/jobs/view/tutor-at-allegiance-global-4505144648)** — Paid Tutor Job (0 Cost to Apply) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ LinkedIn Jobs | ነጥብ፦ 85/100
   - ይህ በኣዲስ አበባ የሚገኝ የቱቶሪንግ የስራ እድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
 
-## Remote — የርቀት ስራ (52)
+## Remote — የርቀት ስራ (56)
 
 - **[English Teacher at BeteSeb Academy](https://t.me/freelance_ethio/110026)** — Paid On-site Job (0 Cost) | የመዝጊያ ቀን፦ 2027-01-02 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 85/100
   - በቤተሰብ አካዳሚ ለሚሰጠው የእንግሊዝኛ አስተማሪነት የሙሉ ጊዜ የስራ እድል ሲሆን፣ ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
@@ -209,6 +213,10 @@
   - ይህ የቴክኖሎጂ ውድድር ሰብአዊ ችግሮችን ለመፍታት አርቴፊሻል ኢንተለጀንስ እና የደመና ኮምፒውቲንግ ግብዓቶችን ይሰጣል። ማመልከቻው ሙሉ በሙሉ ነፃ ነው።
 - **[Assistant Teacher at MAG School](https://www.ethiojobs.net/job/7uMDnptTz3-assistant-teacher)** — Paid Position (0 Cost) | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Ethiojobs | ነጥብ፦ 85/100
   - ማግ ትምህርት ቤት በአዲስ አበባ ክፍት የረዳት አስተማሪ የስራ መደብ አውጥቷል። አዲስ ተመራቂዎች ማመልከት የሚችሉ ሲሆን ምንም ዓይነት የገንዘብ ወጪ አይጠይቅም።
+- **[Educational Content Creator & Scriptwriter](https://t.me/afriworkamharic/64418)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Telegram @afriworkamharic | ነጥብ፦ 85/100
+  - ይህ የስራ እድል በቤትዎ ሆኖ በትምህርታዊ ይዘት ፈጠራ እና ስክሪፕት ጽሁፍ ላይ እንዲሰሩ የሚያስችል የፍሪላንስ ስራ ነው። ምንም አይነት የገንዘብ ክፍያ የማይጠይቅ እና ሙሉ በሙሉ በነጻ ማመልከት የሚችሉት ስራ ነው።
+- **[Educational Content Creator (English & Amharic/Writing)](https://t.me/freelance_ethio/110496)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Telegram @freelance_ethio | ነጥብ፦ 85/100
+  - ይህ የርቀት የይዘት ፈጣሪ ስራ ሙሉ በሙሉ በነጻ ከኢትዮጵያ ሆኖ መስራት የሚቻልና ወርሃዊ ክፍያ ያለው እድል ነው። ምንም አይነት ቀድመው የሚከፍሉት ክፍያ የለውም።
 - **[Junior Call Operator at Sante Medical Center](https://t.me/afriworkamharic/64264)** — Paid Local Job (0 Cost) | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Telegram @afriworkamharic | ነጥብ፦ 85/100
   - ይህ የስራ እድል በሳንቴ ሜዲካል ሴንተር የሚሰጥ የጥሪ ማዕከል ሰራተኛ (Call Operator) ዝግጅት ሲሆን፣ ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[Outdoor Sales Representative at SimpleBook Software](https://t.me/arifjobs/1930)** — Paid (10,000 ETB per month, 0 Cost to apply) | የመዝጊያ ቀን፦ 2027-01-05 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 75/100
@@ -233,6 +241,8 @@
   - ይህ ከቤት ሆኖ የሚሰራ የትርፍ ሰዓት የሽያጭ ባለሙያ የስራ እድል ሲሆን ምንም አይነት ክፍያ አይጠይቅም።
 - **[UWC Building a Sustainable Future Online Course Facilitator](https://t.me/arifjobs/1842)** — Paid 100% Remote (0 Cost) with €200 Compensation | የመዝጊያ ቀን፦ 2027-01-15 | ምንጭ፦ Telegram @arifjobs | ነጥብ፦ 95/100
   - የዩናይትድ ዎርልድ ኮሌጅስ (UWC) የመስመር ላይ ኮርስ ፋሲሊቴተር በመሆን €200 ማካካሻ ማግኘት የሚችሉበት ሙሉ በሙሉ በኦንላይን የሚሰጥ ስራ ነው። ምንም ወጪ አይጠይቅም።
+- **[Amharic Book Proofreader](https://t.me/hahujobs/166755)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-15 | ምንጭ፦ Telegram @hahujobs | ነጥብ፦ 85/100
+  - ይህ የአማርኛ መጽሐፍ ማረም ስራ ሙሉ በሙሉ በነጻ (ምንም አይነት ክፍያ ሳይጠይቅ) ከኢትዮጵያ ሆኖ መስራት የሚቻል የርቀት የስራ እድል ነው።
 - **[OECD Internship Programme 2027 in France](https://opportunitiesforyouth.org/2026/12/26/oecd-internship-programme-2027-in-france-paid-internship-opportunities-in-anti-corruption-public-integrity-and-open-government/)** — Paid Internship (€1,000 monthly contribution towards living expenses, 0 Cost to apply) | የመዝጊያ ቀን፦ 2027-01-15 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 85/100
   - ይህ በፓሪስ የሚገኘው የኢኮኖሚ ትብብር እና ልማት ድርጅት (OECD) የኢንተርንሺፕ ፕሮግራም ሲሆን ወርሃዊ የኑሮ ድጋፍ የሚያደርግ እና ምንም አይነት የገንዘብ ወጪ የማይጠይቅ ነው።
 - **[Hospital Partnerships Alliance Global Innovation Challenge 2027](https://opportunitydesk.org/2026/12/25/hospital-partnerships-alliance-global-innovation-challenge-2027/)** — Free to apply, seed funding for winning projects | የመዝጊያ ቀን፦ 2027-01-17 | ምንጭ፦ Opportunity Desk | ነጥብ፦ 90/100
@@ -241,6 +251,8 @@
   - ይህ ፕሮግራም ለአፍሪካ ወጣቶች የተዘጋጀ ሙሉ በሙሉ የሚሸፈን የምርምር እና የአመራር መርሃ ግብር ሲሆን የጉዞ፣ የመኖሪያ እና የstipend ወጪዎችን ሙሉ በሙሉ ይሸፍናል።
 - **[National Geographic Society & The Nature Conservancy Marine and Community Conservation Externship 2027](https://opportunitydesk.org/2027/01/01/marine-and-community-conservation-externship-2027/)** — Paid Remote (0 Cost + $500 Stipend) | የመዝጊያ ቀን፦ 2027-01-24 | ምንጭ፦ Opportunity Desk | ነጥብ፦ 95/100
   - ይህ ከክፍያ ነጻ እና ሙሉ በሙሉ በኦንላይን የሚሰጥ የ8 ሳምንት የውቅያኖስ ጥበቃ የውጪ ስልጠና መርሃ ግብር ሲሆን 500 ዶላር አበል ይከፍላል።
+- **[AWS Student Builder Group Leaders Program 2027](https://opportunitiesforyouth.org/2027/01/01/aws-student-builder-group-leaders-program-2027-applications-open-for-students-to-lead-campus-tech-communities-build-cloud-and-ai-skills-and-connect-with-aws-professionals/)** — 100% Free (Access to AWS learning resources, cloud credits, and certification vouchers) | የመዝጊያ ቀን፦ 2027-01-24 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 90/100
+  - ይህ ፕሮግራም የዩኒቨርሲቲ ተማሪዎች የቴክኖሎጂ ማህበረሰብ እንዲመሰርቱ እና ክላውድ እንዲሁም አርቴፊሻል ኢንተለጀንስ ክህሎት እንዲያዳብሩ የሚረዳ ነው። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[TikTok Content Editor](https://t.me/afriworkamharic/64262)** — Paid Remote (10,000 ETB Monthly) | የመዝጊያ ቀን፦ 2027-01-27 | ምንጭ፦ Telegram @afriworkamharic | ነጥብ፦ 90/100
   - ይህ በቤት ውስጥ ሆነው በወር 10,000 ብር እየተከፈሉ አጫጭር የቲክቶክ ቪዲዮዎችን ለማስተካከል የሚረዳ የርቀት የስራ እድል ሲሆን, ምንም ወጪ አይጠይቅም.
 - **[Sports Researcher & Data Analyst](https://t.me/afriworkamharic/64259)** — Paid Remote (0 Cost) | የመዝጊያ ቀን፦ 2027-01-27 | ምንጭ፦ Telegram @afriworkamharic | ነጥብ፦ 85/100
