@@ -3,14 +3,14 @@
 ሙሉ ወጪ የሚሸፍኑ ስኮላርሺፖችን፣ የበጎ ፈቃድ ፕሮግራሞችን፣ በአዲስ አበባ የማስጠናት ስራዎችን እና የርቀት ስራዎችን በራስ-ሰር የሚፈልግ መሣሪያ ነው። የማመልከቻ ክፍያ የሌላቸው እና ከኢትዮጵያ ሆኖ ለማመልከት የሚቻሉ ዕድሎችን ብቻ ያሳያል። የሠራው **Natnael Feyera** ነው።
 
 - **Live Dashboard:** https://natifeyera16-byte.github.io/MeritRadar-AI/
-- **የመጨረሻ ፍተሻ (Last scan):** `2027-01-01 22:06 UTC`
-- **ሁሉም የተረጋገጡ ዕድሎች:** `147` (Scholarship: 34 · Volunteer: 41 · Tutoring: 16 · Remote: 56)
+- **የመጨረሻ ፍተሻ (Last scan):** `2027-01-02 13:24 UTC`
+- **ሁሉም የተረጋገጡ ዕድሎች:** `149` (Scholarship: 36 · Volunteer: 41 · Tutoring: 16 · Remote: 56)
 - **የሚፈተሹ የTelegram ቻናሎች:** @freelance_ethio, @afriworkamharic, @arifjobs, @josad_software, @opportunitydesk, @ethiojobsofficial, @Maroset, @marosetplatform, @etcareersjobs, @scholarshipopportunities, @hahujobs, @geezjobs_ethiopia, @opportunitiesforafricans, @opcorners, @youthopportunitieshub, @scholarshipsforafricans, @remotejobsethiopia
 - **ሌሎች ምንጮች:** EthioScholarship, Open Opportunities, Ethiojobs, ETcareers, Afriwork, HahuJobs, LinkedIn, Remotive, የስኮላርሺፕ ዌብሳይቶች እና RSS ምንጮች
 
 ጊዜያቸው ያለፈባቸው፣ የማመልከቻ ክፍያ የሚጠይቁ፣ ኢትዮጵያን የማያካትቱ፣ AI በጥብቅ የሚከለክሉ፣ የማስተርስ/የዶክትሬት (Master's/PhD)፣ የ Flutter/mobile app እና Senior/Mid-level (2+ ዓመት ልምድ) ዕድሎች በራስ-ሰር ይወገዳሉ፤ ስኮላርሺፖች ለ Bachelor/undergraduate ብቻ ናቸው።
 
-## Scholarship — ስኮላርሺፕ (34)
+## Scholarship — ስኮላርሺፕ (36)
 
 - **[19th APNG Camp 2027 in Malaysia (Fully Funded)](https://opportunitiescorners.com/19th-apng-camp-2027-in-malaysia/)** — 100% Fully Funded (Flights, Housing, Meals, Registration) | የመዝጊያ ቀን፦ 2027-01-04 | ምንጭ፦ Opportunities Corners | ነጥብ፦ 98/100
   - ይህ በሌላው ዓለም በወጣቶች መካከል የሚዘጋጅ ሙሉ በሙሉ በነጻ የሚሸፈን የአጭር ጊዜ የቴክኖሎጂ ካምፕ ሲሆን የጉዞ፣ የመኝታ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል።
@@ -30,6 +30,7 @@
   - ይህ በኔዘርላንድስ የሚካሄድ ሙሉ በሙሉ በገንዘብ የተደገፈ አለም አቀፍ የኮንፈረንስ እድል ሲሆን የጉዞ, የመኖሪያ እና የምግብ ወጪዎችን ሙሉ በሙሉ ይሸፍናል, ምንም የመመዝገቢያ ክፍያ የለውም.
 - **[BlueDot Impact Deep Field Fellowship 2027](https://opportunitydesk.org/2026/12/25/bluedot-impact-deep-field-fellowship-2027/)** — 100% Fully Funded (Flights, Housing, Food, Visa, $10,000 Stipend) | የመዝጊያ ቀን፦ 2027-01-24 | ምንጭ፦ Opportunity Desk | ነጥብ፦ 98/100
   - ይህ በሳን ፍራንሲስኮ የሚደረግ ሙሉ በሙሉ የሚሸፈን የትምህርት እና የምርምር ዕድል ሲሆን የትራንስፖርት፣ የመኖሪያ እና የ10,000 ዶላር አበልን ጨምሮ ሙሉ በሙሉ በነጻ ይሰጣል።
+- **[O’Shaughnessy Fellowships & Grants 2027](https://opportunitiesforyouth.org/2027/01/02/call-for-applications-oshaughnessy-fellowships-2024receive-100000-grant-and-awards/)** — 100% Fully Funded (Up to $100,000 Equity-Free Grant) | የመዝጊያ ቀን፦ 2027-02-15 | ምንጭ፦ Opportunities For Youth | ነጥብ፦ 95/100
 - **[ARES International Training Scholarships 2027–2028](https://news.google.com/rss/articles/CBMicEFVX3lxTE9TMnBqYkhWLWFkTGNneEswcEJwekVFcEFNTTI2MlVUcC1JcThhSEZWTExQQkFEdE1SYUhnczNndkp3ODl1LUV6bjJlUV9XaTF2QmdScGxpN1c4UURMZ3lod0NoQ1BKZkxpTF8wel9IQUc?oc=5)** — 100% Fully Funded (Tuition, Flights, Housing, Stipend) | የመዝጊያ ቀን፦ 2027-02-15 | ምንጭ፦ Web Search (Scholarship) | ነጥብ፦ 90/100
   - ይህ በቤልጅየም ሙሉ የትምህርት እድል የሚሰጥ ፕሮግራም ሲሆን የምግብ ዝግጅት፣ ጤና እና ሌሎች ዘርፎችን ያካትታል፤ ምንም ወጪ አይጠይቅም።
 - **[Global Peace Summit London 2027](https://opportunitiescorners.com/global-peace-summit-london-2027/)** — 100% Fully Funded (Airfare, Accommodation, Meals, Summit Fee) | የመዝጊያ ቀን፦ 2027-02-20 | ምንጭ፦ Opportunities Corners | ነጥብ፦ 95/100
@@ -68,6 +69,8 @@
   - የሃንጋሪ መንግስት የትምህርት ዕድል ሲሆን ሙሉ የትምህርት ክፍያ፣ ወርሃዊ አበል እና የመኖሪያ ቤት ድጋፍን ያካትታል።
 - **[The Sir Cyril Taylor Young African Leaders Fellowship Program 2027](https://news.google.com/rss/articles/CBMirAFBVV95cUxNRFkxdVpENzlxQThKOHgyekRvQ1liQ0lBWjdGekhPdGI3TmVvMm1sM2VjWlhfMF92a0lFSGRHUGpaT2ZVODZKZUpCWmZYd0tGcTRELVNjV1RSX2dQbWIwYXlNelQ5RUlsbjJWVEowemVFbnM1Vy1CaWdONmdGRHM0VnhHR3VvUGs5bkd5NEs2TnRGNS1WQnRoUGJTNk9ib012SklRbGJXM0c3SjZj?oc=5)** — 100% Fully Funded (Flights, Housing, Assembly Pass, and Living Costs) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Scholarship) | ነጥብ፦ 95/100
   - ይህ ወጣት መሪዎች በስዊዘርላንድ በሚካሄደው ስብሰባ ላይ ሙሉ በሙሉ በነጻ እንዲሳተፉ የሚያስችል የኅብረት መርሃ ግብር ሲሆን፤ ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
+- **[Tor Community Fellowship 2027](https://news.google.com/rss/articles/CBMidkFVX3lxTE13M0t4YjhOZnZmTmpWUDR1aV9CTEdZMlFRUG9lTGZtRzFMSFFZNl9ZdjhzRHV5dUoyeDVLRmpqRXcyTVl2QXYxZGhJZTk1TENBQkhhN25nV2M4RHN0cDZiMi1TQThralRXaGpnNjI4eVJfZlRXSHc?oc=5)** — 100% Fully Funded (Fully Remote, $500 Monthly Stipend for 6 Months) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 95/100
+  - ይህ ሙሉ በሙሉ በሩቅ (Remote) የሚከናወን የህብረት ፕሮግራም ሲሆን ለ6 ወራት የሚቆይ እና ወርሃዊ የ500 ዶላር ድጋፍ የሚሰጥ ነው። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[AVORA Africa Fellowship 2027](https://news.google.com/rss/articles/CBMiakFVX3lxTE5VTlhwVi1RWm5OWXQ2dTMydkJfN2d2S2F4UldMUEcycHJkWVFCaTl5T3IxZG5PdHV6VGJFTVlYdlB6UG5aVXF3OHdvaHhkU2NxS2lGNkh5Rm5TOXByWVJlam03cU81dVJGenc?oc=5)** — 100% Fully Funded (Free Online Programme) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 92/100
   - ይህ ወጣት አፍሪካውያን ኢንተርፕርነርሺፕ እንዲማሩ የሚያስችል ሙሉ በሙሉ ነፃ እና ኦንላይን የሆነ የህብረት መርሃ ግብር ነው። ምንም አይነት የገንዘብ ወጪ አይጠይቅም።
 - **[One Young World Sandoz Scholarship 2026](https://news.google.com/rss/articles/CBMi1wFBVV95cUxNNW9Kb0J4SWNHd2JnTHV0OUZsSzBBb1JuSkxlWnZRbktlNnFEdWpzWmJaNk1BVzlpeXN1UDFIaHNlUWJQVUl1U2d0b000Z25FLUtvbTV2NlVKREdVeG1KSkF0bEhMdFktX011dndWbTBWUzNqTHpnQ0ZYUDJRc01yNTFvSmk2UWU4S2pmWS1EVk9fRU9HM1poTXFtMFAtcjFuMTJDZC1sN2RlaDZFbUt3SnhVeGhMVXh1UUhCcHpqVXpqVnVMV3YxNEc0NEFxN09KcGZuSmY5Zw?oc=5)** — 100% Fully Funded (Travel, Accommodation, Access Pass) | የመዝጊያ ቀን፦ ክፍት ነው (Rolling) | ምንጭ፦ Web Search (Volunteer) | ነጥብ፦ 92/100
